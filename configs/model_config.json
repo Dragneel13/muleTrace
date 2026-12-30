@@ -1,0 +1,1 @@
+{"seed":2027,"nthread":8,"tree_method":"hist","max_bin":64,"max_depth":6,"eta":0.18,"objective":"binary:logistic","subsample":0.85,"device":"cpu","eval_metric":"aucpr"}

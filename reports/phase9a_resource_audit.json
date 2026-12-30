@@ -1,0 +1,124 @@
+{
+  "measured_at_utc": "2026-12-30T07:52:20Z",
+  "python": "3.11.9",
+  "disk": {
+    "full_data_dir_bytes": 3338174251,
+    "investigations_bytes": 620937802,
+    "demo_bytes": 266026629,
+    "features_benchmark_bytes": 1105913530,
+    "models_bytes": 1404970,
+    "reports_bytes": 9175160,
+    "frontend_dist_bytes": 1657023,
+    "venv_bytes": 547933947,
+    "cloud_data_bundle_bytes": 13547440,
+    "backend_code_bytes": 271285,
+    "src_code_bytes": 226250
+  },
+  "packages": {
+    "total_site_packages_bytes": 543078609,
+    "cloud_runtime_est_bytes": 374868537,
+    "dropped_from_cloud_est_bytes": 168210072,
+    "top_packages_mib": {
+      "scipy": 120.9,
+      "xgboost": 80.77,
+      "sklearn": 46.26,
+      "numpy": 34.32,
+      "_duckdb.cp311-win_amd64.pyd": 33.87,
+      "matplotlib": 27.76,
+      "numpy.libs": 19.99,
+      "scipy.libs": 19.22,
+      "sqlalchemy": 17.4,
+      "PIL": 15.52,
+      "networkx": 14.67,
+      "pip": 13.72
+    }
+  },
+  "local_full_profile": {
+    "mode": "local",
+    "subset": false,
+    "import_seconds": 8.482,
+    "startup_seconds": 9.07,
+    "rss_mib": {
+      "after_import": {
+        "current": 0.64,
+        "peak": 163.07
+      },
+      "after_startup": {
+        "current": 0.64,
+        "peak": 165.97
+      },
+      "after_sequential": {
+        "current": 0.75,
+        "peak": 402.86
+      },
+      "after_concurrent_4x": {
+        "current": 0.75,
+        "peak": 449.62
+      }
+    },
+    "sqlite_bytes": 700416,
+    "latencies_ms": {
+      "readiness": 569.4,
+      "dashboard_replay_cold": 133.4,
+      "dashboard_replay_warm": 18.1,
+      "dashboard_benchmark_cold": 23.2,
+      "alerts_high_top25": 242.1,
+      "tx_detail_2146": 1376.6,
+      "shap_2146_cold": 794.0,
+      "shap_2146_warm": 405.6,
+      "account_1009483043": 1011.0,
+      "graph_1hop_2146": 1164.2,
+      "graph_2hop_2146": 3889.2,
+      "graph_5hop_2146": 3300.8,
+      "trace_case1": 1040.3,
+      "scenarios_all": 20.8,
+      "copilot_2146": 999.2,
+      "evaluation_comparison": 18.5,
+      "concurrent_4x_mixed": 4313.9
+    }
+  },
+  "cloud_subset_profile": {
+    "mode": "cloud",
+    "subset": true,
+    "import_seconds": 8.614,
+    "startup_seconds": 8.791,
+    "rss_mib": {
+      "after_import": {
+        "current": 0.64,
+        "peak": 163.19
+      },
+      "after_startup": {
+        "current": 0.64,
+        "peak": 165.78
+      },
+      "after_sequential": {
+        "current": 0.75,
+        "peak": 285.84
+      },
+      "after_concurrent_4x": {
+        "current": 0.75,
+        "peak": 371.16
+      }
+    },
+    "sqlite_bytes": 4096,
+    "latencies_ms": {
+      "readiness": 672.4,
+      "dashboard_replay_cold": 617.9,
+      "dashboard_replay_warm": 22.3,
+      "dashboard_benchmark_cold": 503.9,
+      "alerts_high_top25": 258.7,
+      "tx_detail_2146": 493.1,
+      "shap_2146_cold": 382.4,
+      "shap_2146_warm": 145.4,
+      "account_1009483043": 502.0,
+      "graph_1hop_2146": 416.6,
+      "graph_2hop_2146": 1617.2,
+      "graph_5hop_2146": 1672.0,
+      "trace_case1": 995.7,
+      "scenarios_all": 22.7,
+      "copilot_2146": 418.5,
+      "evaluation_comparison": 24.0,
+      "concurrent_4x_mixed": 2991.9
+    }
+  }
+}

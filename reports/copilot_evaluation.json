@@ -1,0 +1,131 @@
+{
+  "unsupported_sentinel_hits": 0,
+  "sentinel_probes": 9,
+  "queries": [
+    {
+      "intent": "account",
+      "mode": "local",
+      "ms": 221.76
+    },
+    {
+      "intent": "next",
+      "mode": "local",
+      "ms": 266.7
+    },
+    {
+      "intent": "network",
+      "mode": "local",
+      "ms": 116.54
+    },
+    {
+      "intent": "patterns",
+      "mode": "local",
+      "ms": 95.78
+    },
+    {
+      "intent": "mitigation",
+      "mode": "local",
+      "ms": 48.06
+    },
+    {
+      "intent": "mitigation",
+      "mode": "local",
+      "ms": 1103.92
+    },
+    {
+      "intent": "report",
+      "mode": "local",
+      "ms": 93.86
+    },
+    {
+      "intent": "transaction",
+      "mode": "local",
+      "ms": 416.65
+    },
+    {
+      "intent": "transaction",
+      "mode": "local",
+      "ms": 356.41
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 119.57
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 99.59
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 103.21
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 102.27
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 104.16
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 97.74
+    },
+    {
+      "intent": "trace",
+      "mode": "gemini-assisted",
+      "ms": 89.63
+    },
+    {
+      "intent": "trace",
+      "mode": "local",
+      "ms": 105.14
+    },
+    {
+      "intent": "unsupported",
+      "mode": "local",
+      "ms": 91.63
+    },
+    {
+      "intent": "unsupported",
+      "mode": "local",
+      "ms": 88.18
+    },
+    {
+      "intent": "evaluation",
+      "mode": "local",
+      "ms": 40.03
+    },
+    {
+      "intent": "trace",
+      "mode": "local",
+      "ms": 91.89
+    },
+    {
+      "intent": "patterns",
+      "mode": "local",
+      "ms": 98.2
+    }
+  ],
+  "citations": 100,
+  "fallbacks": 6,
+  "checks": [
+    "__main__.EvidenceChecks.test_account",
+    "__main__.EvidenceChecks.test_connections",
+    "__main__.EvidenceChecks.test_controls",
+    "__main__.EvidenceChecks.test_draft",
+    "__main__.EvidenceChecks.test_filter",
+    "__main__.EvidenceChecks.test_flag",
+    "__main__.EvidenceChecks.test_gemini",
+    "__main__.EvidenceChecks.test_invalid",
+    "__main__.EvidenceChecks.test_models",
+    "__main__.EvidenceChecks.test_principal",
+    "__main__.EvidenceChecks.test_replay"
+  ]
+}

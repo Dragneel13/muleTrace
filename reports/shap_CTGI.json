@@ -1,0 +1,136 @@
+{
+  "importance": {
+    "amount": 0.19408342242240906,
+    "currency_change": 0.05924372375011444,
+    "hour_of_day": 0.09189242869615555,
+    "channel_0": 0.006657524034380913,
+    "channel_1": 0.8896386027336121,
+    "channel_2": 1.0214972496032715,
+    "channel_3": 0.036625977605581284,
+    "channel_4": 0.03266908973455429,
+    "channel_5": 0.005828993394970894,
+    "channel_6": 0.009095895104110241,
+    "sender_events": 0.4226904809474945,
+    "sender_history_seconds": 0.08317291736602783,
+    "sender_last_seconds": 0.11885540932416916,
+    "sender_out_events": 0.07611973583698273,
+    "sender_out_degree": 0.6298664212226868,
+    "sender_out_volume": 0.06764332950115204,
+    "sender_in_events": 0.09006042778491974,
+    "sender_in_degree": 0.07986127585172653,
+    "sender_in_volume": 0.06748388707637787,
+    "sender_currency_events": 0.03276098147034645,
+    "sender_amount_mean": 0.1667477786540985,
+    "sender_amount_sd": 0.17840105295181274,
+    "sender_amount_delta": 0.061468176543712616,
+    "sender_amount_z": 0.05313368886709213,
+    "sender_currency_share": 0.018582165241241455,
+    "sender_channel_share": 0.26051634550094604,
+    "sender_channel_0_share": 0.07218343019485474,
+    "sender_channel_1_share": 0.07128896564245224,
+    "sender_channel_2_share": 0.10282240062952042,
+    "sender_channel_3_share": 0.05371946841478348,
+    "sender_channel_4_share": 0.039012182503938675,
+    "sender_channel_5_share": 0.03172079101204872,
+    "sender_channel_6_share": 0.04063725471496582,
+    "sender_events_3600s": 0.04589637368917465,
+    "sender_events_86400s": 0.2662234902381897,
+    "sender_events_604800s": 0.09445060044527054,
+    "sender_events_2592000s": 0.06895586848258972,
+    "sender_pace_change": 0.024937380105257034,
+    "receiver_events": 0.1172562763094902,
+    "receiver_history_seconds": 0.302840918302536,
+    "receiver_last_seconds": 0.5481299757957458,
+    "receiver_out_events": 0.12380573898553848,
+    "receiver_out_degree": 0.03422895446419716,
+    "receiver_out_volume": 0.036977626383304596,
+    "receiver_in_events": 0.04304147884249687,
+    "receiver_in_degree": 0.16729433834552765,
+    "receiver_in_volume": 0.04121652990579605,
+    "receiver_currency_events": 0.004221979063004255,
+    "receiver_amount_mean": 0.02259179763495922,
+    "receiver_amount_sd": 0.02100125513970852,
+    "receiver_amount_delta": 0.010231156833469868,
+    "receiver_amount_z": 0.02821916714310646,
+    "receiver_currency_share": 0.03133576363325119,
+    "receiver_channel_share": 0.2398979365825653,
+    "receiver_channel_0_share": 0.015132701955735683,
+    "receiver_channel_1_share": 0.07481051236391068,
+    "receiver_channel_2_share": 0.012526451610028744,
+    "receiver_channel_3_share": 0.010919742286205292,
+    "receiver_channel_4_share": 0.0022604861296713352,
+    "receiver_channel_5_share": 0.03877248242497444,
+    "receiver_channel_6_share": 0.03609217703342438,
+    "receiver_events_3600s": 0.0006708652945235372,
+    "receiver_events_86400s": 0.6419399976730347,
+    "receiver_events_604800s": 0.036866359412670135,
+    "receiver_events_2592000s": 0.02949550189077854,
+    "receiver_pace_change": 0.04976407438516617,
+    "pair_events": 3.39072585105896,
+    "reverse_events": 0.279337614774704,
+    "reciprocal": 0.0,
+    "pair_last_seconds": 0.7204837203025818,
+    "reverse_last_seconds": 0.0,
+    "pair_share": 0.10045531392097473
+  },
+  "categories": {
+    "behavioural": 4.767729327082634,
+    "graph": 4.581314455717802,
+    "temporal": 2.738562045735307,
+    "context": 0.7913841046392918
+  },
+  "transaction_id": 7930404,
+  "increasing": [
+    {
+      "feature": "pair_events",
+      "value": 0.0,
+      "contribution": 3.3095107078552246,
+      "text": "pair events = 0.0 shifted the model margin by +3.3095."
+    },
+    {
+      "feature": "sender_events_604800s",
+      "value": 38.0,
+      "contribution": 1.8786790370941162,
+      "text": "sender events 604800s = 38.0 shifted the model margin by +1.8787."
+    },
+    {
+      "feature": "sender_in_degree",
+      "value": 16.0,
+      "contribution": 0.7554646134376526,
+      "text": "sender in degree = 16.0 shifted the model margin by +0.7555."
+    },
+    {
+      "feature": "currency_change",
+      "value": 1.0,
+      "contribution": 0.6326569318771362,
+      "text": "currency change = 1.0 shifted the model margin by +0.6327."
+    }
+  ],
+  "decreasing": [
+    {
+      "feature": "sender_events",
+      "value": 1195.0,
+      "contribution": -0.879226565361023,
+      "text": "sender events = 1195.0 shifted the model margin by -0.8792."
+    },
+    {
+      "feature": "sender_events_86400s",
+      "value": 9.0,
+      "contribution": -0.2841193377971649,
+      "text": "sender events 86400s = 9.0 shifted the model margin by -0.2841."
+    },
+    {
+      "feature": "channel_1",
+      "value": 0.0,
+      "contribution": -0.27799704670906067,
+      "text": "channel 1 = 0.0 shifted the model margin by -0.2780."
+    },
+    {
+      "feature": "amount",
+      "value": 1569.1099853515625,
+      "contribution": -0.24149595201015472,
+      "text": "amount = 1569.1099853515625 shifted the model margin by -0.2415."
+    }
+  ],
+  "base_margin": 0.16037467122077942
+}

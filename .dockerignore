@@ -1,0 +1,48 @@
+# Exclude full offline dataset, secrets, caches, tests, and frontend from backend image
+.git/
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Full 3.3 GB local data & archives (image uses .cloud-data/ only)
+/data/
+/artifacts/
+/reports/
+/docs/
+/notebooks/
+/tests/
+/backend/tests/
+/frontend/
+/cloud/private/
+/.cloud-state/
+/.vercel/
+*.zip
+*.csv
+*.sqlite*
+*.duckdb*
+
+# Secrets and local env files
+.env*
+*.pem
+*.key
+*.pfx
+*.crt
+secrets/
+
+# Keep required backend build inputs (override exclusions above)
+!.cloud-data/
+!.cloud-data/**
+!backend/__init__.py
+!backend/app/**
+!src/**
+!configs/**
+!cloud/requirements.txt
+!cloud/verify_bundle.py
+!cloud/backup_restore.py

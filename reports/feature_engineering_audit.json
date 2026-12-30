@@ -1,0 +1,97 @@
+{
+  "config": {
+    "memory_limit": "2GB",
+    "threads": 4,
+    "account_shards": 32,
+    "windows_seconds": [
+      3600,
+      86400,
+      604800,
+      2592000
+    ]
+  },
+  "features": 72,
+  "categories": {
+    "behavioural": 42,
+    "context": 8,
+    "temporal": 15,
+    "graph": 7
+  },
+  "splits": {
+    "train": {
+      "rows": 6690227,
+      "positive": 6796,
+      "negative": 6683431,
+      "first": "2022-10-07 10:35:19",
+      "last": "2023-05-19 23:59:59",
+      "bytes": 749405736,
+      "physical_columns": 74
+    },
+    "validation": {
+      "rows": 1429816,
+      "positive": 1436,
+      "negative": 1428380,
+      "first": "2023-05-20 00:00:01",
+      "last": "2023-07-06 23:59:58",
+      "bytes": 179857579,
+      "physical_columns": 74
+    },
+    "test": {
+      "rows": 1384809,
+      "positive": 1641,
+      "negative": 1383168,
+      "first": "2023-07-07 00:00:00",
+      "last": "2023-08-23 10:57:12",
+      "bytes": 176650215,
+      "physical_columns": 74
+    }
+  },
+  "build": {
+    "seconds": 97.23015479999594,
+    "peak_working_set_bytes": 1321439232
+  },
+  "examples": [
+    {
+      "transaction_id": 1,
+      "event_at": "2022-10-07 10:35:19",
+      "amount": 1459.15,
+      "sender_events": 0,
+      "receiver_events": 0,
+      "sender_amount_mean": null,
+      "sender_last_seconds": null,
+      "pair_events": 0,
+      "reverse_events": 0,
+      "sender_events_86400s": 0
+    },
+    {
+      "transaction_id": 131,
+      "event_at": "2022-10-07 10:40:10",
+      "amount": 8096.81,
+      "sender_events": 1,
+      "receiver_events": 1,
+      "sender_amount_mean": 7883.2998046875,
+      "sender_last_seconds": 99,
+      "pair_events": 1,
+      "reverse_events": 0,
+      "sender_events_86400s": 1
+    },
+    {
+      "transaction_id": 300,
+      "event_at": "2022-10-07 10:45:46",
+      "amount": 12678.0,
+      "sender_events": 5,
+      "receiver_events": 1,
+      "sender_amount_mean": 8902.494140625,
+      "sender_last_seconds": 48,
+      "pair_events": 1,
+      "reverse_events": 0,
+      "sender_events_86400s": 5
+    }
+  ],
+  "checks": [
+    "Unique and aligned transaction keys across features, source and labels",
+    "Exact source timestamps and partition boundaries",
+    "Registry matches physical predictors and types",
+    "Positive elapsed times when present and directional degree bounds"
+  ]
+}

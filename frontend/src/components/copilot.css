@@ -1,0 +1,135 @@
+.withAssistant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(318px, 27vw, 440px);
+  align-items: start;
+}
+.withAssistant article {
+  width: 100%;
+  padding-inline: 16px;
+}
+.copilot {
+  max-height: 100dvh;
+  min-height: min(420px, 70dvh);
+  position: sticky;
+  top: 0;
+  overflow: auto;
+  border-radius: 0;
+  border-top: none;
+  padding: 12px 17px;
+  overflow-wrap: anywhere;
+}
+.copilot h3 {
+  font-size: 14px;
+  margin: 5px 0;
+  line-height: 1.55;
+}
+.copilot > .row:first-child {
+  color: #163d35;
+}
+.copilot > .row:first-child button {
+  margin-left: auto;
+}
+.copilot button,
+.copilot a {
+  font-size: 11px;
+  margin: 2px;
+  padding: 6px 9px;
+  text-align: left;
+}
+.copilot form button {
+  flex: none;
+  white-space: nowrap;
+}
+.copilot textarea {
+  min-width: 0;
+  resize: vertical;
+  width: 100%;
+  border: 1px solid #bfd3c7;
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 65px;
+}
+.copilot form {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.copilot details {
+  border-top: 1px solid #e2e5df;
+  padding-top: 12px;
+  color: #182420;
+}
+.copilot summary {
+  font-weight: 650;
+  color: #163d35;
+  margin-bottom: 9px;
+}
+.copilot p {
+  margin: 6px 0;
+  color: #384942;
+}
+.copilot pre {
+  font-size: 11px;
+  background: #f7f6f2;
+  padding: 10px;
+}
+.citation {
+  border-left: 2px solid #28765b;
+  padding-left: 9px;
+  margin: 12px 0;
+}
+.citation button,
+.scope span {
+  background: #e8f2eb;
+  color: #163d35;
+  font-size: 11px;
+}
+.scope span {
+  display: inline-block;
+  margin: 4px 3px 0 0;
+  padding: 3px 6px;
+}
+.copilot [role="status"] {
+  color: #845213;
+  font-size: 12px;
+  position: sticky;
+  top: 0;
+  background: white;
+}
+.withAssistant .workspace {
+  grid-template-columns: minmax(0, 1fr) 245px;
+}
+.withAssistant .split {
+  grid-template-columns: minmax(0, 1fr) 285px;
+}
+.withAssistant .grid2,
+.withAssistant .overview {
+  grid-template-columns: 100%;
+}
+@media (max-width: 1250px) {
+  .withAssistant .workspace,
+  .withAssistant .split {
+    grid-template-columns: 100%;
+  }
+  .withAssistant .side,
+  .withAssistant .inspector {
+    max-height: 50vh;
+  }
+}
+@media (max-width: 960px) {
+  .withAssistant {
+    display: flex;
+    flex-direction: column;
+  }
+  .copilot {
+    position: relative;
+    order: -1;
+    width: 100%;
+    max-height: 48dvh;
+    min-height: 0;
+  }
+  .withAssistant .workspace {
+    width: 100%;
+  }
+}

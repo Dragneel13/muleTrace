@@ -1,0 +1,288 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "readiness",
+      "status": 200,
+      "ms": 155.85,
+      "bytes": 77,
+      "response_file": "data\\http-check-1798613905078126900\\00.json",
+      "request_id": "787954f9daec45c4984272c11300f50b"
+    },
+    {
+      "method": "GET",
+      "path": "dashboard",
+      "status": 200,
+      "ms": 8.7,
+      "bytes": 21613,
+      "response_file": "data\\http-check-1798613905078126900\\01.json",
+      "request_id": "3f64839dfe034ce19c2e4ddf642a1653"
+    },
+    {
+      "method": "GET",
+      "path": "alerts?limit=1&ascending=true",
+      "status": 200,
+      "ms": 47.54,
+      "bytes": 424,
+      "response_file": "data\\http-check-1798613905078126900\\02.json",
+      "request_id": "873504b3a8e5464ba8d18111b6b6fc48"
+    },
+    {
+      "method": "GET",
+      "path": "alerts/2146",
+      "status": 200,
+      "ms": 191.44,
+      "bytes": 467,
+      "response_file": "data\\http-check-1798613905078126900\\03.json",
+      "request_id": "07fa784d01684e68b75b058b15f1506a"
+    },
+    {
+      "method": "GET",
+      "path": "accounts/1009483043",
+      "status": 200,
+      "ms": 68.32,
+      "bytes": 57846,
+      "response_file": "data\\http-check-1798613905078126900\\04.json",
+      "request_id": "3ec338ac8dad485c9601452b52e52f27"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/network",
+      "status": 200,
+      "ms": 121.28,
+      "bytes": 26381,
+      "response_file": "data\\http-check-1798613905078126900\\05.json",
+      "request_id": "dd88b6dfe7714774bc1f9b9df6cc5cd0"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/expand",
+      "status": 200,
+      "ms": 104.99,
+      "bytes": 47687,
+      "response_file": "data\\http-check-1798613905078126900\\06.json",
+      "request_id": "114f35986ad4479985ac265211d7b659"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/patterns",
+      "status": 200,
+      "ms": 101.77,
+      "bytes": 47657,
+      "response_file": "data\\http-check-1798613905078126900\\07.json",
+      "request_id": "8b3904525dd64718aab10028a06c34c0"
+    },
+    {
+      "method": "POST",
+      "path": "traces",
+      "status": 200,
+      "ms": 222.84,
+      "bytes": 69932,
+      "response_file": "data\\http-check-1798613905078126900\\08.json",
+      "request_id": "a9b378965c014c5e97e46034a76ec2b9"
+    },
+    {
+      "method": "GET",
+      "path": "transactions/2146/explanation",
+      "status": 200,
+      "ms": 161.42,
+      "bytes": 1506,
+      "response_file": "data\\http-check-1798613905078126900\\09.json",
+      "request_id": "9db5f03d3d414f18b5ff1ba4a71a729b"
+    },
+    {
+      "method": "POST",
+      "path": "cases",
+      "status": 200,
+      "ms": 205.49,
+      "bytes": 215,
+      "response_file": "data\\http-check-1798613905078126900\\10.json",
+      "request_id": "273aab5992664383b2fbb6773a71f1a4"
+    },
+    {
+      "method": "POST",
+      "path": "cases/08dfba050f864f9bb15820a80a5ece38/entities",
+      "status": 200,
+      "ms": 14.81,
+      "bytes": 50581,
+      "response_file": "data\\http-check-1798613905078126900\\11.json",
+      "request_id": "9e86688606db451b9c1310b6a1c87318"
+    },
+    {
+      "method": "POST",
+      "path": "cases/08dfba050f864f9bb15820a80a5ece38/entities",
+      "status": 200,
+      "ms": 14.9,
+      "bytes": 121461,
+      "response_file": "data\\http-check-1798613905078126900\\12.json",
+      "request_id": "5b7e838de4ab4e188b917dadf88508db"
+    },
+    {
+      "method": "POST",
+      "path": "cases/08dfba050f864f9bb15820a80a5ece38/notes",
+      "status": 200,
+      "ms": 7.04,
+      "bytes": 218,
+      "response_file": "data\\http-check-1798613905078126900\\13.json",
+      "request_id": "2c722de9fafc4d388a44064d54ccc232"
+    },
+    {
+      "method": "PATCH",
+      "path": "cases/08dfba050f864f9bb15820a80a5ece38",
+      "status": 200,
+      "ms": 7.12,
+      "bytes": 223,
+      "response_file": "data\\http-check-1798613905078126900\\14.json",
+      "request_id": "1f049930343048bdb23ea6e9bc682fd1"
+    },
+    {
+      "method": "POST",
+      "path": "alerts/2146/reviews",
+      "status": 200,
+      "ms": 186.08,
+      "bytes": 222,
+      "response_file": "data\\http-check-1798613905078126900\\15.json",
+      "request_id": "d37dcc2498064316a726618065e4af3a"
+    },
+    {
+      "method": "POST",
+      "path": "cases/08dfba050f864f9bb15820a80a5ece38/decisions",
+      "status": 200,
+      "ms": 6.45,
+      "bytes": 250,
+      "response_file": "data\\http-check-1798613905078126900\\16.json",
+      "request_id": "039a6aa553a44a1b9acc33619cead06e"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/patterns",
+      "status": 200,
+      "ms": 73.28,
+      "bytes": 7878,
+      "response_file": "data\\http-check-1798613905078126900\\17.json",
+      "request_id": "8cc29fee113e432ba17094df22157508"
+    },
+    {
+      "method": "POST",
+      "path": "traces",
+      "status": 200,
+      "ms": 73.19,
+      "bytes": 9792,
+      "response_file": "data\\http-check-1798613905078126900\\18.json",
+      "request_id": "75fd5aee72a74f4fbbabfe65b2866163"
+    },
+    {
+      "method": "POST",
+      "path": "scenarios/3/start",
+      "status": 200,
+      "ms": 5.61,
+      "bytes": 223,
+      "response_file": "data\\http-check-1798613905078126900\\19.json",
+      "request_id": "481a35d9ddc44e4d9fb2f124326681a2"
+    },
+    {
+      "method": "POST",
+      "path": "replays/0a37059dd7214732b70b0c0add345647",
+      "status": 200,
+      "ms": 7.41,
+      "bytes": 1806,
+      "response_file": "data\\http-check-1798613905078126900\\20.json",
+      "request_id": "9a3e9d6152ab4442a60be988c489e75f"
+    },
+    {
+      "method": "POST",
+      "path": "scenarios/4/start",
+      "status": 200,
+      "ms": 7.53,
+      "bytes": 223,
+      "response_file": "data\\http-check-1798613905078126900\\21.json",
+      "request_id": "a6e9d1df01b747c1afbfae5e19cc4b18"
+    },
+    {
+      "method": "POST",
+      "path": "replays/55c75b2a3bc24ef5ba16b9edd4512bd7",
+      "status": 200,
+      "ms": 23.06,
+      "bytes": 62185,
+      "response_file": "data\\http-check-1798613905078126900\\22.json",
+      "request_id": "24e0a0c5ab434669bf4384029776901b"
+    },
+    {
+      "method": "GET",
+      "path": "cases/08dfba050f864f9bb15820a80a5ece38/export",
+      "status": 200,
+      "ms": 26.33,
+      "bytes": 122767,
+      "response_file": "data\\http-check-1798613905078126900\\23.json",
+      "request_id": "beff298734c94889ad397dd9a98fc08e"
+    },
+    {
+      "method": "GET",
+      "path": "alerts/2146",
+      "status": 200,
+      "ms": 179.72,
+      "bytes": 472,
+      "response_file": "data\\http-check-1798613905078126900\\24.json",
+      "request_id": "24f5d9bba5a04a72b1f368d44d82e8c0"
+    }
+  ],
+  "summary": {
+    "demo_patterns": [
+      "fan_out",
+      "split",
+      "pass_through",
+      "pass_through",
+      "pass_through",
+      "fan_in",
+      "merge"
+    ],
+    "demo_terminal": "12000",
+    "overview": {
+      "transactions": 9504852,
+      "alerts": 10351
+    },
+    "alert": {
+      "id": 2146,
+      "src": "1009483043",
+      "dst": "4223008197",
+      "ts": 1665143593,
+      "amount": 3720.32,
+      "currency": "Pakistani rupee",
+      "received": "UK pounds",
+      "channel": "Cross-border",
+      "provenance": "benchmark",
+      "risk_score": 98.64393472671509,
+      "alert": true,
+      "tier": "high",
+      "model_version": "ctgi-v1-CTGI",
+      "partition_name": "in-sample",
+      "review": "Pending Review"
+    },
+    "expanded_edges": 100,
+    "patterns": 0,
+    "trace": {
+      "reported": "3720.32",
+      "currency": "Pakistani rupee",
+      "terminal_amount": "0",
+      "unresolved": "3720.32",
+      "limited": true
+    },
+    "explanation_score": 98.64393472671509,
+    "case_id": "08dfba050f864f9bb15820a80a5ece38",
+    "status": "Under Review",
+    "controls": [
+      {
+        "dataset": "case3",
+        "events": 2,
+        "candidate": false
+      },
+      {
+        "dataset": "case4",
+        "events": 120,
+        "candidate": false
+      }
+    ]
+  },
+  "seconds": 3.2129298000363633,
+  "peak_bytes": 342298624
+}

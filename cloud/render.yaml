@@ -1,0 +1,63 @@
+# Render Blueprint Template — MuleTrace AI FREE Cloud Demo ($0/mo, no credit card required)
+# Trade-offs on Free tier:
+#   - 0.1 vCPU / 512 MB RAM (keep low concurrency; DuckDB capped at 192 MB)
+#   - Spins down after 15 min idle (~50-60 s cold start on next request)
+#   - Ephemeral filesystem (SQLite cases/sessions reset on sleep/restart/redeploy)
+#
+# To deploy without committing .cloud-data/ to git:
+#   Build & push image to private GHCR, then deploy as a Render "Existing Image" web service.
+#   To upgrade later for persistent cases, switch plan to `starter` and attach a 1 GB disk at /srv/muletrace/state.
+
+services:
+  - type: web
+    name: muletrace-api-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free # $0/mo, 0.1 vCPU, 512 MB RAM, ephemeral storage
+    region: singapore
+    healthCheckPath: /api/v1/health
+    autoDeploy: false
+    envVars:
+      - key: MULE_MODE
+        value: cloud
+      - key: MULE_EPHEMERAL_STORAGE
+        value: "true"
+      - key: MULE_DB
+        value: /tmp/muletrace-state/cloud.sqlite
+      - key: MULE_SUBSET_MANIFEST
+        value: /app/subset.json
+      - key: MULE_DUCKDB_MEMORY_LIMIT
+        value: 192MB
+      - key: MULE_DUCKDB_THREADS
+        value: "1"
+      - key: MULE_DUCKDB_TEMP_DIR
+        value: /tmp/muletrace-spill
+      - key: MULE_RATE_LIMIT_LOGIN
+        value: "10"
+      - key: MULE_RATE_LIMIT_WRITE
+        value: "20"
+      - key: MULE_RATE_LIMIT_READ
+        value: "60"
+      - key: MULE_TRUST_PROXY
+        value: "true"
+      - key: MULE_FORCE_HTTPS
+        value: "true"
+      - key: MULE_COOKIE_SECURE
+        value: "true"
+      - key: MULE_COOKIE_SAMESITE
+        value: lax
+      - key: COPILOT_PROVIDER
+        value: local
+      - key: COPILOT_ALLOW_CLOUD_LLM
+        value: "false"
+      - key: MULE_SESSION_SECRET
+        generateValue: true
+      - key: MULE_ACCESS_CODE_HASH
+        sync: false # Generate via: python cloud/hash_password.py
+      - key: MULE_ORIGIN
+        sync: false # Exact Vercel HTTPS origin
+      - key: MULE_ALLOWED_ORIGINS
+        sync: false # Exact comma-separated HTTPS origins
+      - key: MULE_ALLOWED_HOSTS
+        sync: false # Exact backend hostname (e.g. muletrace-api-demo.onrender.com)

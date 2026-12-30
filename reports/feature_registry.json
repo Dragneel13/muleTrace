@@ -1,0 +1,1256 @@
+[
+  {
+    "name": "amount",
+    "category": "behavioural",
+    "dtype": "DOUBLE",
+    "calculation": "amount",
+    "dependencies": [
+      "amount",
+      "payment_currency"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "currency_change",
+    "category": "context",
+    "dtype": "INTEGER",
+    "calculation": "payment_currency<>received_currency",
+    "dependencies": [
+      "payment_currency",
+      "received_currency"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "hour_of_day",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "hour(event_at)",
+    "dependencies": [
+      "event_at"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_0",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='ACH'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_1",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='Cash Deposit'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_2",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='Cash Withdrawal'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_3",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='Cheque'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_4",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='Credit card'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_5",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='Cross-border'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "channel_6",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "payment_type='Debit card'",
+    "dependencies": [
+      "payment_type"
+    ],
+    "window": "current",
+    "source": "processed/transactions",
+    "endpoint": "current",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_history_seconds",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "t-min(t) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_last_seconds",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "t-max(t) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_out_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=1) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_out_degree",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=1 and first_edge) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_out_volume",
+    "category": "behavioural",
+    "dtype": "DOUBLE",
+    "calculation": "sum(amount) filter(side=1) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_in_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=0) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_in_degree",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=0 and first_edge) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_in_volume",
+    "category": "behavioural",
+    "dtype": "DOUBLE",
+    "calculation": "sum(amount) filter(side=0) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_currency_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_amount_mean",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "avg(amount) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_amount_sd",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "stddev_samp(amount) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_amount_delta",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "amount-avg(amount) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_amount_z",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "(amount-avg(amount) over m)/nullif(stddev_samp(amount) over m,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_currency_share",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "count(*) over m/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_share",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "count(*) over h/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_0_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='ACH') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_1_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cash Deposit') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_2_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cash Withdrawal') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_3_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cheque') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_4_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Credit card') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_5_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cross-border') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_channel_6_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Debit card') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_events_3600s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 3600 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "3600s",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_events_86400s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 86400 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "86400s",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_events_604800s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 604800 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "604800s",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_events_2592000s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 2592000 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "2592000s",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "sender_pace_change",
+    "category": "temporal",
+    "dtype": "FLOAT",
+    "calculation": "count(*) over (partition by node order by t range between 3600 preceding and 1 preceding) - count(*) over (partition by node order by t range between 86400 preceding and 1 preceding)*3600/86400",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "3600s vs 86400s",
+    "source": "processed/transactions",
+    "endpoint": "sender",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_history_seconds",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "t-min(t) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_last_seconds",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "t-max(t) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_out_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=1) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_out_degree",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=1 and first_edge) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_out_volume",
+    "category": "behavioural",
+    "dtype": "DOUBLE",
+    "calculation": "sum(amount) filter(side=1) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_in_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=0) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_in_degree",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "count(*) filter(side=0 and first_edge) over a",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_in_volume",
+    "category": "behavioural",
+    "dtype": "DOUBLE",
+    "calculation": "sum(amount) filter(side=0) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_currency_events",
+    "category": "behavioural",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_amount_mean",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "avg(amount) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_amount_sd",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "stddev_samp(amount) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_amount_delta",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "amount-avg(amount) over m",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_amount_z",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "(amount-avg(amount) over m)/nullif(stddev_samp(amount) over m,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_currency_share",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "count(*) over m/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "amount",
+      "payment_currency"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_share",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "count(*) over h/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_0_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='ACH') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_1_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cash Deposit') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_2_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cash Withdrawal') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_3_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cheque') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_4_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Credit card') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_5_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Cross-border') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_channel_6_share",
+    "category": "behavioural",
+    "dtype": "FLOAT",
+    "calculation": "count(*) filter(channel='Debit card') over a/nullif(count(*) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account",
+      "payment_type"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_events_3600s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 3600 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "3600s",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_events_86400s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 86400 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "86400s",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_events_604800s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 604800 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "604800s",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_events_2592000s",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "count(*) over (partition by node order by t range between 2592000 preceding and 1 preceding)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "2592000s",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "receiver_pace_change",
+    "category": "temporal",
+    "dtype": "FLOAT",
+    "calculation": "count(*) over (partition by node order by t range between 3600 preceding and 1 preceding) - count(*) over (partition by node order by t range between 86400 preceding and 1 preceding)*3600/86400",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "3600s vs 86400s",
+    "source": "processed/transactions",
+    "endpoint": "receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "pair_events",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "forward_n",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender to receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "reverse_events",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "reverse_n",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender to receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "reciprocal",
+    "category": "graph",
+    "dtype": "INTEGER",
+    "calculation": "reverse_n>0",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender to receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "pair_last_seconds",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "t-last_forward",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender to receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "reverse_last_seconds",
+    "category": "temporal",
+    "dtype": "INTEGER",
+    "calculation": "t-last_reverse",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender to receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  },
+  {
+    "name": "pair_share",
+    "category": "context",
+    "dtype": "FLOAT",
+    "calculation": "forward_n/nullif(count(*) filter(side=1) over a,0)",
+    "dependencies": [
+      "event_at",
+      "sender_account",
+      "receiver_account"
+    ],
+    "window": "prior history",
+    "source": "processed/transactions",
+    "endpoint": "sender to receiver",
+    "missing": "native NULL if undefined, zero for empty counts",
+    "simulated": false,
+    "approved_for_training": true
+  }
+]

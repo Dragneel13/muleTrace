@@ -1,0 +1,170 @@
+{
+  "unsupported_sentinel_hits": 0,
+  "sentinel_probes": 9,
+  "queries": [
+    {
+      "intent": "account",
+      "mode": "local",
+      "ms": 220.67
+    },
+    {
+      "intent": "next",
+      "mode": "local",
+      "ms": 208.51
+    },
+    {
+      "intent": "network",
+      "mode": "local",
+      "ms": 78.79
+    },
+    {
+      "intent": "patterns",
+      "mode": "local",
+      "ms": 78.65
+    },
+    {
+      "intent": "mitigation",
+      "mode": "local",
+      "ms": 36.16
+    },
+    {
+      "intent": "mitigation",
+      "mode": "local",
+      "ms": 762.21
+    },
+    {
+      "intent": "report",
+      "mode": "local",
+      "ms": 72.8
+    },
+    {
+      "intent": "transaction",
+      "mode": "local",
+      "ms": 352.09
+    },
+    {
+      "intent": "transaction",
+      "mode": "local",
+      "ms": 242.28
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 71.64
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 72.17
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 72.54
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 71.23
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 72.66
+    },
+    {
+      "intent": "trace",
+      "mode": "local-fallback",
+      "ms": 69.41
+    },
+    {
+      "intent": "trace",
+      "mode": "gemini-assisted",
+      "ms": 70.42
+    },
+    {
+      "intent": "trace",
+      "mode": "local",
+      "ms": 66.27
+    },
+    {
+      "intent": "unsupported",
+      "mode": "local",
+      "ms": 67.88
+    },
+    {
+      "intent": "unsupported",
+      "mode": "local",
+      "ms": 73.75
+    },
+    {
+      "intent": "evaluation",
+      "mode": "local",
+      "ms": 34.19
+    },
+    {
+      "intent": "transaction",
+      "mode": "local",
+      "ms": 164.1
+    },
+    {
+      "intent": "mitigation",
+      "mode": "local",
+      "ms": 164.97
+    },
+    {
+      "intent": "mule",
+      "mode": "local",
+      "ms": 203.65
+    },
+    {
+      "intent": "trace",
+      "mode": "local",
+      "ms": 70.61
+    },
+    {
+      "intent": "network",
+      "mode": "local",
+      "ms": 72.99
+    },
+    {
+      "intent": "trace",
+      "mode": "local",
+      "ms": 70.38
+    },
+    {
+      "intent": "patterns",
+      "mode": "local",
+      "ms": 96.18
+    },
+    {
+      "intent": "network",
+      "mode": "local",
+      "ms": 76.54
+    },
+    {
+      "intent": "network",
+      "mode": "local",
+      "ms": 69.06
+    }
+  ],
+  "citations": 115,
+  "fallbacks": 6,
+  "checks": [
+    "__main__.EvidenceChecks.test_account",
+    "__main__.EvidenceChecks.test_connections",
+    "__main__.EvidenceChecks.test_controls",
+    "__main__.EvidenceChecks.test_draft",
+    "__main__.EvidenceChecks.test_exact_ids",
+    "__main__.EvidenceChecks.test_filter",
+    "__main__.EvidenceChecks.test_flag",
+    "__main__.EvidenceChecks.test_gemini",
+    "__main__.EvidenceChecks.test_invalid",
+    "__main__.EvidenceChecks.test_models",
+    "__main__.EvidenceChecks.test_phrasings",
+    "__main__.EvidenceChecks.test_principal",
+    "__main__.EvidenceChecks.test_readiness_failure",
+    "__main__.EvidenceChecks.test_replay",
+    "__main__.EvidenceChecks.test_rewind_revokes_future"
+  ]
+}

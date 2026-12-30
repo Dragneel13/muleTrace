@@ -1,0 +1,288 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "readiness",
+      "status": 200,
+      "ms": 682.39,
+      "bytes": 77,
+      "response_file": "data\\http-responses\\00.json",
+      "request_id": "6eca28c7cfeb4bbc955bd4fa48ca21a5"
+    },
+    {
+      "method": "GET",
+      "path": "dashboard",
+      "status": 200,
+      "ms": 3174.47,
+      "bytes": 21630,
+      "response_file": "data\\http-responses\\01.json",
+      "request_id": "fe3c1c02c6114623a60825efad18a24d"
+    },
+    {
+      "method": "GET",
+      "path": "alerts?limit=1&ascending=true",
+      "status": 200,
+      "ms": 4750.66,
+      "bytes": 429,
+      "response_file": "data\\http-responses\\02.json",
+      "request_id": "142f8681dde64763bc603c7a9dee58ce"
+    },
+    {
+      "method": "GET",
+      "path": "alerts/2146",
+      "status": 200,
+      "ms": 1002.37,
+      "bytes": 472,
+      "response_file": "data\\http-responses\\03.json",
+      "request_id": "3c26d840bdac46b1934fa11fe6915235"
+    },
+    {
+      "method": "GET",
+      "path": "accounts/1009483043",
+      "status": 200,
+      "ms": 386.09,
+      "bytes": 57846,
+      "response_file": "data\\http-responses\\04.json",
+      "request_id": "7dba9e020d3849d3a7c4228c184f0ee6"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/network",
+      "status": 200,
+      "ms": 647.37,
+      "bytes": 26381,
+      "response_file": "data\\http-responses\\05.json",
+      "request_id": "f6d5d05eab624ca7b9d0f542dd640eb1"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/expand",
+      "status": 200,
+      "ms": 553.86,
+      "bytes": 47687,
+      "response_file": "data\\http-responses\\06.json",
+      "request_id": "0e08217fca554598b66f5e699f1371f1"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/patterns",
+      "status": 200,
+      "ms": 537.9,
+      "bytes": 47657,
+      "response_file": "data\\http-responses\\07.json",
+      "request_id": "04c1867e6216465ab3c845b1e46634ff"
+    },
+    {
+      "method": "POST",
+      "path": "traces",
+      "status": 200,
+      "ms": 1246.73,
+      "bytes": 69932,
+      "response_file": "data\\http-responses\\08.json",
+      "request_id": "3e391d5dd7514a15a3e7eb679d504273"
+    },
+    {
+      "method": "GET",
+      "path": "transactions/2146/explanation",
+      "status": 200,
+      "ms": 704.95,
+      "bytes": 1506,
+      "response_file": "data\\http-responses\\09.json",
+      "request_id": "54d48ab89b394739b650ba12f2296352"
+    },
+    {
+      "method": "POST",
+      "path": "cases",
+      "status": 200,
+      "ms": 1001.64,
+      "bytes": 215,
+      "response_file": "data\\http-responses\\10.json",
+      "request_id": "39dffc2d7c0841dc88a9bc4c913b4ac2"
+    },
+    {
+      "method": "POST",
+      "path": "cases/04a79555756346e78e79c48adf4ab3d6/entities",
+      "status": 200,
+      "ms": 75.77,
+      "bytes": 50586,
+      "response_file": "data\\http-responses\\11.json",
+      "request_id": "5bd45c8415e344c780b63ce0bf70f5e3"
+    },
+    {
+      "method": "POST",
+      "path": "cases/04a79555756346e78e79c48adf4ab3d6/entities",
+      "status": 200,
+      "ms": 74.15,
+      "bytes": 121466,
+      "response_file": "data\\http-responses\\12.json",
+      "request_id": "a88aaf98af8b4747888459708437bbd3"
+    },
+    {
+      "method": "POST",
+      "path": "cases/04a79555756346e78e79c48adf4ab3d6/notes",
+      "status": 200,
+      "ms": 26.16,
+      "bytes": 218,
+      "response_file": "data\\http-responses\\13.json",
+      "request_id": "8c89d8c822b14e5693111573559ae876"
+    },
+    {
+      "method": "PATCH",
+      "path": "cases/04a79555756346e78e79c48adf4ab3d6",
+      "status": 200,
+      "ms": 31.15,
+      "bytes": 223,
+      "response_file": "data\\http-responses\\14.json",
+      "request_id": "33548116635c46d393b780b9e33b1536"
+    },
+    {
+      "method": "POST",
+      "path": "alerts/2146/reviews",
+      "status": 200,
+      "ms": 1005.13,
+      "bytes": 222,
+      "response_file": "data\\http-responses\\15.json",
+      "request_id": "8124d70dd1d64b308f8bdf2c012e3b42"
+    },
+    {
+      "method": "POST",
+      "path": "cases/04a79555756346e78e79c48adf4ab3d6/decisions",
+      "status": 200,
+      "ms": 26.87,
+      "bytes": 250,
+      "response_file": "data\\http-responses\\16.json",
+      "request_id": "d491ffe7c37b4abf96a3f117b28600ab"
+    },
+    {
+      "method": "POST",
+      "path": "investigations/patterns",
+      "status": 200,
+      "ms": 440.58,
+      "bytes": 7878,
+      "response_file": "data\\http-responses\\17.json",
+      "request_id": "a9dc7e3c4db8457abb30523ed8a7b16c"
+    },
+    {
+      "method": "POST",
+      "path": "traces",
+      "status": 200,
+      "ms": 454.24,
+      "bytes": 9792,
+      "response_file": "data\\http-responses\\18.json",
+      "request_id": "4cd7d17e737a4e9081e2cb1571ca389c"
+    },
+    {
+      "method": "POST",
+      "path": "scenarios/3/start",
+      "status": 200,
+      "ms": 23.93,
+      "bytes": 223,
+      "response_file": "data\\http-responses\\19.json",
+      "request_id": "60a326a364ee4067bde9188581f92712"
+    },
+    {
+      "method": "POST",
+      "path": "replays/246fd0d570414b2bb4ee554fa585cac5",
+      "status": 200,
+      "ms": 31.41,
+      "bytes": 1806,
+      "response_file": "data\\http-responses\\20.json",
+      "request_id": "02403f5592534c52bff1d81a6b2790a2"
+    },
+    {
+      "method": "POST",
+      "path": "scenarios/4/start",
+      "status": 200,
+      "ms": 25.22,
+      "bytes": 223,
+      "response_file": "data\\http-responses\\21.json",
+      "request_id": "298f8c46c0fb46609448f438138f1364"
+    },
+    {
+      "method": "POST",
+      "path": "replays/e4abf6cd6d2e4d15a73153bbf2546d9e",
+      "status": 200,
+      "ms": 129.6,
+      "bytes": 62185,
+      "response_file": "data\\http-responses\\22.json",
+      "request_id": "3b59d88402074be8844773b45d5d80b6"
+    },
+    {
+      "method": "GET",
+      "path": "cases/04a79555756346e78e79c48adf4ab3d6/export",
+      "status": 200,
+      "ms": 56.26,
+      "bytes": 122772,
+      "response_file": "data\\http-responses\\23.json",
+      "request_id": "ee3d99955b874f78b0f3d9530914bfe5"
+    },
+    {
+      "method": "GET",
+      "path": "alerts/2146",
+      "status": 200,
+      "ms": 992.2,
+      "bytes": 472,
+      "response_file": "data\\http-responses\\24.json",
+      "request_id": "e7179e9d0e8b422c9cb61764f6e658d2"
+    }
+  ],
+  "summary": {
+    "demo_patterns": [
+      "fan_out",
+      "split",
+      "pass_through",
+      "pass_through",
+      "pass_through",
+      "fan_in",
+      "merge"
+    ],
+    "demo_terminal": "12000",
+    "overview": {
+      "transactions": 9504852,
+      "alerts": 10351
+    },
+    "alert": {
+      "id": 2146,
+      "src": "1009483043",
+      "dst": "4223008197",
+      "ts": 1665143593,
+      "amount": 3720.32,
+      "currency": "Pakistani rupee",
+      "received": "UK pounds",
+      "channel": "Cross-border",
+      "provenance": "benchmark",
+      "risk_score": 98.64393472671509,
+      "alert": true,
+      "tier": "high",
+      "model_version": "ctgi-v1-CTGI",
+      "partition_name": "in-sample",
+      "review": "Needs Investigation"
+    },
+    "expanded_edges": 100,
+    "patterns": 0,
+    "trace": {
+      "reported": "3720.32",
+      "currency": "Pakistani rupee",
+      "terminal_amount": "0",
+      "unresolved": "3720.32",
+      "limited": true
+    },
+    "explanation_score": 98.64393472671509,
+    "case_id": "04a79555756346e78e79c48adf4ab3d6",
+    "status": "Under Review",
+    "controls": [
+      {
+        "dataset": "case3",
+        "events": 2,
+        "candidate": false
+      },
+      {
+        "dataset": "case4",
+        "events": 120,
+        "candidate": false
+      }
+    ]
+  },
+  "seconds": 22.085663700010628,
+  "peak_bytes": 338595840
+}

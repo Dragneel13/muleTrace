@@ -1,0 +1,5664 @@
+{
+  "schema": "investigation-v1",
+  "accounts": [
+    {
+      "id": "SIM-0",
+      "transactions": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9,
+        -10,
+        -11,
+        -12,
+        -13,
+        -14,
+        -15,
+        -16,
+        -17,
+        -18,
+        -19,
+        -20,
+        -21,
+        -22,
+        -23,
+        -24,
+        -25,
+        -26,
+        -27,
+        -28,
+        -29,
+        -30,
+        -31,
+        -32,
+        -33,
+        -34,
+        -35,
+        -36,
+        -37,
+        -38,
+        -39,
+        -40,
+        -41,
+        -42,
+        -43,
+        -44,
+        -45,
+        -46,
+        -47,
+        -48,
+        -49,
+        -50,
+        -51,
+        -52,
+        -53,
+        -54,
+        -55,
+        -56,
+        -57,
+        -58,
+        -59,
+        -60,
+        -61,
+        -62,
+        -63,
+        -64,
+        -65,
+        -66,
+        -67,
+        -68,
+        -69,
+        -70,
+        -71,
+        -72,
+        -73,
+        -74,
+        -75,
+        -76,
+        -77,
+        -78,
+        -79,
+        -80,
+        -81,
+        -82,
+        -83,
+        -84,
+        -85,
+        -86,
+        -87,
+        -88,
+        -89,
+        -90,
+        -91,
+        -92,
+        -93,
+        -94,
+        -95,
+        -96,
+        -97,
+        -98,
+        -99,
+        -100,
+        -101,
+        -102,
+        -103,
+        -104,
+        -105,
+        -106,
+        -107,
+        -108,
+        -109,
+        -110,
+        -111,
+        -112,
+        -113,
+        -114,
+        -115,
+        -116,
+        -117,
+        -118,
+        -119,
+        -120
+      ],
+      "peers": [
+        "SIM-1",
+        "SIM-10",
+        "SIM-100",
+        "SIM-101",
+        "SIM-102",
+        "SIM-103",
+        "SIM-104",
+        "SIM-105",
+        "SIM-106",
+        "SIM-107",
+        "SIM-108",
+        "SIM-109",
+        "SIM-11",
+        "SIM-110",
+        "SIM-111",
+        "SIM-112",
+        "SIM-113",
+        "SIM-114",
+        "SIM-115",
+        "SIM-116",
+        "SIM-117",
+        "SIM-118",
+        "SIM-119",
+        "SIM-12",
+        "SIM-120",
+        "SIM-13",
+        "SIM-14",
+        "SIM-15",
+        "SIM-16",
+        "SIM-17",
+        "SIM-18",
+        "SIM-19",
+        "SIM-2",
+        "SIM-20",
+        "SIM-21",
+        "SIM-22",
+        "SIM-23",
+        "SIM-24",
+        "SIM-25",
+        "SIM-26",
+        "SIM-27",
+        "SIM-28",
+        "SIM-29",
+        "SIM-3",
+        "SIM-30",
+        "SIM-31",
+        "SIM-32",
+        "SIM-33",
+        "SIM-34",
+        "SIM-35",
+        "SIM-36",
+        "SIM-37",
+        "SIM-38",
+        "SIM-39",
+        "SIM-4",
+        "SIM-40",
+        "SIM-41",
+        "SIM-42",
+        "SIM-43",
+        "SIM-44",
+        "SIM-45",
+        "SIM-46",
+        "SIM-47",
+        "SIM-48",
+        "SIM-49",
+        "SIM-5",
+        "SIM-50",
+        "SIM-51",
+        "SIM-52",
+        "SIM-53",
+        "SIM-54",
+        "SIM-55",
+        "SIM-56",
+        "SIM-57",
+        "SIM-58",
+        "SIM-59",
+        "SIM-6",
+        "SIM-60",
+        "SIM-61",
+        "SIM-62",
+        "SIM-63",
+        "SIM-64",
+        "SIM-65",
+        "SIM-66",
+        "SIM-67",
+        "SIM-68",
+        "SIM-69",
+        "SIM-7",
+        "SIM-70",
+        "SIM-71",
+        "SIM-72",
+        "SIM-73",
+        "SIM-74",
+        "SIM-75",
+        "SIM-76",
+        "SIM-77",
+        "SIM-78",
+        "SIM-79",
+        "SIM-8",
+        "SIM-80",
+        "SIM-81",
+        "SIM-82",
+        "SIM-83",
+        "SIM-84",
+        "SIM-85",
+        "SIM-86",
+        "SIM-87",
+        "SIM-88",
+        "SIM-89",
+        "SIM-9",
+        "SIM-90",
+        "SIM-91",
+        "SIM-92",
+        "SIM-93",
+        "SIM-94",
+        "SIM-95",
+        "SIM-96",
+        "SIM-97",
+        "SIM-98",
+        "SIM-99"
+      ],
+      "patterns": [
+        "fan_out"
+      ],
+      "priority": 15,
+      "factors": {
+        "structure": 15
+      },
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-1",
+      "transactions": [
+        -1
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-2",
+      "transactions": [
+        -2
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-3",
+      "transactions": [
+        -3
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-4",
+      "transactions": [
+        -4
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-5",
+      "transactions": [
+        -5
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-6",
+      "transactions": [
+        -6
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-7",
+      "transactions": [
+        -7
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-8",
+      "transactions": [
+        -8
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-9",
+      "transactions": [
+        -9
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-10",
+      "transactions": [
+        -10
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-11",
+      "transactions": [
+        -11
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-12",
+      "transactions": [
+        -12
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-13",
+      "transactions": [
+        -13
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-14",
+      "transactions": [
+        -14
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-15",
+      "transactions": [
+        -15
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-16",
+      "transactions": [
+        -16
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-17",
+      "transactions": [
+        -17
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-18",
+      "transactions": [
+        -18
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-19",
+      "transactions": [
+        -19
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-20",
+      "transactions": [
+        -20
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-21",
+      "transactions": [
+        -21
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-22",
+      "transactions": [
+        -22
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-23",
+      "transactions": [
+        -23
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-24",
+      "transactions": [
+        -24
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-25",
+      "transactions": [
+        -25
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-26",
+      "transactions": [
+        -26
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-27",
+      "transactions": [
+        -27
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-28",
+      "transactions": [
+        -28
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-29",
+      "transactions": [
+        -29
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-30",
+      "transactions": [
+        -30
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-31",
+      "transactions": [
+        -31
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-32",
+      "transactions": [
+        -32
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-33",
+      "transactions": [
+        -33
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-34",
+      "transactions": [
+        -34
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-35",
+      "transactions": [
+        -35
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-36",
+      "transactions": [
+        -36
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-37",
+      "transactions": [
+        -37
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-38",
+      "transactions": [
+        -38
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-39",
+      "transactions": [
+        -39
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-40",
+      "transactions": [
+        -40
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-41",
+      "transactions": [
+        -41
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-42",
+      "transactions": [
+        -42
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-43",
+      "transactions": [
+        -43
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-44",
+      "transactions": [
+        -44
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-45",
+      "transactions": [
+        -45
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-46",
+      "transactions": [
+        -46
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-47",
+      "transactions": [
+        -47
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-48",
+      "transactions": [
+        -48
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-49",
+      "transactions": [
+        -49
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-50",
+      "transactions": [
+        -50
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-51",
+      "transactions": [
+        -51
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-52",
+      "transactions": [
+        -52
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-53",
+      "transactions": [
+        -53
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-54",
+      "transactions": [
+        -54
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-55",
+      "transactions": [
+        -55
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-56",
+      "transactions": [
+        -56
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-57",
+      "transactions": [
+        -57
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-58",
+      "transactions": [
+        -58
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-59",
+      "transactions": [
+        -59
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-60",
+      "transactions": [
+        -60
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-61",
+      "transactions": [
+        -61
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-62",
+      "transactions": [
+        -62
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-63",
+      "transactions": [
+        -63
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-64",
+      "transactions": [
+        -64
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-65",
+      "transactions": [
+        -65
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-66",
+      "transactions": [
+        -66
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-67",
+      "transactions": [
+        -67
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-68",
+      "transactions": [
+        -68
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-69",
+      "transactions": [
+        -69
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-70",
+      "transactions": [
+        -70
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-71",
+      "transactions": [
+        -71
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-72",
+      "transactions": [
+        -72
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-73",
+      "transactions": [
+        -73
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-74",
+      "transactions": [
+        -74
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-75",
+      "transactions": [
+        -75
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-76",
+      "transactions": [
+        -76
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-77",
+      "transactions": [
+        -77
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-78",
+      "transactions": [
+        -78
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-79",
+      "transactions": [
+        -79
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-80",
+      "transactions": [
+        -80
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-81",
+      "transactions": [
+        -81
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-82",
+      "transactions": [
+        -82
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-83",
+      "transactions": [
+        -83
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-84",
+      "transactions": [
+        -84
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-85",
+      "transactions": [
+        -85
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-86",
+      "transactions": [
+        -86
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-87",
+      "transactions": [
+        -87
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-88",
+      "transactions": [
+        -88
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-89",
+      "transactions": [
+        -89
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-90",
+      "transactions": [
+        -90
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-91",
+      "transactions": [
+        -91
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-92",
+      "transactions": [
+        -92
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-93",
+      "transactions": [
+        -93
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-94",
+      "transactions": [
+        -94
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-95",
+      "transactions": [
+        -95
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-96",
+      "transactions": [
+        -96
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-97",
+      "transactions": [
+        -97
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-98",
+      "transactions": [
+        -98
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-99",
+      "transactions": [
+        -99
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-100",
+      "transactions": [
+        -100
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-101",
+      "transactions": [
+        -101
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-102",
+      "transactions": [
+        -102
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-103",
+      "transactions": [
+        -103
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-104",
+      "transactions": [
+        -104
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-105",
+      "transactions": [
+        -105
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-106",
+      "transactions": [
+        -106
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-107",
+      "transactions": [
+        -107
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-108",
+      "transactions": [
+        -108
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-109",
+      "transactions": [
+        -109
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-110",
+      "transactions": [
+        -110
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-111",
+      "transactions": [
+        -111
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-112",
+      "transactions": [
+        -112
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-113",
+      "transactions": [
+        -113
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-114",
+      "transactions": [
+        -114
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-115",
+      "transactions": [
+        -115
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-116",
+      "transactions": [
+        -116
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-117",
+      "transactions": [
+        -117
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-118",
+      "transactions": [
+        -118
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-119",
+      "transactions": [
+        -119
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "SIM-120",
+      "transactions": [
+        -120
+      ],
+      "peers": [
+        "SIM-0"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": -1,
+      "src": "SIM-0",
+      "dst": "SIM-1",
+      "amount": 21500.0,
+      "ts": 1690794002,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "fan_out"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -2,
+      "src": "SIM-0",
+      "dst": "SIM-2",
+      "amount": 22000.0,
+      "ts": 1690794004,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "fan_out"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -3,
+      "src": "SIM-0",
+      "dst": "SIM-3",
+      "amount": 22500.0,
+      "ts": 1690794006,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "fan_out"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -4,
+      "src": "SIM-0",
+      "dst": "SIM-4",
+      "amount": 23000.0,
+      "ts": 1690794008,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -5,
+      "src": "SIM-0",
+      "dst": "SIM-5",
+      "amount": 23500.0,
+      "ts": 1690794010,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -6,
+      "src": "SIM-0",
+      "dst": "SIM-6",
+      "amount": 24000.0,
+      "ts": 1690794012,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -7,
+      "src": "SIM-0",
+      "dst": "SIM-7",
+      "amount": 24500.0,
+      "ts": 1690794014,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -8,
+      "src": "SIM-0",
+      "dst": "SIM-8",
+      "amount": 25000.0,
+      "ts": 1690794016,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -9,
+      "src": "SIM-0",
+      "dst": "SIM-9",
+      "amount": 25500.0,
+      "ts": 1690794018,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -10,
+      "src": "SIM-0",
+      "dst": "SIM-10",
+      "amount": 26000.0,
+      "ts": 1690794020,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -11,
+      "src": "SIM-0",
+      "dst": "SIM-11",
+      "amount": 26500.0,
+      "ts": 1690794022,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -12,
+      "src": "SIM-0",
+      "dst": "SIM-12",
+      "amount": 27000.0,
+      "ts": 1690794024,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -13,
+      "src": "SIM-0",
+      "dst": "SIM-13",
+      "amount": 27500.0,
+      "ts": 1690794026,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -14,
+      "src": "SIM-0",
+      "dst": "SIM-14",
+      "amount": 28000.0,
+      "ts": 1690794028,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -15,
+      "src": "SIM-0",
+      "dst": "SIM-15",
+      "amount": 28500.0,
+      "ts": 1690794030,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -16,
+      "src": "SIM-0",
+      "dst": "SIM-16",
+      "amount": 29000.0,
+      "ts": 1690794032,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -17,
+      "src": "SIM-0",
+      "dst": "SIM-17",
+      "amount": 29500.0,
+      "ts": 1690794034,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -18,
+      "src": "SIM-0",
+      "dst": "SIM-18",
+      "amount": 30000.0,
+      "ts": 1690794036,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -19,
+      "src": "SIM-0",
+      "dst": "SIM-19",
+      "amount": 30500.0,
+      "ts": 1690794038,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -20,
+      "src": "SIM-0",
+      "dst": "SIM-20",
+      "amount": 31000.0,
+      "ts": 1690794040,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -21,
+      "src": "SIM-0",
+      "dst": "SIM-21",
+      "amount": 31500.0,
+      "ts": 1690794042,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -22,
+      "src": "SIM-0",
+      "dst": "SIM-22",
+      "amount": 32000.0,
+      "ts": 1690794044,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -23,
+      "src": "SIM-0",
+      "dst": "SIM-23",
+      "amount": 32500.0,
+      "ts": 1690794046,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -24,
+      "src": "SIM-0",
+      "dst": "SIM-24",
+      "amount": 33000.0,
+      "ts": 1690794048,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -25,
+      "src": "SIM-0",
+      "dst": "SIM-25",
+      "amount": 33500.0,
+      "ts": 1690794050,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -26,
+      "src": "SIM-0",
+      "dst": "SIM-26",
+      "amount": 34000.0,
+      "ts": 1690794052,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -27,
+      "src": "SIM-0",
+      "dst": "SIM-27",
+      "amount": 34500.0,
+      "ts": 1690794054,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -28,
+      "src": "SIM-0",
+      "dst": "SIM-28",
+      "amount": 35000.0,
+      "ts": 1690794056,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -29,
+      "src": "SIM-0",
+      "dst": "SIM-29",
+      "amount": 35500.0,
+      "ts": 1690794058,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -30,
+      "src": "SIM-0",
+      "dst": "SIM-30",
+      "amount": 36000.0,
+      "ts": 1690794060,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -31,
+      "src": "SIM-0",
+      "dst": "SIM-31",
+      "amount": 36500.0,
+      "ts": 1690794062,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -32,
+      "src": "SIM-0",
+      "dst": "SIM-32",
+      "amount": 37000.0,
+      "ts": 1690794064,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -33,
+      "src": "SIM-0",
+      "dst": "SIM-33",
+      "amount": 37500.0,
+      "ts": 1690794066,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -34,
+      "src": "SIM-0",
+      "dst": "SIM-34",
+      "amount": 38000.0,
+      "ts": 1690794068,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -35,
+      "src": "SIM-0",
+      "dst": "SIM-35",
+      "amount": 38500.0,
+      "ts": 1690794070,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -36,
+      "src": "SIM-0",
+      "dst": "SIM-36",
+      "amount": 39000.0,
+      "ts": 1690794072,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -37,
+      "src": "SIM-0",
+      "dst": "SIM-37",
+      "amount": 21000.0,
+      "ts": 1690794074,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -38,
+      "src": "SIM-0",
+      "dst": "SIM-38",
+      "amount": 21500.0,
+      "ts": 1690794076,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -39,
+      "src": "SIM-0",
+      "dst": "SIM-39",
+      "amount": 22000.0,
+      "ts": 1690794078,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -40,
+      "src": "SIM-0",
+      "dst": "SIM-40",
+      "amount": 22500.0,
+      "ts": 1690794080,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -41,
+      "src": "SIM-0",
+      "dst": "SIM-41",
+      "amount": 23000.0,
+      "ts": 1690794082,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -42,
+      "src": "SIM-0",
+      "dst": "SIM-42",
+      "amount": 23500.0,
+      "ts": 1690794084,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -43,
+      "src": "SIM-0",
+      "dst": "SIM-43",
+      "amount": 24000.0,
+      "ts": 1690794086,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -44,
+      "src": "SIM-0",
+      "dst": "SIM-44",
+      "amount": 24500.0,
+      "ts": 1690794088,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -45,
+      "src": "SIM-0",
+      "dst": "SIM-45",
+      "amount": 25000.0,
+      "ts": 1690794090,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -46,
+      "src": "SIM-0",
+      "dst": "SIM-46",
+      "amount": 25500.0,
+      "ts": 1690794092,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -47,
+      "src": "SIM-0",
+      "dst": "SIM-47",
+      "amount": 26000.0,
+      "ts": 1690794094,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -48,
+      "src": "SIM-0",
+      "dst": "SIM-48",
+      "amount": 26500.0,
+      "ts": 1690794096,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -49,
+      "src": "SIM-0",
+      "dst": "SIM-49",
+      "amount": 27000.0,
+      "ts": 1690794098,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -50,
+      "src": "SIM-0",
+      "dst": "SIM-50",
+      "amount": 27500.0,
+      "ts": 1690794100,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -51,
+      "src": "SIM-0",
+      "dst": "SIM-51",
+      "amount": 28000.0,
+      "ts": 1690794102,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -52,
+      "src": "SIM-0",
+      "dst": "SIM-52",
+      "amount": 28500.0,
+      "ts": 1690794104,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -53,
+      "src": "SIM-0",
+      "dst": "SIM-53",
+      "amount": 29000.0,
+      "ts": 1690794106,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -54,
+      "src": "SIM-0",
+      "dst": "SIM-54",
+      "amount": 29500.0,
+      "ts": 1690794108,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -55,
+      "src": "SIM-0",
+      "dst": "SIM-55",
+      "amount": 30000.0,
+      "ts": 1690794110,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -56,
+      "src": "SIM-0",
+      "dst": "SIM-56",
+      "amount": 30500.0,
+      "ts": 1690794112,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -57,
+      "src": "SIM-0",
+      "dst": "SIM-57",
+      "amount": 31000.0,
+      "ts": 1690794114,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -58,
+      "src": "SIM-0",
+      "dst": "SIM-58",
+      "amount": 31500.0,
+      "ts": 1690794116,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -59,
+      "src": "SIM-0",
+      "dst": "SIM-59",
+      "amount": 32000.0,
+      "ts": 1690794118,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -60,
+      "src": "SIM-0",
+      "dst": "SIM-60",
+      "amount": 32500.0,
+      "ts": 1690794120,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -61,
+      "src": "SIM-0",
+      "dst": "SIM-61",
+      "amount": 33000.0,
+      "ts": 1690794122,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -62,
+      "src": "SIM-0",
+      "dst": "SIM-62",
+      "amount": 33500.0,
+      "ts": 1690794124,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -63,
+      "src": "SIM-0",
+      "dst": "SIM-63",
+      "amount": 34000.0,
+      "ts": 1690794126,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -64,
+      "src": "SIM-0",
+      "dst": "SIM-64",
+      "amount": 34500.0,
+      "ts": 1690794128,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -65,
+      "src": "SIM-0",
+      "dst": "SIM-65",
+      "amount": 35000.0,
+      "ts": 1690794130,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -66,
+      "src": "SIM-0",
+      "dst": "SIM-66",
+      "amount": 35500.0,
+      "ts": 1690794132,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -67,
+      "src": "SIM-0",
+      "dst": "SIM-67",
+      "amount": 36000.0,
+      "ts": 1690794134,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -68,
+      "src": "SIM-0",
+      "dst": "SIM-68",
+      "amount": 36500.0,
+      "ts": 1690794136,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -69,
+      "src": "SIM-0",
+      "dst": "SIM-69",
+      "amount": 37000.0,
+      "ts": 1690794138,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -70,
+      "src": "SIM-0",
+      "dst": "SIM-70",
+      "amount": 37500.0,
+      "ts": 1690794140,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -71,
+      "src": "SIM-0",
+      "dst": "SIM-71",
+      "amount": 38000.0,
+      "ts": 1690794142,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -72,
+      "src": "SIM-0",
+      "dst": "SIM-72",
+      "amount": 38500.0,
+      "ts": 1690794144,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -73,
+      "src": "SIM-0",
+      "dst": "SIM-73",
+      "amount": 39000.0,
+      "ts": 1690794146,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -74,
+      "src": "SIM-0",
+      "dst": "SIM-74",
+      "amount": 21000.0,
+      "ts": 1690794148,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -75,
+      "src": "SIM-0",
+      "dst": "SIM-75",
+      "amount": 21500.0,
+      "ts": 1690794150,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -76,
+      "src": "SIM-0",
+      "dst": "SIM-76",
+      "amount": 22000.0,
+      "ts": 1690794152,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -77,
+      "src": "SIM-0",
+      "dst": "SIM-77",
+      "amount": 22500.0,
+      "ts": 1690794154,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -78,
+      "src": "SIM-0",
+      "dst": "SIM-78",
+      "amount": 23000.0,
+      "ts": 1690794156,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -79,
+      "src": "SIM-0",
+      "dst": "SIM-79",
+      "amount": 23500.0,
+      "ts": 1690794158,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -80,
+      "src": "SIM-0",
+      "dst": "SIM-80",
+      "amount": 24000.0,
+      "ts": 1690794160,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -81,
+      "src": "SIM-0",
+      "dst": "SIM-81",
+      "amount": 24500.0,
+      "ts": 1690794162,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -82,
+      "src": "SIM-0",
+      "dst": "SIM-82",
+      "amount": 25000.0,
+      "ts": 1690794164,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -83,
+      "src": "SIM-0",
+      "dst": "SIM-83",
+      "amount": 25500.0,
+      "ts": 1690794166,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -84,
+      "src": "SIM-0",
+      "dst": "SIM-84",
+      "amount": 26000.0,
+      "ts": 1690794168,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -85,
+      "src": "SIM-0",
+      "dst": "SIM-85",
+      "amount": 26500.0,
+      "ts": 1690794170,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -86,
+      "src": "SIM-0",
+      "dst": "SIM-86",
+      "amount": 27000.0,
+      "ts": 1690794172,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -87,
+      "src": "SIM-0",
+      "dst": "SIM-87",
+      "amount": 27500.0,
+      "ts": 1690794174,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -88,
+      "src": "SIM-0",
+      "dst": "SIM-88",
+      "amount": 28000.0,
+      "ts": 1690794176,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -89,
+      "src": "SIM-0",
+      "dst": "SIM-89",
+      "amount": 28500.0,
+      "ts": 1690794178,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -90,
+      "src": "SIM-0",
+      "dst": "SIM-90",
+      "amount": 29000.0,
+      "ts": 1690794180,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -91,
+      "src": "SIM-0",
+      "dst": "SIM-91",
+      "amount": 29500.0,
+      "ts": 1690794182,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -92,
+      "src": "SIM-0",
+      "dst": "SIM-92",
+      "amount": 30000.0,
+      "ts": 1690794184,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -93,
+      "src": "SIM-0",
+      "dst": "SIM-93",
+      "amount": 30500.0,
+      "ts": 1690794186,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -94,
+      "src": "SIM-0",
+      "dst": "SIM-94",
+      "amount": 31000.0,
+      "ts": 1690794188,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -95,
+      "src": "SIM-0",
+      "dst": "SIM-95",
+      "amount": 31500.0,
+      "ts": 1690794190,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -96,
+      "src": "SIM-0",
+      "dst": "SIM-96",
+      "amount": 32000.0,
+      "ts": 1690794192,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -97,
+      "src": "SIM-0",
+      "dst": "SIM-97",
+      "amount": 32500.0,
+      "ts": 1690794194,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -98,
+      "src": "SIM-0",
+      "dst": "SIM-98",
+      "amount": 33000.0,
+      "ts": 1690794196,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -99,
+      "src": "SIM-0",
+      "dst": "SIM-99",
+      "amount": 33500.0,
+      "ts": 1690794198,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -100,
+      "src": "SIM-0",
+      "dst": "SIM-100",
+      "amount": 34000.0,
+      "ts": 1690794200,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -101,
+      "src": "SIM-0",
+      "dst": "SIM-101",
+      "amount": 34500.0,
+      "ts": 1690794202,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -102,
+      "src": "SIM-0",
+      "dst": "SIM-102",
+      "amount": 35000.0,
+      "ts": 1690794204,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -103,
+      "src": "SIM-0",
+      "dst": "SIM-103",
+      "amount": 35500.0,
+      "ts": 1690794206,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -104,
+      "src": "SIM-0",
+      "dst": "SIM-104",
+      "amount": 36000.0,
+      "ts": 1690794208,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -105,
+      "src": "SIM-0",
+      "dst": "SIM-105",
+      "amount": 36500.0,
+      "ts": 1690794210,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -106,
+      "src": "SIM-0",
+      "dst": "SIM-106",
+      "amount": 37000.0,
+      "ts": 1690794212,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -107,
+      "src": "SIM-0",
+      "dst": "SIM-107",
+      "amount": 37500.0,
+      "ts": 1690794214,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -108,
+      "src": "SIM-0",
+      "dst": "SIM-108",
+      "amount": 38000.0,
+      "ts": 1690794216,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -109,
+      "src": "SIM-0",
+      "dst": "SIM-109",
+      "amount": 38500.0,
+      "ts": 1690794218,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -110,
+      "src": "SIM-0",
+      "dst": "SIM-110",
+      "amount": 39000.0,
+      "ts": 1690794220,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -111,
+      "src": "SIM-0",
+      "dst": "SIM-111",
+      "amount": 21000.0,
+      "ts": 1690794222,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -112,
+      "src": "SIM-0",
+      "dst": "SIM-112",
+      "amount": 21500.0,
+      "ts": 1690794224,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -113,
+      "src": "SIM-0",
+      "dst": "SIM-113",
+      "amount": 22000.0,
+      "ts": 1690794226,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -114,
+      "src": "SIM-0",
+      "dst": "SIM-114",
+      "amount": 22500.0,
+      "ts": 1690794228,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -115,
+      "src": "SIM-0",
+      "dst": "SIM-115",
+      "amount": 23000.0,
+      "ts": 1690794230,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -116,
+      "src": "SIM-0",
+      "dst": "SIM-116",
+      "amount": 23500.0,
+      "ts": 1690794232,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -117,
+      "src": "SIM-0",
+      "dst": "SIM-117",
+      "amount": 24000.0,
+      "ts": 1690794234,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -118,
+      "src": "SIM-0",
+      "dst": "SIM-118",
+      "amount": 24500.0,
+      "ts": 1690794236,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -119,
+      "src": "SIM-0",
+      "dst": "SIM-119",
+      "amount": 25000.0,
+      "ts": 1690794238,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -120,
+      "src": "SIM-0",
+      "dst": "SIM-120",
+      "amount": 25500.0,
+      "ts": 1690794240,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM NEFT",
+      "provenance": "simulated control",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    }
+  ],
+  "patterns": [
+    {
+      "type": "fan_out",
+      "focus": "SIM-0",
+      "accounts": [
+        "SIM-0",
+        "SIM-1",
+        "SIM-2",
+        "SIM-3"
+      ],
+      "transactions": [
+        -1,
+        -2,
+        -3
+      ],
+      "window": [
+        1690794002,
+        1690794006
+      ],
+      "observed": {
+        "events": 3,
+        "seconds": 4
+      },
+      "explanation": "Multiple distinct counterparties in one window",
+      "strength": "structural",
+      "context": "Local observation only",
+      "limitation": "Routine payments can have this shape. No proof of causal flow."
+    }
+  ],
+  "networks": [
+    {
+      "id": "network:SIM-0",
+      "accounts": [
+        "SIM-0",
+        "SIM-1",
+        "SIM-10",
+        "SIM-100",
+        "SIM-101",
+        "SIM-102",
+        "SIM-103",
+        "SIM-104",
+        "SIM-105",
+        "SIM-106",
+        "SIM-107",
+        "SIM-108",
+        "SIM-109",
+        "SIM-11",
+        "SIM-110",
+        "SIM-111",
+        "SIM-112",
+        "SIM-113",
+        "SIM-114",
+        "SIM-115",
+        "SIM-116",
+        "SIM-117",
+        "SIM-118",
+        "SIM-119",
+        "SIM-12",
+        "SIM-120",
+        "SIM-13",
+        "SIM-14",
+        "SIM-15",
+        "SIM-16",
+        "SIM-17",
+        "SIM-18",
+        "SIM-19",
+        "SIM-2",
+        "SIM-20",
+        "SIM-21",
+        "SIM-22",
+        "SIM-23",
+        "SIM-24",
+        "SIM-25",
+        "SIM-26",
+        "SIM-27",
+        "SIM-28",
+        "SIM-29",
+        "SIM-3",
+        "SIM-30",
+        "SIM-31",
+        "SIM-32",
+        "SIM-33",
+        "SIM-34",
+        "SIM-35",
+        "SIM-36",
+        "SIM-37",
+        "SIM-38",
+        "SIM-39",
+        "SIM-4",
+        "SIM-40",
+        "SIM-41",
+        "SIM-42",
+        "SIM-43",
+        "SIM-44",
+        "SIM-45",
+        "SIM-46",
+        "SIM-47",
+        "SIM-48",
+        "SIM-49",
+        "SIM-5",
+        "SIM-50",
+        "SIM-51",
+        "SIM-52",
+        "SIM-53",
+        "SIM-54",
+        "SIM-55",
+        "SIM-56",
+        "SIM-57",
+        "SIM-58",
+        "SIM-59",
+        "SIM-6",
+        "SIM-60",
+        "SIM-61",
+        "SIM-62",
+        "SIM-63",
+        "SIM-64",
+        "SIM-65",
+        "SIM-66",
+        "SIM-67",
+        "SIM-68",
+        "SIM-69",
+        "SIM-7",
+        "SIM-70",
+        "SIM-71",
+        "SIM-72",
+        "SIM-73",
+        "SIM-74",
+        "SIM-75",
+        "SIM-76",
+        "SIM-77",
+        "SIM-78",
+        "SIM-79",
+        "SIM-8",
+        "SIM-80",
+        "SIM-81",
+        "SIM-82",
+        "SIM-83",
+        "SIM-84",
+        "SIM-85",
+        "SIM-86",
+        "SIM-87",
+        "SIM-88",
+        "SIM-89",
+        "SIM-9",
+        "SIM-90",
+        "SIM-91",
+        "SIM-92",
+        "SIM-93",
+        "SIM-94",
+        "SIM-95",
+        "SIM-96",
+        "SIM-97",
+        "SIM-98",
+        "SIM-99"
+      ],
+      "priority": 15,
+      "candidate": false,
+      "lead": "SIM-0",
+      "signals": [
+        "structure"
+      ],
+      "corroborated": false,
+      "mitigation": {},
+      "transactions": [
+        -120,
+        -119,
+        -118,
+        -117,
+        -116,
+        -115,
+        -114,
+        -113,
+        -112,
+        -111,
+        -110,
+        -109,
+        -108,
+        -107,
+        -106,
+        -105,
+        -104,
+        -103,
+        -102,
+        -101,
+        -100,
+        -99,
+        -98,
+        -97,
+        -96,
+        -95,
+        -94,
+        -93,
+        -92,
+        -91,
+        -90,
+        -89,
+        -88,
+        -87,
+        -86,
+        -85,
+        -84,
+        -83,
+        -82,
+        -81,
+        -80,
+        -79,
+        -78,
+        -77,
+        -76,
+        -75,
+        -74,
+        -73,
+        -72,
+        -71,
+        -70,
+        -69,
+        -68,
+        -67,
+        -66,
+        -65,
+        -64,
+        -63,
+        -62,
+        -61,
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ]
+    }
+  ],
+  "components": {
+    "weak": [
+      [
+        "SIM-0",
+        "SIM-1",
+        "SIM-10",
+        "SIM-100",
+        "SIM-101",
+        "SIM-102",
+        "SIM-103",
+        "SIM-104",
+        "SIM-105",
+        "SIM-106",
+        "SIM-107",
+        "SIM-108",
+        "SIM-109",
+        "SIM-11",
+        "SIM-110",
+        "SIM-111",
+        "SIM-112",
+        "SIM-113",
+        "SIM-114",
+        "SIM-115",
+        "SIM-116",
+        "SIM-117",
+        "SIM-118",
+        "SIM-119",
+        "SIM-12",
+        "SIM-120",
+        "SIM-13",
+        "SIM-14",
+        "SIM-15",
+        "SIM-16",
+        "SIM-17",
+        "SIM-18",
+        "SIM-19",
+        "SIM-2",
+        "SIM-20",
+        "SIM-21",
+        "SIM-22",
+        "SIM-23",
+        "SIM-24",
+        "SIM-25",
+        "SIM-26",
+        "SIM-27",
+        "SIM-28",
+        "SIM-29",
+        "SIM-3",
+        "SIM-30",
+        "SIM-31",
+        "SIM-32",
+        "SIM-33",
+        "SIM-34",
+        "SIM-35",
+        "SIM-36",
+        "SIM-37",
+        "SIM-38",
+        "SIM-39",
+        "SIM-4",
+        "SIM-40",
+        "SIM-41",
+        "SIM-42",
+        "SIM-43",
+        "SIM-44",
+        "SIM-45",
+        "SIM-46",
+        "SIM-47",
+        "SIM-48",
+        "SIM-49",
+        "SIM-5",
+        "SIM-50",
+        "SIM-51",
+        "SIM-52",
+        "SIM-53",
+        "SIM-54",
+        "SIM-55",
+        "SIM-56",
+        "SIM-57",
+        "SIM-58",
+        "SIM-59",
+        "SIM-6",
+        "SIM-60",
+        "SIM-61",
+        "SIM-62",
+        "SIM-63",
+        "SIM-64",
+        "SIM-65",
+        "SIM-66",
+        "SIM-67",
+        "SIM-68",
+        "SIM-69",
+        "SIM-7",
+        "SIM-70",
+        "SIM-71",
+        "SIM-72",
+        "SIM-73",
+        "SIM-74",
+        "SIM-75",
+        "SIM-76",
+        "SIM-77",
+        "SIM-78",
+        "SIM-79",
+        "SIM-8",
+        "SIM-80",
+        "SIM-81",
+        "SIM-82",
+        "SIM-83",
+        "SIM-84",
+        "SIM-85",
+        "SIM-86",
+        "SIM-87",
+        "SIM-88",
+        "SIM-89",
+        "SIM-9",
+        "SIM-90",
+        "SIM-91",
+        "SIM-92",
+        "SIM-93",
+        "SIM-94",
+        "SIM-95",
+        "SIM-96",
+        "SIM-97",
+        "SIM-98",
+        "SIM-99"
+      ]
+    ],
+    "strong": [
+      [
+        "SIM-0"
+      ],
+      [
+        "SIM-1"
+      ],
+      [
+        "SIM-10"
+      ],
+      [
+        "SIM-100"
+      ],
+      [
+        "SIM-101"
+      ],
+      [
+        "SIM-102"
+      ],
+      [
+        "SIM-103"
+      ],
+      [
+        "SIM-104"
+      ],
+      [
+        "SIM-105"
+      ],
+      [
+        "SIM-106"
+      ],
+      [
+        "SIM-107"
+      ],
+      [
+        "SIM-108"
+      ],
+      [
+        "SIM-109"
+      ],
+      [
+        "SIM-11"
+      ],
+      [
+        "SIM-110"
+      ],
+      [
+        "SIM-111"
+      ],
+      [
+        "SIM-112"
+      ],
+      [
+        "SIM-113"
+      ],
+      [
+        "SIM-114"
+      ],
+      [
+        "SIM-115"
+      ],
+      [
+        "SIM-116"
+      ],
+      [
+        "SIM-117"
+      ],
+      [
+        "SIM-118"
+      ],
+      [
+        "SIM-119"
+      ],
+      [
+        "SIM-12"
+      ],
+      [
+        "SIM-120"
+      ],
+      [
+        "SIM-13"
+      ],
+      [
+        "SIM-14"
+      ],
+      [
+        "SIM-15"
+      ],
+      [
+        "SIM-16"
+      ],
+      [
+        "SIM-17"
+      ],
+      [
+        "SIM-18"
+      ],
+      [
+        "SIM-19"
+      ],
+      [
+        "SIM-2"
+      ],
+      [
+        "SIM-20"
+      ],
+      [
+        "SIM-21"
+      ],
+      [
+        "SIM-22"
+      ],
+      [
+        "SIM-23"
+      ],
+      [
+        "SIM-24"
+      ],
+      [
+        "SIM-25"
+      ],
+      [
+        "SIM-26"
+      ],
+      [
+        "SIM-27"
+      ],
+      [
+        "SIM-28"
+      ],
+      [
+        "SIM-29"
+      ],
+      [
+        "SIM-3"
+      ],
+      [
+        "SIM-30"
+      ],
+      [
+        "SIM-31"
+      ],
+      [
+        "SIM-32"
+      ],
+      [
+        "SIM-33"
+      ],
+      [
+        "SIM-34"
+      ],
+      [
+        "SIM-35"
+      ],
+      [
+        "SIM-36"
+      ],
+      [
+        "SIM-37"
+      ],
+      [
+        "SIM-38"
+      ],
+      [
+        "SIM-39"
+      ],
+      [
+        "SIM-4"
+      ],
+      [
+        "SIM-40"
+      ],
+      [
+        "SIM-41"
+      ],
+      [
+        "SIM-42"
+      ],
+      [
+        "SIM-43"
+      ],
+      [
+        "SIM-44"
+      ],
+      [
+        "SIM-45"
+      ],
+      [
+        "SIM-46"
+      ],
+      [
+        "SIM-47"
+      ],
+      [
+        "SIM-48"
+      ],
+      [
+        "SIM-49"
+      ],
+      [
+        "SIM-5"
+      ],
+      [
+        "SIM-50"
+      ],
+      [
+        "SIM-51"
+      ],
+      [
+        "SIM-52"
+      ],
+      [
+        "SIM-53"
+      ],
+      [
+        "SIM-54"
+      ],
+      [
+        "SIM-55"
+      ],
+      [
+        "SIM-56"
+      ],
+      [
+        "SIM-57"
+      ],
+      [
+        "SIM-58"
+      ],
+      [
+        "SIM-59"
+      ],
+      [
+        "SIM-6"
+      ],
+      [
+        "SIM-60"
+      ],
+      [
+        "SIM-61"
+      ],
+      [
+        "SIM-62"
+      ],
+      [
+        "SIM-63"
+      ],
+      [
+        "SIM-64"
+      ],
+      [
+        "SIM-65"
+      ],
+      [
+        "SIM-66"
+      ],
+      [
+        "SIM-67"
+      ],
+      [
+        "SIM-68"
+      ],
+      [
+        "SIM-69"
+      ],
+      [
+        "SIM-7"
+      ],
+      [
+        "SIM-70"
+      ],
+      [
+        "SIM-71"
+      ],
+      [
+        "SIM-72"
+      ],
+      [
+        "SIM-73"
+      ],
+      [
+        "SIM-74"
+      ],
+      [
+        "SIM-75"
+      ],
+      [
+        "SIM-76"
+      ],
+      [
+        "SIM-77"
+      ],
+      [
+        "SIM-78"
+      ],
+      [
+        "SIM-79"
+      ],
+      [
+        "SIM-8"
+      ],
+      [
+        "SIM-80"
+      ],
+      [
+        "SIM-81"
+      ],
+      [
+        "SIM-82"
+      ],
+      [
+        "SIM-83"
+      ],
+      [
+        "SIM-84"
+      ],
+      [
+        "SIM-85"
+      ],
+      [
+        "SIM-86"
+      ],
+      [
+        "SIM-87"
+      ],
+      [
+        "SIM-88"
+      ],
+      [
+        "SIM-89"
+      ],
+      [
+        "SIM-9"
+      ],
+      [
+        "SIM-90"
+      ],
+      [
+        "SIM-91"
+      ],
+      [
+        "SIM-92"
+      ],
+      [
+        "SIM-93"
+      ],
+      [
+        "SIM-94"
+      ],
+      [
+        "SIM-95"
+      ],
+      [
+        "SIM-96"
+      ],
+      [
+        "SIM-97"
+      ],
+      [
+        "SIM-98"
+      ],
+      [
+        "SIM-99"
+      ]
+    ],
+    "communities": [
+      [
+        "SIM-0",
+        "SIM-1",
+        "SIM-10",
+        "SIM-100",
+        "SIM-101",
+        "SIM-102",
+        "SIM-103",
+        "SIM-104",
+        "SIM-105",
+        "SIM-106",
+        "SIM-107",
+        "SIM-108",
+        "SIM-109",
+        "SIM-11",
+        "SIM-110",
+        "SIM-111",
+        "SIM-112",
+        "SIM-113",
+        "SIM-114",
+        "SIM-115",
+        "SIM-116",
+        "SIM-117",
+        "SIM-118",
+        "SIM-119",
+        "SIM-12",
+        "SIM-120",
+        "SIM-13",
+        "SIM-14",
+        "SIM-15",
+        "SIM-16",
+        "SIM-17",
+        "SIM-18",
+        "SIM-19",
+        "SIM-2",
+        "SIM-20",
+        "SIM-21",
+        "SIM-22",
+        "SIM-23",
+        "SIM-24",
+        "SIM-25",
+        "SIM-26",
+        "SIM-27",
+        "SIM-28",
+        "SIM-29",
+        "SIM-3",
+        "SIM-30",
+        "SIM-31",
+        "SIM-32",
+        "SIM-33",
+        "SIM-34",
+        "SIM-35",
+        "SIM-36",
+        "SIM-37",
+        "SIM-38",
+        "SIM-39",
+        "SIM-4",
+        "SIM-40",
+        "SIM-41",
+        "SIM-42",
+        "SIM-43",
+        "SIM-44",
+        "SIM-45",
+        "SIM-46",
+        "SIM-47",
+        "SIM-48",
+        "SIM-49",
+        "SIM-5",
+        "SIM-50",
+        "SIM-51",
+        "SIM-52",
+        "SIM-53",
+        "SIM-54",
+        "SIM-55",
+        "SIM-56",
+        "SIM-57",
+        "SIM-58",
+        "SIM-59",
+        "SIM-6",
+        "SIM-60",
+        "SIM-61",
+        "SIM-62",
+        "SIM-63",
+        "SIM-64",
+        "SIM-65",
+        "SIM-66",
+        "SIM-67",
+        "SIM-68",
+        "SIM-69",
+        "SIM-7",
+        "SIM-70",
+        "SIM-71",
+        "SIM-72",
+        "SIM-73",
+        "SIM-74",
+        "SIM-75",
+        "SIM-76",
+        "SIM-77",
+        "SIM-78",
+        "SIM-79",
+        "SIM-8",
+        "SIM-80",
+        "SIM-81",
+        "SIM-82",
+        "SIM-83",
+        "SIM-84",
+        "SIM-85",
+        "SIM-86",
+        "SIM-87",
+        "SIM-88",
+        "SIM-89",
+        "SIM-9",
+        "SIM-90",
+        "SIM-91",
+        "SIM-92",
+        "SIM-93",
+        "SIM-94",
+        "SIM-95",
+        "SIM-96",
+        "SIM-97",
+        "SIM-98",
+        "SIM-99"
+      ]
+    ]
+  },
+  "volume": {
+    "INR": 3541500.0
+  },
+  "alerts": [],
+  "limitations": [
+    "Local review priorities only",
+    "No confirmed account labels",
+    "Device links simulated"
+  ],
+  "trace": {
+    "direction": "forward",
+    "currency": "INR",
+    "reported": "21500.0",
+    "attributable": "21500.0",
+    "unresolved": "0.0",
+    "terminals": [
+      {
+        "account": "SIM-1",
+        "amount": "21500.0",
+        "path": [
+          -1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "id": -1,
+        "ts": 1690794002,
+        "src": "SIM-0",
+        "dst": "SIM-1",
+        "observed": "21500.0",
+        "allocated": "21500.0",
+        "parts": [
+          {
+            "amount": "21500.0",
+            "path": [
+              -1
+            ]
+          }
+        ]
+      }
+    ],
+    "tied_batches": [],
+    "excluded_currency": [],
+    "observed_volume": "21500.0",
+    "ambiguity": "Plausible FIFO paths only. Unknown balances and competing sources prevent identification of funds."
+  }
+}

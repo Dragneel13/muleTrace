@@ -1,0 +1,204 @@
+{
+  "schema": "investigation-v1",
+  "accounts": [
+    {
+      "id": "D31",
+      "transactions": [
+        -1300
+      ],
+      "peers": [
+        "D33"
+      ],
+      "patterns": [],
+      "priority": 5,
+      "factors": {
+        "device": 5
+      },
+      "mitigation": {},
+      "unavailable": [
+        "CTGI"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D33",
+      "transactions": [
+        -1300,
+        -1301
+      ],
+      "peers": [
+        "D31",
+        "D32"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D32",
+      "transactions": [
+        -1301
+      ],
+      "peers": [
+        "D33"
+      ],
+      "patterns": [],
+      "priority": 5,
+      "factors": {
+        "device": 5
+      },
+      "mitigation": {},
+      "unavailable": [
+        "CTGI"
+      ],
+      "peak_score": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": -1300,
+      "src": "D31",
+      "dst": "D33",
+      "amount": 300,
+      "ts": 1690800000,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "shared-1",
+      "bank": "SIM Bank 1",
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    },
+    {
+      "id": -1301,
+      "src": "D32",
+      "dst": "D33",
+      "amount": 650,
+      "ts": 1690800030,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "shared-1",
+      "bank": "SIM Bank 2",
+      "priority": null,
+      "factors": [],
+      "patterns": [],
+      "mitigation": []
+    }
+  ],
+  "patterns": [],
+  "networks": [
+    {
+      "id": "network:D31",
+      "accounts": [
+        "D31",
+        "D32",
+        "D33"
+      ],
+      "priority": 5,
+      "candidate": false,
+      "lead": "D31",
+      "signals": [
+        "device"
+      ],
+      "corroborated": false,
+      "mitigation": {},
+      "transactions": [
+        -1301,
+        -1300
+      ]
+    }
+  ],
+  "components": {
+    "weak": [
+      [
+        "D31",
+        "D32",
+        "D33"
+      ]
+    ],
+    "strong": [
+      [
+        "D31"
+      ],
+      [
+        "D32"
+      ],
+      [
+        "D33"
+      ]
+    ],
+    "communities": [
+      [
+        "D31",
+        "D32",
+        "D33"
+      ]
+    ]
+  },
+  "volume": {
+    "INR": 950.0
+  },
+  "alerts": [],
+  "limitations": [
+    "Local review priorities only",
+    "No confirmed account labels",
+    "Device links simulated"
+  ],
+  "trace": {
+    "direction": "forward",
+    "currency": "INR",
+    "reported": "300",
+    "attributable": "300",
+    "unresolved": "0",
+    "terminals": [
+      {
+        "account": "D33",
+        "amount": "300",
+        "path": [
+          -1300
+        ]
+      }
+    ],
+    "links": [
+      {
+        "id": -1300,
+        "ts": 1690800000,
+        "src": "D31",
+        "dst": "D33",
+        "observed": "300",
+        "allocated": "300",
+        "parts": [
+          {
+            "amount": "300",
+            "path": [
+              -1300
+            ]
+          }
+        ]
+      }
+    ],
+    "tied_batches": [],
+    "excluded_currency": [],
+    "observed_volume": "300",
+    "ambiguity": "Plausible FIFO paths only. Unknown balances and competing sources prevent identification of funds."
+  }
+}

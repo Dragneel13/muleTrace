@@ -1,0 +1,517 @@
+{
+  "source": {
+    "csv_sha256": "5b71ce2ea7b47fe6f19da1aa151776b04ec74560a852c2c077df91d20b8b4ef9",
+    "bytes": 996168850,
+    "columns": 12,
+    "records": 9504852
+  },
+  "schema": {
+    "Time": "VARCHAR",
+    "Date": "VARCHAR",
+    "Sender_account": "VARCHAR",
+    "Receiver_account": "VARCHAR",
+    "Amount": "VARCHAR",
+    "Payment_currency": "VARCHAR",
+    "Received_currency": "VARCHAR",
+    "Sender_bank_location": "VARCHAR",
+    "Receiver_bank_location": "VARCHAR",
+    "Payment_type": "VARCHAR",
+    "Is_laundering": "VARCHAR",
+    "Laundering_type": "VARCHAR"
+  },
+  "clean schema": {
+    "transaction_id": "BIGINT",
+    "event_at": "TIMESTAMP",
+    "sender_account": "VARCHAR",
+    "receiver_account": "VARCHAR",
+    "amount": "DOUBLE",
+    "payment_currency": "VARCHAR",
+    "received_currency": "VARCHAR",
+    "sender_bank_location": "VARCHAR",
+    "receiver_bank_location": "VARCHAR",
+    "payment_type": "VARCHAR"
+  },
+  "missing or blank": {
+    "Time": 0,
+    "Date": 0,
+    "Sender_account": 0,
+    "Receiver_account": 0,
+    "Amount": 0,
+    "Payment_currency": 0,
+    "Received_currency": 0,
+    "Sender_bank_location": 0,
+    "Receiver_bank_location": 0,
+    "Payment_type": 0,
+    "Is_laundering": 0,
+    "Laundering_type": 0
+  },
+  "invalid including missing": {
+    "timestamp": 0,
+    "direction": 0,
+    "amount": 0,
+    "payment_currency": 0,
+    "received_currency": 0,
+    "location": 0,
+    "payment_type": 0,
+    "label": 0
+  },
+  "coverage": {
+    "accepted": 9504852,
+    "first_event": "2022-10-07 10:35:19",
+    "last_event": "2023-08-23 10:57:12",
+    "active_days": 321,
+    "backward_steps": 0,
+    "adjacent_ties": 1750941
+  },
+  "India": {
+    "involved": 54455,
+    "domestic": 77,
+    "rupee_either_side": 68283,
+    "involved_positive": 177
+  },
+  "payment_type": [
+    {
+      "payment_type": "Credit card",
+      "n": 2012909,
+      "pct": 21.1777
+    },
+    {
+      "payment_type": "Debit card",
+      "n": 2012103,
+      "pct": 21.16922
+    },
+    {
+      "payment_type": "Cheque",
+      "n": 2011419,
+      "pct": 21.162023
+    },
+    {
+      "payment_type": "ACH",
+      "n": 2008807,
+      "pct": 21.134543
+    },
+    {
+      "payment_type": "Cross-border",
+      "n": 933931,
+      "pct": 9.825834
+    },
+    {
+      "payment_type": "Cash Withdrawal",
+      "n": 300477,
+      "pct": 3.161301
+    },
+    {
+      "payment_type": "Cash Deposit",
+      "n": 225206,
+      "pct": 2.369379
+    }
+  ],
+  "received_currency": [
+    {
+      "received_currency": "UK pounds",
+      "n": 8783655,
+      "pct": 92.412328
+    },
+    {
+      "received_currency": "Euro",
+      "n": 231911,
+      "pct": 2.439922
+    },
+    {
+      "received_currency": "Pakistani rupee",
+      "n": 45993,
+      "pct": 0.48389
+    },
+    {
+      "received_currency": "Yen",
+      "n": 45814,
+      "pct": 0.482006
+    },
+    {
+      "received_currency": "Moroccan dirham",
+      "n": 45748,
+      "pct": 0.481312
+    },
+    {
+      "received_currency": "Albanian lek",
+      "n": 45736,
+      "pct": 0.481186
+    },
+    {
+      "received_currency": "Mexican Peso",
+      "n": 45255,
+      "pct": 0.476125
+    },
+    {
+      "received_currency": "Naira",
+      "n": 45046,
+      "pct": 0.473926
+    },
+    {
+      "received_currency": "Indian rupee",
+      "n": 43757,
+      "pct": 0.460365
+    },
+    {
+      "received_currency": "US dollar",
+      "n": 43664,
+      "pct": 0.459386
+    },
+    {
+      "received_currency": "Swiss franc",
+      "n": 42931,
+      "pct": 0.451675
+    },
+    {
+      "received_currency": "Dirham",
+      "n": 42797,
+      "pct": 0.450265
+    },
+    {
+      "received_currency": "Turkish lira",
+      "n": 42545,
+      "pct": 0.447613
+    }
+  ],
+  "is_laundering": [
+    {
+      "is_laundering": "0",
+      "n": 9494979,
+      "pct": 99.896127
+    },
+    {
+      "is_laundering": "1",
+      "n": 9873,
+      "pct": 0.103873
+    }
+  ],
+  "is_laundering,laundering_type": [
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Small_Fan_Out",
+      "n": 3477717,
+      "pct": 36.58886
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Fan_Out",
+      "n": 2302220,
+      "pct": 24.221524
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Fan_In",
+      "n": 2104285,
+      "pct": 22.139061
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Group",
+      "n": 528351,
+      "pct": 5.55875
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Cash_Withdrawal",
+      "n": 305031,
+      "pct": 3.209214
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Cash_Deposits",
+      "n": 223801,
+      "pct": 2.354597
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Periodical",
+      "n": 210526,
+      "pct": 2.214932
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Plus_Mutual",
+      "n": 155041,
+      "pct": 1.631177
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Mutual",
+      "n": 125335,
+      "pct": 1.318642
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_Foward",
+      "n": 42031,
+      "pct": 0.442206
+    },
+    {
+      "is_laundering": "0",
+      "laundering_type": "Normal_single_large",
+      "n": 20641,
+      "pct": 0.217163
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Structuring",
+      "n": 1870,
+      "pct": 0.019674
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Cash_Withdrawal",
+      "n": 1334,
+      "pct": 0.014035
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Deposit-Send",
+      "n": 945,
+      "pct": 0.009942
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Smurfing",
+      "n": 932,
+      "pct": 0.009806
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Layered_Fan_In",
+      "n": 656,
+      "pct": 0.006902
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Layered_Fan_Out",
+      "n": 529,
+      "pct": 0.005566
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Stacked Bipartite",
+      "n": 506,
+      "pct": 0.005324
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Behavioural_Change_1",
+      "n": 394,
+      "pct": 0.004145
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Bipartite",
+      "n": 383,
+      "pct": 0.00403
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Cycle",
+      "n": 382,
+      "pct": 0.004019
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Fan_In",
+      "n": 364,
+      "pct": 0.00383
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Gather-Scatter",
+      "n": 354,
+      "pct": 0.003724
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Behavioural_Change_2",
+      "n": 345,
+      "pct": 0.00363
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Scatter-Gather",
+      "n": 338,
+      "pct": 0.003556
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Single_large",
+      "n": 250,
+      "pct": 0.00263
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Fan_Out",
+      "n": 237,
+      "pct": 0.002493
+    },
+    {
+      "is_laundering": "1",
+      "laundering_type": "Over-Invoicing",
+      "n": 54,
+      "pct": 0.000568
+    }
+  ],
+  "imbalance": {
+    "negatives_per_positive": 961.7116378000608
+  },
+  "amount by payment currency": [
+    {
+      "payment_currency": "UK pounds",
+      "n": 9099293,
+      "minimum": 3.73,
+      "p50": 6046.22,
+      "p95": 21933.07,
+      "maximum": 12618498.4
+    },
+    {
+      "payment_currency": "Euro",
+      "n": 117164,
+      "minimum": 9.15,
+      "p50": 7640.075000000001,
+      "p95": 25478.66,
+      "maximum": 995675.88
+    },
+    {
+      "payment_currency": "Turkish lira",
+      "n": 27996,
+      "minimum": 15.25,
+      "p50": 7227.9400000000005,
+      "p95": 24162.53,
+      "maximum": 990051.52
+    },
+    {
+      "payment_currency": "Swiss franc",
+      "n": 27492,
+      "minimum": 14.01,
+      "p50": 7535.01,
+      "p95": 24693.25,
+      "maximum": 6812158.18
+    },
+    {
+      "payment_currency": "Dirham",
+      "n": 27263,
+      "minimum": 17.17,
+      "p50": 7159.57,
+      "p95": 23721.16,
+      "maximum": 956193.0
+    },
+    {
+      "payment_currency": "Pakistani rupee",
+      "n": 27196,
+      "minimum": 10.14,
+      "p50": 7585.455,
+      "p95": 24071.28,
+      "maximum": 893360.76
+    },
+    {
+      "payment_currency": "Naira",
+      "n": 27143,
+      "minimum": 13.91,
+      "p50": 7651.66,
+      "p95": 23966.67,
+      "maximum": 980326.83
+    },
+    {
+      "payment_currency": "US dollar",
+      "n": 26061,
+      "minimum": 20.23,
+      "p50": 7547.39,
+      "p95": 23441.67,
+      "maximum": 881277.95
+    },
+    {
+      "payment_currency": "Yen",
+      "n": 25562,
+      "minimum": 10.47,
+      "p50": 7175.765,
+      "p95": 23644.39,
+      "maximum": 828398.2
+    },
+    {
+      "payment_currency": "Moroccan dirham",
+      "n": 25395,
+      "minimum": 18.17,
+      "p50": 7398.51,
+      "p95": 24259.88,
+      "maximum": 5881588.23
+    },
+    {
+      "payment_currency": "Mexican Peso",
+      "n": 24852,
+      "minimum": 5.9,
+      "p50": 7393.635,
+      "p95": 25555.03,
+      "maximum": 1928846.51
+    },
+    {
+      "payment_currency": "Albanian lek",
+      "n": 24778,
+      "minimum": 18.82,
+      "p50": 7154.415,
+      "p95": 23858.39,
+      "maximum": 935820.72
+    },
+    {
+      "payment_currency": "Indian rupee",
+      "n": 24657,
+      "minimum": 13.41,
+      "p50": 7317.02,
+      "p95": 24061.24,
+      "maximum": 985678.03
+    }
+  ],
+  "graph": {
+    "accounts": 855460,
+    "senders": 292715,
+    "receivers": 652266,
+    "both_roles": 89521,
+    "directed_pairs": 887497,
+    "repeat_events": 8617355,
+    "self_transfers": 0,
+    "max_out_degree": 60,
+    "max_in_degree": 50,
+    "median_out_degree": 0.0
+  },
+  "exact duplicates": {
+    "repeated_groups": 0,
+    "rows_in_groups": 0,
+    "excess_rows": 0
+  },
+  "limitations": {
+    "target": "Only transaction outcomes exist. Connectivity does not establish mule status.",
+    "leakage": "Exclude both labels, IDs, future graph activity, complaints and demo copies. Pattern names encode outcomes.",
+    "absent": "No verified customer, KYC, account opening, bank ID, device, session or complaint history.",
+    "scope": "Raw counts except accepted coverage, amounts and graph. No timezone supplied. See docs/data_provenance.md."
+  },
+  "proposed windows": [
+    {
+      "period": "1 train",
+      "n": 6690227,
+      "positives": 6796
+    },
+    {
+      "period": "2 validation",
+      "n": 1429816,
+      "positives": 1436
+    },
+    {
+      "period": "3 test",
+      "n": 1384809,
+      "positives": 1641
+    }
+  ],
+  "demo only": {
+    "accounts": 855581,
+    "banks": 12,
+    "complaints": 9617,
+    "controls": 120,
+    "devices": 269708,
+    "evaluation_truth": 9504972,
+    "sessions": 2942858,
+    "transactions": 9504852
+  }
+}

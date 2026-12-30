@@ -1,0 +1,131 @@
+{
+  "profile": "synthetic-subset-v1",
+  "rows": 67384,
+  "full_benchmark_rows": 9504852,
+  "full_benchmark_alerts": 10351,
+  "coverage_pct": 0.7089,
+  "accounts": 39806,
+  "alerts": 99,
+  "sessions": 21383,
+  "session_coverage_pct": 31.73,
+  "periods": {
+    "train": 62147,
+    "validation": 2703,
+    "test": 2534
+  },
+  "alerts_by_period": {
+    "test": 3,
+    "train": 93,
+    "validation": 3
+  },
+  "tiers": {
+    "high": 99,
+    "low": 43231,
+    "medium": 24054
+  },
+  "first": "2022-10-07 10:35:19",
+  "last": "2023-08-23 10:47:33",
+  "graph_complete": false,
+  "full_benchmark_preserved": true,
+  "score_source": "Original full-history frozen CTGI features (precomputed on full 9.5M benchmark)",
+  "disclosure": "Representative synthetic subset only. Subset statistics are not full-dataset results. Graph coverage is incomplete outside selected accounts and dates.",
+  "selection": "Before 2022-10-09 or either endpoint of 2146 or DuckDB 1.4.3 hash(account) % 1000 = 0 for either endpoint",
+  "files": {
+    "artifacts/models/CTGI.ubj": {
+      "bytes": 213875,
+      "sha256": "17f6b40eeeaf1d10dea2a4eab203ae9ecdbaaa7e2ba06228b80aa6655e2afc47"
+    },
+    "artifacts/models/frozen.json": {
+      "bytes": 10003,
+      "sha256": "ea2824bd239432b35cbed6c2acb5a3b20d140c76c617c89ac6d684ce10d3bef6"
+    },
+    "docs/model_card.md": {
+      "bytes": 6383,
+      "sha256": "4b3dafd8a302cacafd27796329a456a853bad7868deeda1c489563edc2b8a612"
+    },
+    "reports/model_evaluation.json": {
+      "bytes": 45489,
+      "sha256": "08bf715ec4ab7abba707554c1fa4991bdc66071fd110987f208bd863a287736a"
+    },
+    "reports/ablation_study.json": {
+      "bytes": 20515,
+      "sha256": "bb7b1136b08ca98711904d3a35ef7598cc7e53482d1d28e26a61287e1c29c8b1"
+    },
+    "reports/graph_evaluation.json": {
+      "bytes": 2277,
+      "sha256": "fd1bedbabc4cab8ba65e7d3a5490369feebd50e28c7681d75de11c6dd3577ba9"
+    },
+    "reports/shap_CTGI.json": {
+      "bytes": 5313,
+      "sha256": "0f5416f204e65b01ca8e171f7739ae87b14e51c7489ceaa465e3357bc208420b"
+    },
+    "reports/threshold_analysis.json": {
+      "bytes": 10003,
+      "sha256": "ea2824bd239432b35cbed6c2acb5a3b20d140c76c617c89ac6d684ce10d3bef6"
+    },
+    "reports/model_charts/curves.json": {
+      "bytes": 1366275,
+      "sha256": "2c1855bc0bc04b93f37b54565f05e0c874b3a5275ac0fa95bf7a30ce92ab779f"
+    },
+    "reports/ui_precision_recall.json": {
+      "bytes": 34517,
+      "sha256": "65512bff255c87ce7ca8fcd0c4f2b751f920e5a3d540af924d8ac21d929c85b2"
+    },
+    "reports/dataset_audit.json": {
+      "bytes": 11552,
+      "sha256": "d37f698123f19aff1b39aaa24718ddcd5dacd3c22937fdc176e438e1bc980abe"
+    },
+    "data/investigations/case0.json": {
+      "bytes": 10618,
+      "sha256": "684a895c2f854201b0564849c5176e812d8cf2b9c8db360561073eeae28f770f"
+    },
+    "data/investigations/case1.json": {
+      "bytes": 17089,
+      "sha256": "d06fc856d68635f3a2a06237891a49ff49795019ef747ae4ba1b34c8de1aa4ce"
+    },
+    "data/investigations/case2.json": {
+      "bytes": 11101,
+      "sha256": "ec1fc98b762398358cc4ad7a261f34bdb9d934bef6d6d56d82c2ffaaae0d8040"
+    },
+    "data/investigations/case3.json": {
+      "bytes": 3843,
+      "sha256": "82b2f25a48fa018c8e2b2bc9755e956146e42fbd2c57b1269217f3ab3ce1781c"
+    },
+    "data/investigations/case4.json": {
+      "bytes": 112680,
+      "sha256": "781b2956cb9862bfc00822e4ac8c3db63556db56f6958d607ee8a4a3a01dd5a6"
+    },
+    "data/investigations/sender.parquet": {
+      "bytes": 1991885,
+      "sha256": "bd79f4bdf4604f054d5fc1c23bac21eb3bc48c838227cbb72f0a154c26426820"
+    },
+    "data/investigations/receiver.parquet": {
+      "bytes": 2021104,
+      "sha256": "79dc947f131df772f9dfae50dcba46a02e978af9307a5041550cb9fbb916e960"
+    },
+    "data/investigations/scores.parquet": {
+      "bytes": 719100,
+      "sha256": "5d75a16afbfd96399c34ba0b6ed75936502ce3828d494a292ff524ece3035509"
+    },
+    "data/demo/accounts.parquet": {
+      "bytes": 556507,
+      "sha256": "2d432fd9494224229fd2517e2bf6f93dc2ca61e79ed017c24d5cd53924dce061"
+    },
+    "data/demo/sessions.parquet": {
+      "bytes": 285436,
+      "sha256": "49218675668d7718f9aa076ecf67348a74129cffc3446724f12443659d3b6bfa"
+    },
+    "data/features/benchmark/period=train/rows.parquet": {
+      "bytes": 5071211,
+      "sha256": "b93c5bcdbeb74d4ec00aeca25ed515e4fd737cb354bf49d6d202d355c0213e06"
+    },
+    "data/features/benchmark/period=validation/rows.parquet": {
+      "bytes": 390440,
+      "sha256": "334c1e4104aa0884f4895c693523927e3f3fb204cf806ad95ac892aea097e72b"
+    },
+    "data/features/benchmark/period=test/rows.parquet": {
+      "bytes": 366812,
+      "sha256": "ec366e584ea037168bd12610923719a2693ceb6658cebe35a08756585e98a515"
+    }
+  }
+}

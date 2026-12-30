@@ -1,0 +1,120 @@
+{
+  "build": {
+    "edges": 9504852,
+    "alerts": 10351,
+    "seconds": 150.9229679000564,
+    "peak_bytes": 2582274048
+  },
+  "fixtures": [
+    {
+      "case": 0,
+      "patterns": [
+        "fan_out",
+        "pass_through",
+        "split"
+      ],
+      "expected": [
+        "split",
+        "fan_out",
+        "pass_through"
+      ],
+      "candidate": true,
+      "included": 6,
+      "nodes": 6,
+      "edges": 5,
+      "terminal_total": 9000.0,
+      "reported": "9000",
+      "hops": 3,
+      "strict": true
+    },
+    {
+      "case": 1,
+      "patterns": [
+        "fan_in",
+        "fan_out",
+        "merge",
+        "pass_through",
+        "split"
+      ],
+      "expected": [
+        "split",
+        "merge",
+        "fan_out",
+        "fan_in"
+      ],
+      "candidate": true,
+      "included": 7,
+      "nodes": 7,
+      "edges": 8,
+      "terminal_total": 12000.0,
+      "reported": "12000",
+      "hops": 4,
+      "strict": true
+    },
+    {
+      "case": 2,
+      "patterns": [
+        "cycle",
+        "pass_through",
+        "reciprocal"
+      ],
+      "expected": [
+        "cycle",
+        "reciprocal"
+      ],
+      "candidate": true,
+      "included": 3,
+      "nodes": 3,
+      "edges": 5,
+      "terminal_total": 5000.0,
+      "reported": "5000",
+      "hops": 5,
+      "strict": true
+    },
+    {
+      "case": 3,
+      "patterns": [],
+      "expected": [],
+      "candidate": false,
+      "included": 0,
+      "nodes": 3,
+      "edges": 2,
+      "terminal_total": 300.0,
+      "reported": "300",
+      "hops": 1,
+      "strict": true
+    },
+    {
+      "case": 4,
+      "patterns": [
+        "fan_out"
+      ],
+      "expected": [
+        "fan_out"
+      ],
+      "candidate": false,
+      "included": 0,
+      "nodes": 121,
+      "edges": 120,
+      "terminal_total": 21500.0,
+      "reported": "21500.0",
+      "hops": 1,
+      "strict": true
+    }
+  ],
+  "query_ms": [
+    492.53,
+    493.49,
+    489.31,
+    643.41,
+    656.47
+  ],
+  "account": "1009483043",
+  "transaction": 2146,
+  "response_bytes": 137088,
+  "nodes": 40,
+  "edges": 150,
+  "limited": true,
+  "seconds": 3.1047372999601066,
+  "peak_bytes": 290787328
+}

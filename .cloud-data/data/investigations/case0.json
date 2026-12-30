@@ -1,0 +1,540 @@
+{
+  "schema": "investigation-v1",
+  "accounts": [
+    {
+      "id": "D01",
+      "transactions": [
+        -1000
+      ],
+      "peers": [
+        "D02"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D02",
+      "transactions": [
+        -1000,
+        -1001,
+        -1002,
+        -1003
+      ],
+      "peers": [
+        "D01",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "patterns": [
+        "fan_out",
+        "split"
+      ],
+      "priority": 40,
+      "factors": {
+        "flow": 25,
+        "structure": 15
+      },
+      "mitigation": {},
+      "unavailable": [
+        "CTGI"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D03",
+      "transactions": [
+        -1001,
+        -1004
+      ],
+      "peers": [
+        "D02",
+        "D06"
+      ],
+      "patterns": [
+        "pass_through"
+      ],
+      "priority": 25,
+      "factors": {
+        "flow": 25
+      },
+      "mitigation": {},
+      "unavailable": [
+        "CTGI"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D04",
+      "transactions": [
+        -1002
+      ],
+      "peers": [
+        "D02"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D05",
+      "transactions": [
+        -1003
+      ],
+      "peers": [
+        "D02"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    },
+    {
+      "id": "D06",
+      "transactions": [
+        -1004
+      ],
+      "peers": [
+        "D03"
+      ],
+      "patterns": [],
+      "priority": 0,
+      "factors": {},
+      "mitigation": {},
+      "unavailable": [
+        "CTGI",
+        "sender device"
+      ],
+      "peak_score": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": -1000,
+      "src": "D01",
+      "dst": "D02",
+      "amount": 9000,
+      "ts": 1690800000,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "phone-01",
+      "bank": "SIM Bank 1",
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "split"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -1001,
+      "src": "D02",
+      "dst": "D03",
+      "amount": 3000,
+      "ts": 1690800030,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "phone-02",
+      "bank": "SIM Bank 2",
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "fan_out",
+        "split",
+        "pass_through"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -1002,
+      "src": "D02",
+      "dst": "D04",
+      "amount": 3000,
+      "ts": 1690800060,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "phone-02",
+      "bank": "SIM Bank 2",
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "fan_out",
+        "split"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -1003,
+      "src": "D02",
+      "dst": "D05",
+      "amount": 3000,
+      "ts": 1690800090,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "phone-02",
+      "bank": "SIM Bank 2",
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "fan_out",
+        "split"
+      ],
+      "mitigation": []
+    },
+    {
+      "id": -1004,
+      "src": "D03",
+      "dst": "D06",
+      "amount": 3000,
+      "ts": 1690800120,
+      "currency": "INR",
+      "received": "INR",
+      "channel": "SIM IMPS",
+      "provenance": "synthetic fixture",
+      "risk_score": null,
+      "alert": null,
+      "tier": null,
+      "model_version": null,
+      "device": "phone-03",
+      "bank": "SIM Bank 3",
+      "priority": null,
+      "factors": [],
+      "patterns": [
+        "pass_through"
+      ],
+      "mitigation": []
+    }
+  ],
+  "patterns": [
+    {
+      "type": "fan_out",
+      "focus": "D02",
+      "accounts": [
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "transactions": [
+        -1001,
+        -1002,
+        -1003
+      ],
+      "window": [
+        1690800030,
+        1690800090
+      ],
+      "observed": {
+        "events": 3,
+        "seconds": 60
+      },
+      "explanation": "Multiple distinct counterparties in one window",
+      "strength": "structural",
+      "context": "Local observation only",
+      "limitation": "Routine payments can have this shape. No proof of causal flow."
+    },
+    {
+      "type": "split",
+      "focus": "D02",
+      "accounts": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "transactions": [
+        -1000,
+        -1001,
+        -1002,
+        -1003
+      ],
+      "window": [
+        1690800000,
+        1690800090
+      ],
+      "observed": {
+        "events": 4,
+        "seconds": 90
+      },
+      "explanation": "Several later payments approximate one receipt",
+      "strength": "flow",
+      "context": "Local observation only",
+      "limitation": "Routine payments can have this shape. No proof of causal flow."
+    },
+    {
+      "type": "pass_through",
+      "focus": "D03",
+      "accounts": [
+        "D02",
+        "D03",
+        "D06"
+      ],
+      "transactions": [
+        -1001,
+        -1004
+      ],
+      "window": [
+        1690800030,
+        1690800120
+      ],
+      "observed": {
+        "events": 2,
+        "seconds": 90
+      },
+      "explanation": "Similar amount forwarded rapidly",
+      "strength": "flow",
+      "context": "Local observation only",
+      "limitation": "Routine payments can have this shape. No proof of causal flow."
+    }
+  ],
+  "networks": [
+    {
+      "id": "network:D01",
+      "accounts": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "priority": 40,
+      "candidate": true,
+      "lead": "D02",
+      "signals": [
+        "flow",
+        "structure"
+      ],
+      "corroborated": true,
+      "mitigation": {},
+      "transactions": [
+        -1004,
+        -1003,
+        -1002,
+        -1001,
+        -1000
+      ]
+    }
+  ],
+  "components": {
+    "weak": [
+      [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06"
+      ]
+    ],
+    "strong": [
+      [
+        "D01"
+      ],
+      [
+        "D02"
+      ],
+      [
+        "D03"
+      ],
+      [
+        "D04"
+      ],
+      [
+        "D05"
+      ],
+      [
+        "D06"
+      ]
+    ],
+    "communities": [
+      [
+        "D01",
+        "D02",
+        "D04",
+        "D05"
+      ],
+      [
+        "D03",
+        "D06"
+      ]
+    ]
+  },
+  "volume": {
+    "INR": 21000.0
+  },
+  "alerts": [],
+  "limitations": [
+    "Local review priorities only",
+    "No confirmed account labels",
+    "Device links simulated"
+  ],
+  "complaint_seed": -1000,
+  "trace": {
+    "direction": "forward",
+    "currency": "INR",
+    "reported": "9000",
+    "attributable": "9000",
+    "unresolved": "0",
+    "terminals": [
+      {
+        "account": "D04",
+        "amount": "3000",
+        "path": [
+          -1000,
+          -1002
+        ]
+      },
+      {
+        "account": "D05",
+        "amount": "3000",
+        "path": [
+          -1000,
+          -1003
+        ]
+      },
+      {
+        "account": "D06",
+        "amount": "3000",
+        "path": [
+          -1000,
+          -1001,
+          -1004
+        ]
+      }
+    ],
+    "links": [
+      {
+        "id": -1000,
+        "ts": 1690800000,
+        "src": "D01",
+        "dst": "D02",
+        "observed": "9000",
+        "allocated": "9000",
+        "parts": [
+          {
+            "amount": "9000",
+            "path": [
+              -1000
+            ]
+          }
+        ]
+      },
+      {
+        "id": -1001,
+        "ts": 1690800030,
+        "src": "D02",
+        "dst": "D03",
+        "observed": "3000",
+        "allocated": "3000",
+        "parts": [
+          {
+            "amount": "3000",
+            "path": [
+              -1000,
+              -1001
+            ]
+          }
+        ]
+      },
+      {
+        "id": -1002,
+        "ts": 1690800060,
+        "src": "D02",
+        "dst": "D04",
+        "observed": "3000",
+        "allocated": "3000",
+        "parts": [
+          {
+            "amount": "3000",
+            "path": [
+              -1000,
+              -1002
+            ]
+          }
+        ]
+      },
+      {
+        "id": -1003,
+        "ts": 1690800090,
+        "src": "D02",
+        "dst": "D05",
+        "observed": "3000",
+        "allocated": "3000",
+        "parts": [
+          {
+            "amount": "3000",
+            "path": [
+              -1000,
+              -1003
+            ]
+          }
+        ]
+      },
+      {
+        "id": -1004,
+        "ts": 1690800120,
+        "src": "D03",
+        "dst": "D06",
+        "observed": "3000",
+        "allocated": "3000",
+        "parts": [
+          {
+            "amount": "3000",
+            "path": [
+              -1000,
+              -1001,
+              -1004
+            ]
+          }
+        ]
+      }
+    ],
+    "tied_batches": [],
+    "excluded_currency": [],
+    "observed_volume": "21000",
+    "ambiguity": "Plausible FIFO paths only. Unknown balances and competing sources prevent identification of funds."
+  }
+}

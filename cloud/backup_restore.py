@@ -21,7 +21,7 @@ def backup(db_path: Path, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     ts = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     target = out_dir / f'{db_path.stem}-{ts}-{time.time_ns() % 1_000_000:06d}.sqlite'
-    with closing(sqlite3.connect(db_path.as_uri() + '?mode=ro', uri=True)) as src, closing(sqlite3.connect(target)) as dst:
+    with closing(sqlite3.connect(db_path.resolve().as_uri() + '?mode=ro', uri=True)) as src, closing(sqlite3.connect(target)) as dst:
         src.backup(dst)
         check = dst.execute('PRAGMA integrity_check').fetchone()[0]
         if check != 'ok':
@@ -47,9 +47,9 @@ def verify_backup(backup_path: Path) -> dict:
     meta_path = backup_path.with_suffix('.json')
     meta = json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.is_file() else {}
     actual_hash = sha256_file(backup_path)
-    if meta.get('sha256') and meta['sha256'] != actual_hash:
+    if meta.get('sha256') != actual_hash:
         raise RuntimeError('Backup SHA-256 mismatch!')
-    with closing(sqlite3.connect(backup_path.as_uri() + '?mode=ro', uri=True)) as conn:
+    with closing(sqlite3.connect(backup_path.resolve().as_uri() + '?mode=ro', uri=True)) as conn:
         check = conn.execute('PRAGMA integrity_check').fetchone()[0]
         if check != 'ok':
             raise RuntimeError(f'Backup integrity check failed: {check}')
@@ -61,18 +61,19 @@ def verify_backup(backup_path: Path) -> dict:
 def restore(backup_path: Path, db_path: Path, safety_backup_dir: Path | None = None) -> dict:
     report = verify_backup(backup_path)
     safety = None
+    if any(Path(str(db_path)+s).exists() for s in ('-wal','-shm','-journal')):
+        raise RuntimeError('Restore to a fresh path without SQLite sidecars')
+    if db_path.exists() and not safety_backup_dir:
+        raise RuntimeError('Use a fresh destination or supply a safety backup directory')
     if db_path.is_file() and safety_backup_dir is not None:
         safety = str(backup(db_path, safety_backup_dir))
     db_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = db_path.with_name(f'.{db_path.name}.restore-{time.time_ns()}')
     try:
-        with closing(sqlite3.connect(backup_path.as_uri() + '?mode=ro', uri=True)) as src, closing(sqlite3.connect(tmp_path)) as dst:
+        with closing(sqlite3.connect(backup_path.resolve().as_uri() + '?mode=ro', uri=True)) as src, closing(sqlite3.connect(tmp_path)) as dst:
             src.backup(dst)
             if dst.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
                 raise RuntimeError('Staged restore failed integrity check')
-        # Remove stale WAL/SHM before swapping file (service must be stopped during restore).
-        for suffix in ('-wal', '-shm'):
-            Path(str(db_path) + suffix).unlink(missing_ok=True)
         os.replace(tmp_path, db_path)
     finally:
         tmp_path.unlink(missing_ok=True)

@@ -28,7 +28,7 @@
   "graph_complete": false,
   "full_benchmark_preserved": true,
   "score_source": "Original full-history frozen CTGI features (precomputed on full 9.5M benchmark)",
-  "disclosure": "Representative synthetic subset only. Subset statistics are not full-dataset results. Graph coverage is incomplete outside selected accounts and dates.",
+  "disclosure": "Purposively selected synthetic subset. Subset statistics are not full-dataset results. Graph coverage is incomplete outside selected accounts and dates.",
   "selection": "Before 2022-10-09 or either endpoint of 2146 or DuckDB 1.4.3 hash(account) % 1000 = 0 for either endpoint",
   "files": {
     "artifacts/models/CTGI.ubj": {

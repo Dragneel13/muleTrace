@@ -17,7 +17,11 @@ export function Controls({ trail = false }: any) {
       go(undefined, {
         [key]: r.id,
         focus: null,
-        tx: r.request.transaction,
+        tx:
+          r.request.transaction ??
+          (r.request.account === p.account ? p.tx : null),
+        direction: trail ? r.request.direction : p.direction,
+        principal: trail ? r.request.amount : undefined,
         account:
           r.request.account ||
           r.timeline.find((e) => e.id === r.request.transaction)?.src,
@@ -42,64 +46,97 @@ export function Controls({ trail = false }: any) {
           });
         }}
       >
-        <select
-          aria-label="Seed type"
-          value={kind}
-          onChange={(e) => set(e.target.value)}
-        >
-          <option value="account">Account</option>
-          <option value="transaction">Transaction</option>
-        </select>
-        <input
-          key={kind + p[kind]}
-          name="identifier"
-          aria-label="Seed ID"
-          defaultValue={kind === "transaction" ? p.tx : p.account}
-          placeholder="Seed ID"
-          required
-          pattern={kind === "transaction" ? "-?[0-9]+" : "[A-Za-z0-9_-]+"}
-        />
-        <select aria-label="Direction" name="direction">
-          {!trail && <option value="both">Both directions</option>}
-          <option value="forward">Forward</option>
-          <option value="backward">Backward</option>
-        </select>
-        <select name="hops" aria-label="Hops" defaultValue={trail ? 5 : 2}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n} hops
-            </option>
-          ))}
-        </select>
+        <label className="field">
+          Seed type
+          <select
+            aria-label="Seed type"
+            value={kind}
+            onChange={(e) => set(e.target.value)}
+          >
+            <option value="account">Account</option>
+            <option value="transaction">Transaction</option>
+          </select>
+        </label>
+        <label className="field">
+          Seed ID
+          <input
+            key={kind + (kind === "transaction" ? p.tx : p.account)}
+            name="identifier"
+            aria-label="Seed ID"
+            defaultValue={kind === "transaction" ? p.tx : p.account}
+            placeholder="Seed ID"
+            required
+            pattern={kind === "transaction" ? "-?[0-9]+" : "[A-Za-z0-9_-]+"}
+          />
+        </label>
+        <label className="field">
+          Direction
+          <select
+            aria-label="Direction"
+            name="direction"
+            defaultValue={trail ? p.direction : "both"}
+          >
+            {!trail && <option value="both">Both directions</option>}
+            <option value="forward">Forward</option>
+            <option value="backward">Backward</option>
+          </select>
+        </label>
+        <label className="field">
+          Hops (1–5)
+          <select name="hops" aria-label="Hops" defaultValue={trail ? 5 : 2}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                {n} hops
+              </option>
+            ))}
+          </select>
+        </label>
         {trail ? (
           <>
-            <input
-              name="amount"
-              aria-label="Principal"
-              placeholder="Principal"
-              required={kind === "account"}
-              type="number"
-              step="any"
-              min="0.01"
-            />
-            <input
-              name="currency"
-              aria-label="Currency"
-              placeholder="Currency"
-              required={kind === "account"}
-            />
-            <input
-              name="minimum"
-              aria-label="Minimum"
-              placeholder="Minimum"
-              type="number"
-              step="any"
-              min="0"
-            />
+            <label className="field">
+              Principal
+              <input
+                name="amount"
+                defaultValue={p.principal}
+                aria-label="Principal"
+                placeholder="Principal"
+                required={kind === "account"}
+                type="number"
+                step="any"
+                min="0.01"
+              />
+            </label>
+            <label className="field">
+              Currency
+              <input
+                name="currency"
+                aria-label="Currency"
+                placeholder="Currency"
+                required={kind === "account"}
+              />
+            </label>
+            <label className="field">
+              Minimum
+              <input
+                name="minimum"
+                aria-label="Minimum"
+                placeholder="Minimum"
+                type="number"
+                step="any"
+                min="0"
+              />
+            </label>
           </>
         ) : (
           <>
-            <input name="channel" aria-label="Channel" placeholder="Channel" />
+            <label className="field">
+              Channel
+              <input
+                name="channel"
+                aria-label="Channel"
+                placeholder="Channel"
+              />
+            </label>
             <label>
               Edges{" "}
               <input

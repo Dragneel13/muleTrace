@@ -1,4 +1,4 @@
-# Render Blueprint Template — MuleTrace AI FREE Cloud Demo ($0/mo, no credit card required)
+# Render Blueprint Template — MuleTrace AI Optional ephemeral sandbox only
 # Trade-offs on Free tier:
 #   - 0.1 vCPU / 512 MB RAM (keep low concurrency; DuckDB capped at 192 MB)
 #   - Spins down after 15 min idle (~50-60 s cold start on next request)
@@ -16,7 +16,7 @@ services:
     dockerContext: .
     plan: free # $0/mo, 0.1 vCPU, 512 MB RAM, ephemeral storage
     region: singapore
-    healthCheckPath: /api/v1/health
+    healthCheckPath: /api/v1/readiness
     autoDeploy: false
     envVars:
       - key: MULE_MODE
@@ -36,9 +36,9 @@ services:
       - key: MULE_RATE_LIMIT_LOGIN
         value: "10"
       - key: MULE_RATE_LIMIT_WRITE
-        value: "20"
+        value: "30"
       - key: MULE_RATE_LIMIT_READ
-        value: "60"
+        value: "120"
       - key: MULE_TRUST_PROXY
         value: "true"
       - key: MULE_FORCE_HTTPS

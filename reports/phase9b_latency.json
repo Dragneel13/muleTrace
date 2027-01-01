@@ -1,0 +1,92 @@
+{
+  "all": {
+    "requests": 122,
+    "median_ms": 282.7,
+    "p95_ms": 545.7,
+    "max_ms": 997.5
+  },
+  "auth": {
+    "requests": 10,
+    "median_ms": 253.1,
+    "p95_ms": 651.4,
+    "max_ms": 651.4
+  },
+  "readiness": {
+    "requests": 12,
+    "median_ms": 291.9,
+    "p95_ms": 312.3,
+    "max_ms": 312.3
+  },
+  "transactions": {
+    "requests": 5,
+    "median_ms": 299.5,
+    "p95_ms": 364.3,
+    "max_ms": 364.3
+  },
+  "alerts": {
+    "requests": 10,
+    "median_ms": 300.7,
+    "p95_ms": 552.1,
+    "max_ms": 552.1
+  },
+  "copilot": {
+    "requests": 13,
+    "median_ms": 290.5,
+    "p95_ms": 488.1,
+    "max_ms": 488.1
+  },
+  "investigations": {
+    "requests": 5,
+    "median_ms": 329.9,
+    "p95_ms": 548.5,
+    "max_ms": 548.5
+  },
+  "traces": {
+    "requests": 4,
+    "median_ms": 334.7,
+    "p95_ms": 436.0,
+    "max_ms": 436.0
+  },
+  "cases": {
+    "requests": 22,
+    "median_ms": 259.4,
+    "p95_ms": 485.0,
+    "max_ms": 663.6
+  },
+  "scenarios": {
+    "requests": 9,
+    "median_ms": 242.7,
+    "p95_ms": 343.1,
+    "max_ms": 343.1
+  },
+  "replays": {
+    "requests": 20,
+    "median_ms": 250.3,
+    "p95_ms": 301.0,
+    "max_ms": 305.6
+  },
+  "dashboard": {
+    "requests": 2,
+    "median_ms": 289.8,
+    "p95_ms": 326.5,
+    "max_ms": 326.5
+  },
+  "accounts": {
+    "requests": 3,
+    "median_ms": 312.2,
+    "p95_ms": 312.9,
+    "max_ms": 312.9
+  },
+  "evaluation": {
+    "requests": 6,
+    "median_ms": 360.9,
+    "p95_ms": 997.5,
+    "max_ms": 997.5
+  },
+  "datasets": {
+    "requests": 1,
+    "median_ms": 402.2,
+    "p95_ms": 402.2,
+    "max_ms": 402.2
+  }
+}

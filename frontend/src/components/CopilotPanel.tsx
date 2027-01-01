@@ -1,3 +1,4 @@
+import { useEffect as usePanelEffect } from "react";
 import { useState } from "react";
 import { BookOpen, Send, X } from "lucide-react";
 import { api, cache, useData, labels, stamp } from "../api/client";
@@ -13,6 +14,9 @@ export function CopilotPanel({ close }: { close: () => void }) {
   const replay = useData(
     page === "demo" && p.session ? "replays/" + p.session : "",
   );
+  usePanelEffect(() => {
+    document.querySelector<HTMLElement>(".copilot button")?.focus();
+  }, []);
   const context = scopeFor(
     page,
     p,

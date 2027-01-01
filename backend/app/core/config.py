@@ -38,8 +38,8 @@ RATE_LIMIT_WRITE = max(1, int(os.getenv('MULE_RATE_LIMIT_WRITE', '30')))
 RATE_LIMIT_READ = max(1, int(os.getenv('MULE_RATE_LIMIT_READ', '120')))
 MAX_BODY_BYTES = max(1024, int(os.getenv('MULE_MAX_BODY_BYTES', '65536')))
 
-DUCKDB_MEMORY_LIMIT = os.getenv('MULE_DUCKDB_MEMORY_LIMIT', '512MB' if IS_CLOUD else '2GB')
-DUCKDB_THREADS = max(1, int(os.getenv('MULE_DUCKDB_THREADS', '2' if IS_CLOUD else '4')))
+DUCKDB_MEMORY_LIMIT = os.getenv('MULE_DUCKDB_MEMORY_LIMIT', '192MB' if IS_CLOUD else '2GB')
+DUCKDB_THREADS = max(1, int(os.getenv('MULE_DUCKDB_THREADS', '1' if IS_CLOUD else '4')))
 DUCKDB_TEMP_DIR = os.getenv('MULE_DUCKDB_TEMP_DIR', '/tmp/muletrace-spill' if IS_CLOUD else 'data/spill')
 
 ROOT = Path(os.getenv('MULE_INVESTIGATIONS_DIR', 'data/investigations'))
@@ -49,7 +49,7 @@ ACTOR = 'demo-analyst'
 
 @lru_cache(1)
 def load_subset_info() -> dict | None:
-    if not SUBSET_MANIFEST.is_file():
+    if not IS_CLOUD or not SUBSET_MANIFEST.is_file():
         return None
     try:
         data = json.loads(SUBSET_MANIFEST.read_text(encoding='utf-8'))

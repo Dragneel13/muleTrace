@@ -1,4 +1,4 @@
-import { setup, test, expect, start, stop, backend } from "./servers";
+import { signIn, cloud, setup, test, expect, start, stop, backend } from "./servers";
 setup();
 test("Scoped local copilot and analyst approval", async ({ page }) => {
   page.setDefaultTimeout(15000);
@@ -15,10 +15,11 @@ test("Scoped local copilot and analyst approval", async ({ page }) => {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(page.viewportSize()!.width);
     await page.screenshot({
-      path: "../reports/screenshots/copilot/" + name + ".png",
+      path: (cloud ? "../.cloud-state/screenshots/" : "../.cloud-state/offline/") + "copilot/" + name + ".png",
     });
   };
   await page.goto("/#/alerts?dataset=benchmark&tx=2146");
+  await signIn(page);
   await click("Copilot");
   await click("Why was this transaction flagged?");
   await expect(side).toContainText("98.6439");

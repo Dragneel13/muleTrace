@@ -70,11 +70,13 @@ def review_map(dataset):
         return {r['owner']: r['body']['outcome'] for r in reversed(listing(db, 'reviews', dataset=dataset))}
 
 
-def search_cases(db, dataset, status, q, offset, limit):
+def search_cases(db, dataset, status, q, offset, limit,start=None,end=None):
     t = tables['cases']
     query = _scope_actor(select(t), t)
     if dataset:
         query = query.where(t.c.dataset == dataset)
+    if start: query=query.where(func.substr(t.c.created,1,19)>=start.isoformat()[:19])
+    if end: query=query.where(func.substr(t.c.created,1,19)<=end.isoformat()[:19])
     if status:
         query = query.where(t.c.body['status'].as_string() == status)
     if q:

@@ -1,3 +1,4 @@
+import { Simulator } from "../components/Intelligence";
 import { useData, labels, num, readable } from "../api/client";
 import { Facts, Wait, Table, Stats } from "../components/shared";
 import { useSpace } from "../store/workspace";
@@ -45,8 +46,8 @@ export function Datasets() {
             {d.subset && (
               <>
                 {" "}
-                · Representative subset of {num(d.subset.full_benchmark_rows)}{" "}
-                rows ({d.subset.coverage_pct}%). Incomplete graph coverage; not
+                · Selected subset of {num(d.subset.full_benchmark_rows)} rows (
+                {d.subset.coverage_pct}%). Incomplete graph coverage; not
                 full-dataset totals.
               </>
             )}
@@ -107,19 +108,21 @@ export function Evaluation() {
     card = useData("evaluation/card"),
     ab = useData("evaluation/ablation");
   const r = all.data?.result,
-    m = r?.test.CTGI,
-    b = r?.test.BGT,
-    pr = curve.data?.result.display_ctgi || curve.data?.result.test.CTGI.pr;
+    m = r?.test?.CTGI,
+    b = r?.test?.BGT,
+    pr = curve.data?.result.display_ctgi || curve.data?.result.test?.CTGI?.pr;
   return (
     <>
       <p className="notice">
         Synthetic SAML-D test partition · benchmark results do not establish
         real Indian banking performance.
       </p>
+      <Simulator />
       {[all, curve, sh, graph, card, ab].map((q, i) => (
         <Wait key={i} q={q} />
       ))}
-      {m && (
+      {r && (!m || !b) && <p>Both held-out model results are required for a comparison.</p>}
+      {m && b && (
         <>
           <Stats
             items={{
@@ -133,8 +136,10 @@ export function Evaluation() {
           <div className="insight">
             <strong>Context-Aware Temporal Graph Intelligence · CTGI</strong>
             <p>
-              Adding context to the behavioural, graph and temporal model at
-              their respective frozen cutoffs changed precision from{" "}
+              These are synthetic transaction results. Account priorities are
+              heuristics and network candidates are review leads. Adding context
+              to the behavioural, graph and temporal model (BGT) at their
+              respective frozen cutoffs changed precision from{" "}
               {pct(b.precision)} to {pct(m.precision)} and recall from{" "}
               {pct(b.recall)} to {pct(m.recall)}. False positives fell from{" "}
               {num(b.matrix[0][1])} to {num(m.matrix[0][1])}. Missed positives

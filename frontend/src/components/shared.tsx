@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { EvidencePanel } from "../components/Intelligence";
+import { useState, useRef, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
   api,
@@ -24,12 +25,14 @@ export function Wait({ q }: any) {
 export function Empty() {
   return <p className="empty">No matching records</p>;
 }
-export function Stats({ items }: any) {
+export function Stats({ items, actions }: any) {
   return (
     <section className="stats">
       {Object.entries(items).map(([k, v]: any) => (
         <div key={k}>
-          <small>{k}</small>
+          <small>
+            {actions?.[k] ? <button onClick={actions[k]}>{k}</button> : k}
+          </small>
           <strong>
             {typeof v === "number" ? num(v) : (v ?? "Unavailable")}
           </strong>
@@ -71,26 +74,91 @@ export function Facts({ items }: any) {
   );
 }
 export function Table({ cols, rows, on, selected }: any) {
+  const [sort, order] = useState<{ key: string; dir: number }>();
+  const value = (r, k) => {
+    const col = cols[k];
+    const raw =
+      typeof col === "string"
+        ? r[col]
+        : ((
+            {
+              Amount: r.amount,
+              CTGI: r.risk_score,
+              Review: r.review,
+              Time: r.ts,
+              "Event time": r.ts,
+              Allocated: r.allocated,
+              Observed: r.observed,
+            } as any
+          )[k] ?? col(r));
+    return raw?.props?.children ?? raw ?? "";
+  };
   if (!rows?.length) return <Empty />;
+  const sorted =
+    sort && cols[sort.key]
+      ? [...rows].sort((a, b) => {
+          const x = value(a, sort.key),
+            y = value(b, sort.key);
+          return (
+            sort.dir *
+            (typeof x === "number" && typeof y === "number"
+              ? x - y
+              : String(x).localeCompare(String(y), "en", { numeric: true }))
+          );
+        })
+      : rows;
   return (
-    <div className="scroll">
+    <div
+      className="scroll"
+      tabIndex={0}
+      role="region"
+      aria-label="Records · sort visible rows by column"
+    >
       <table>
         <thead>
           <tr>
             {Object.keys(cols).map((k) => (
-              <th key={k}>{k}</th>
+              <th
+                key={k}
+                aria-sort={
+                  sort?.key === k
+                    ? sort.dir === 1
+                      ? "ascending"
+                      : "descending"
+                    : "none"
+                }
+              >
+                {["Action", "Details"].includes(k) ? (
+                  k
+                ) : (
+                  <button
+                    title="Sort visible rows"
+                    onClick={() =>
+                      order({ key: k, dir: sort?.key === k ? -sort.dir : 1 })
+                    }
+                  >
+                    {k} {sort?.key === k ? (sort.dir === 1 ? "↑" : "↓") : "↕"}
+                  </button>
+                )}
+              </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((r, j) => (
+          {sorted.map((r, j) => (
             <tr
               key={j}
               className={selected?.(r) ? "chosen" : ""}
               tabIndex={on ? 0 : undefined}
               onClick={() => on?.(r)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") on?.(r);
+                if (
+                  e.target === e.currentTarget &&
+                  (e.key === "Enter" || e.key === " ")
+                ) {
+                  e.preventDefault();
+                  on?.(r);
+                }
               }}
             >
               {Object.entries(cols).map(([k, v]: any) => (
@@ -140,11 +208,48 @@ export function Events({
       cols={{
         ID: "id",
         Amount: (r) => <strong>{cash(r.amount, r.currency)}</strong>,
-        ...extra,
-        "Event time": (r) => stamp(r.ts),
-        Sender: "src",
-        Receiver: "dst",
-        Channel: "channel",
+        ...(priority
+          ? {
+              Reason: (r) =>
+                r.alert ? (
+                  <span>
+                    CTGI alert
+                    <br />
+                    Frozen threshold met
+                  </span>
+                ) : r.risk_score == null ? (
+                  "Graph evidence only"
+                ) : (
+                  "Below cutoff"
+                ),
+              Priority: (r) => r.tier || "Unavailable",
+              ...extra,
+              Action: (r) => (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    go("alerts", { tx: r.id });
+                  }}
+                >
+                  Inspect
+                </button>
+              ),
+              Details: (r) => (
+                <details onClick={(e) => e.stopPropagation()}>
+                  <summary>Transfer</summary>
+                  {r.src} → {r.dst}
+                  <br />
+                  {r.channel} · {stamp(r.ts)}
+                </details>
+              ),
+            }
+          : {
+              ...extra,
+              "Event time": (r) => stamp(r.ts),
+              Sender: "src",
+              Receiver: "dst",
+              Channel: "channel",
+            }),
       }}
     />
   );
@@ -165,11 +270,20 @@ export function Save({
   kind: Entity["kind"];
   id: string | number;
 }) {
-  const { p, go, dataset } = useSpace(),
+  const { p, go, dataset, range } = useSpace(),
     [open, set] = useState(false),
     [destination, pick] = useState(p.case || "");
   const [search, searchCases] = useState(""),
     [offset, page] = useState(0);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dismiss = () => {
+    set(false);
+    trigger.current?.focus();
+  };
+  const dialog = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (open) dialog.current?.querySelector("input")?.focus();
+  }, [open]);
   const cases = useData(open ? "cases" : "", {
     dataset,
     limit: 15,
@@ -178,19 +292,30 @@ export function Save({
   });
   const m = useMutation({
     mutationFn: (f: any) => {
-      const base = { ref: String(id), kind, reason: f.reason };
+      const base = {
+        ref: String(id),
+        kind,
+        reason: f.reason,
+        ...(kind === "account"
+          ? { profile: p.reference, start: range.start, end: range.end }
+          : {}),
+      };
       return destination
         ? api("cases/" + destination + "/entities", {}, base)
         : api("cases", {}, { ...base, title: f.title, dataset });
     },
     onSuccess: (r) => {
       cache.invalidateQueries();
-      go("cases", { case: r.id, saved: "Evidence saved" });
+      go("cases", {
+        case: r.id,
+        saved: "Evidence saved",
+        guide: p.guide === "4" ? "5" : null,
+      });
     },
   });
   return (
     <>
-      <button onClick={() => set(true)}>
+      <button ref={trigger} onClick={() => set(true)}>
         <FolderPlus size={15} />
         Save to case
       </button>
@@ -198,6 +323,15 @@ export function Save({
         <div className="shade">
           <form
             role="dialog"
+            ref={dialog}
+            aria-modal="true"
+            aria-label="Save evidence"
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && !m.isPending) {
+                e.stopPropagation();
+                dismiss();
+              }
+            }}
             className="panel modal"
             onSubmit={(e) => {
               e.preventDefault();
@@ -211,7 +345,8 @@ export function Save({
               <button
                 type="button"
                 aria-label="Close"
-                onClick={() => set(false)}
+                disabled={m.isPending}
+                onClick={dismiss}
               >
                 <X />
               </button>
@@ -278,11 +413,24 @@ export function Save({
                 </label>
                 <label>
                   New case title
-                  <input name="title" required disabled={!!destination} />
+                  <input
+                    name="title"
+                    defaultValue={p.guide ? "Reported payment review" : ""}
+                    required
+                    disabled={!!destination}
+                  />
                 </label>
                 <label>
                   Evidence reason
-                  <input name="reason" required />
+                  <input
+                    name="reason"
+                    defaultValue={
+                      p.guide
+                        ? "Review simulated payment allocation and verify opening balances"
+                        : ""
+                    }
+                    required
+                  />
                 </label>
                 <button className="primary" disabled={m.isPending}>
                   Confirm save
@@ -305,9 +453,16 @@ export function Action({
   label,
   confirm = false,
 }: any) {
+  const { notes, dataset } = useSpace();
+  const draftKey = dataset + "/" + path + "/" + label;
+  const reason = useRef<HTMLInputElement>(null);
   const m = useMutation({
     mutationFn: (body: any) => api(path, params, body, method),
-    onSuccess: () => cache.invalidateQueries(),
+    onSuccess: () => {
+      notes.delete(draftKey);
+      if (reason.current) reason.current.value = "";
+      return cache.invalidateQueries();
+    },
   });
   return (
     <form
@@ -322,6 +477,12 @@ export function Action({
       <input
         name="reason"
         aria-label={label + " reason"}
+        ref={reason}
+        key={draftKey}
+        defaultValue={notes.get(draftKey) || ""}
+        onChange={(e) => {
+          if (label === "Add note") notes.set(draftKey, e.target.value);
+        }}
         required
         placeholder={
           label === "Add note" ? "Analyst note" : "Reason for decision"
@@ -403,6 +564,7 @@ export function Evidence({ id, close }: any) {
             </button>
             <Save kind={e.alert ? "alert" : "transaction"} id={id} />
           </div>
+          <EvidencePanel kind={e.alert ? "alert" : "transaction"} id={id} />
           <p>
             {a.patterns.map((v) => readable(v.type)).join(", ") ||
               "No local pattern returned"}{" "}
@@ -422,7 +584,8 @@ export function Evidence({ id, close }: any) {
             Margin shifts from source features. Scores do not establish guilt.
           </small>
           <Wait q={s} />
-          {s.data &&
+          {s.data?.status === "unavailable" && <p>{s.data.reason}</p>}
+          {s.data?.increasing &&
             ["increasing", "decreasing"].map((k) => (
               <div key={k}>
                 <h4>{k}</h4>

@@ -1,3 +1,5 @@
+> **Historical assessment.** For current pricing, security settings and deployment commands use the [operator guide](phase9a_operations.md) and [measured verification](../reports/phase9a_verification.md). Earlier readiness statements and upload instructions below are superseded.
+
 # MuleTrace AI — Phase 9A Deployment Preparation Report
 
 **Status:** Complete — Ready for hosting selection & Phase 9B approval.  

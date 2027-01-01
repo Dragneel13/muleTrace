@@ -1,8 +1,8 @@
-# MuleTrace AI â€” Lightweight Cloud Demo Backend
+# MuleTrace AI — Lightweight Cloud Demo Backend
 # Build from repository root after running: python cloud/prepare.py
 # DO NOT bundle the full 3.3 GB offline data/ directory.
 
-FROM python:3.11-slim AS builder
+FROM python:3.11-slim-bookworm AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -11,7 +11,7 @@ WORKDIR /wheels
 COPY cloud/requirements.txt ./requirements.txt
 RUN pip wheel --wheel-dir=/wheels -r requirements.txt
 
-FROM python:3.11-slim AS runtime
+FROM python:3.11-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -35,31 +35,30 @@ RUN groupadd --system --gid 10001 muletrace \
     && mkdir -p /app /srv/muletrace/state /tmp/muletrace-state /tmp/muletrace-spill \
     && chown -R muletrace:muletrace /srv/muletrace /tmp/muletrace-state /tmp/muletrace-spill
 
-COPY --from=builder /wheels /wheels
-COPY cloud/requirements.txt /tmp/requirements.txt
-RUN pip install --no-index --find-links=/wheels -r /tmp/requirements.txt \
-    && rm -rf /wheels /tmp/requirements.txt
+RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels pip install --no-index --find-links=/wheels -r /wheels/requirements.txt
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+COPY cloud/serve.py /app/cloud/serve.py
 
 WORKDIR /app
 
 # Application code & configs
-COPY --chown=muletrace:muletrace backend/__init__.py /app/backend/__init__.py
-COPY --chown=muletrace:muletrace backend/app /app/backend/app
-COPY --chown=muletrace:muletrace src /app/src
-COPY --chown=muletrace:muletrace configs /app/configs
-COPY --chown=muletrace:muletrace cloud/verify_bundle.py /app/cloud/verify_bundle.py
-COPY --chown=muletrace:muletrace cloud/backup_restore.py /app/cloud/backup_restore.py
+COPY backend/__init__.py /app/backend/__init__.py
+COPY backend/app /app/backend/app
+COPY src /app/src
+COPY configs /app/configs
+COPY cloud/verify_bundle.py /app/cloud/verify_bundle.py
+COPY cloud/backup_restore.py /app/cloud/backup_restore.py
 
 # Lightweight verified synthetic cloud subset (~12.7 MiB)
-COPY --chown=muletrace:muletrace .cloud-data/data /app/data
-COPY --chown=muletrace:muletrace .cloud-data/artifacts /app/artifacts
-COPY --chown=muletrace:muletrace .cloud-data/reports /app/reports
-COPY --chown=muletrace:muletrace .cloud-data/docs /app/docs
-COPY --chown=muletrace:muletrace .cloud-data/subset.json /app/subset.json
+COPY .cloud-data/data /app/data
+COPY .cloud-data/artifacts /app/artifacts
+COPY .cloud-data/reports /app/reports
+COPY .cloud-data/docs /app/docs
+COPY .cloud-data/subset.json /app/subset.json
 
 RUN python /app/cloud/verify_bundle.py --root /app
 
-USER muletrace
+
 EXPOSE 8000
 
 VOLUME ["/srv/muletrace/state"]
@@ -67,4 +66,4 @@ VOLUME ["/srv/muletrace/state"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import os,urllib.request; p=os.getenv('PORT','8000'); urllib.request.urlopen(f'http://127.0.0.1:{p}/api/v1/health', timeout=4).read()" || exit 1
 
-CMD ["sh", "-c", "exec uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --no-access-log --proxy-headers --forwarded-allow-ips=*"]
+CMD ["python", "/app/cloud/serve.py"]

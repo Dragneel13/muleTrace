@@ -19,13 +19,31 @@ export function Canvas({ data, expand, replay = false }: any) {
     [min, setMin] = useState(0),
     [filter, setFilter] = useState(""),
     [tab, show] = useState("Evidence");
-  const sel = data.timeline.find((e) => "t" + e.id === focus),
+  const [target, aim] = useState(""),
+    [hidden, hide] = useState<string[]>([]);
+  const allowed = new Set(
+    data.accounts
+      .filter((n) => n.priority >= min && !hidden.includes("a" + n.id))
+      .map((n) => n.id),
+  );
+  const visible = data.timeline.filter(
+    (e) =>
+      allowed.has(e.src) && allowed.has(e.dst) && !hidden.includes("t" + e.id),
+  );
+  const paths = new Map<string, number[]>([[source, []]]);
+  if (target)
+    for (const [id, ids] of paths)
+      for (const e of visible) {
+        if (e.src === id && !paths.has(e.dst)) paths.set(e.dst, [...ids, e.id]);
+      }
+  const route = target ? paths.get(target) : undefined;
+  const sel = visible.find((e) => "t" + e.id === focus),
     node = data.accounts.find((a) => "a" + a.id === focus),
     pat = focus.startsWith("p") ? data.patterns[+focus.slice(1)] : null;
   useEffect(() => {
     if (!replay && p.focus) select(p.focus);
   }, [p.focus]);
-  const related = data.timeline.filter((e) =>
+  const related = visible.filter((e) =>
     node
       ? node.transactions.includes(e.id)
       : pat
@@ -332,7 +350,14 @@ export function Canvas({ data, expand, replay = false }: any) {
     const g = cy.current!,
       x = g.$id(focus);
     g.elements().removeClass("mark muted");
-    if (pat) {
+    if (route) {
+      g.elements().addClass("muted");
+      for (const id of route)
+        g.$id("t" + id)
+          .addClass("mark")
+          .closedNeighborhood()
+          .removeClass("muted");
+    } else if (pat) {
       g.elements().addClass("muted");
       for (const e of related)
         g.$id("t" + e.id)
@@ -347,14 +372,16 @@ export function Canvas({ data, expand, replay = false }: any) {
       const n = data.accounts.find((n) => "a" + n.id === el.id());
       el.style(
         "display",
-        el.hasClass("hidden") || (n && n.priority < min) ? "none" : "element",
+        hidden.includes(el.id()) || (n && n.priority < min)
+          ? "none"
+          : "element",
       );
     });
     if (sel)
       box.current?.parentElement?.parentElement
         ?.querySelector("tr.chosen")
         ?.scrollIntoView({ block: "nearest" });
-  }, [focus, data, min]);
+  }, [focus, data, min, target, hidden]);
   const zoom = (v: number) => {
     const g = cy.current!;
     g.zoom({
@@ -371,6 +398,38 @@ export function Canvas({ data, expand, replay = false }: any) {
           {data.networks.filter((n) => n.candidate).length} candidate groups ·{" "}
           {data.accounts.length} accounts · {data.timeline.length} events ·{" "}
           {data.patterns.length} patterns
+          <details>
+            <summary>Member support · bounded evidence</summary>
+            <small>
+              {data.coverage_disclosure || "Observed edges only"} ·{" "}
+              {data.limited ? "Truncated" : "Local"} · one point per distinct
+              alert sender event or focal pattern event, capped at three per
+              member. Separate from candidate rule.
+            </small>
+            {data.networks.map((n) => (
+              <div key={n.id}>
+                <b>{n.review_points ?? "—"} review points</b>
+                {n.contributions?.map((c) => (
+                  <div key={c.account}>
+                    {c.account} · {c.points} ·{" "}
+                    {c.events.length
+                      ? c.events.join(", ")
+                      : "incidental / no independent support"}{" "}
+                    ·{" "}
+                    {Object.keys(c.mitigation || {})
+                      .map((k) =>
+                        readable(
+                          typeof c.mitigation[k] === "string"
+                            ? c.mitigation[k]
+                            : k,
+                        ),
+                      )
+                      .join(", ")}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </details>
           {data.networks.slice(0, 3).map((n) => (
             <div key={n.id}>
               <strong>
@@ -411,16 +470,16 @@ export function Canvas({ data, expand, replay = false }: any) {
               [Plus, "Zoom in", () => zoom(1.25)],
               [Minus, "Zoom out", () => zoom(0.8)],
               [Scan, "Fit", () => cy.current.fit(undefined, 42)],
-              [Maximize, "Fullscreen", () => toggle(!full)],
               [
-                EyeOff,
-                "Hide selected",
-                () =>
-                  cy.current
-                    .$id(focus)
-                    .addClass("hidden")
-                    .style("display", "none"),
+                Scan,
+                "Focus selection",
+                () => {
+                  const x = cy.current.$id(focus);
+                  if (x.length) cy.current.fit(x.closedNeighborhood(), 36);
+                },
               ],
+              [Maximize, "Fullscreen", () => toggle(!full)],
+              [EyeOff, "Hide selected", () => hide([...hidden, focus])],
               [
                 Undo2,
                 "Restore",
@@ -429,6 +488,8 @@ export function Canvas({ data, expand, replay = false }: any) {
                     .elements()
                     .removeClass("hidden")
                     .style("display", "element");
+                  hide([]);
+                  aim("");
                   setMin(0);
                 },
               ],
@@ -440,7 +501,7 @@ export function Canvas({ data, expand, replay = false }: any) {
           </div>
           <div className="legend">
             ■ Source　○ Account　⬡ Priority ≥35　◇ Device · dashed link　→
-            Transfer
+            Transfer · sender → recipient
             <select
               aria-label="Node priority"
               value={min}
@@ -454,8 +515,28 @@ export function Canvas({ data, expand, replay = false }: any) {
         <h3>
           Event timeline <small>Same-time events are unordered</small>
         </h3>
+        <select
+          aria-label="Directed path"
+          value={target}
+          onChange={(e) => aim(e.target.value)}
+        >
+          <option value="">Highlight path from {source}</option>
+          {data.accounts
+            .filter((n) => n.id !== source && allowed.has(n.id))
+            .map((n) => (
+              <option key={n.id}>{n.id}</option>
+            ))}
+        </select>
+        {target && (
+          <small>
+            {route
+              ? "Directed edges · " + route.join(" → ")
+              : "No visible directed path"}{" "}
+            · connectivity only
+          </small>
+        )}
         <Events
-          rows={data.timeline}
+          rows={visible}
           selected={(e) => "t" + e.id === focus}
           on={(e) => choose("t" + e.id)}
           extra={{ Patterns: (e) => e.patterns?.map(readable).join(", ") }}

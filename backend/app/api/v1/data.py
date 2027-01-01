@@ -1,3 +1,5 @@
+from pydantic import Field
+from ...services.review import compare
 from fastapi import APIRouter,Query,HTTPException
 from typing import Annotated,Literal,get_args
 from collections import Counter
@@ -61,7 +63,7 @@ def catalogue(dataset:Dataset)->Result:
                 quality='fixture checks only' if l.fixture else json.loads(Path('reports/dataset_audit.json').read_text())['invalid including missing'])
             if is_subset:
                 out.update(
-                    provenance=('representative subset · ' + out['provenance']),
+                    provenance=('selected subset · ' + out['provenance']),
                     quality_scope='Original full 9.5M benchmark audit (not recomputed on subset)',
                     subset=subset,
                 )
@@ -81,7 +83,7 @@ def dashboard_data(dataset,start,end,stamp):
         db=l.db
         where=' from ledger where ts between ? and ? '
         def run(cols,suffix=''): return rows(db,'select '+cols+where+suffix,[start,end])
-        return dict(overview=run('count(*) transactions,countif(alert) alerts')[0],
+        return dict(overview=run('count(*) transactions,coalesce(countif(alert),0) alerts')[0],
             trends=run('ts//86400 day_number,count(*) transactions,countif(alert) alerts','group by all order by 1'),
             tiers=run('tier,count(*) n','group by all'),channels=run('channel,count(*) n','and alert group by all'),
             volumes=run('currency,sum(amount) amount','group by all'),
@@ -96,12 +98,48 @@ def dashboard(w:Annotated[Window,Query()])->Result:
     with session() as db:
         cases=listing(db,'cases',dataset=d)
         graphs=listing(db,'investigations',dataset=d)
-    active=lambda r:w.start.isoformat()<=r['created'][:26]<=w.end.isoformat()
+    active=lambda r:w.start.isoformat()[:19]<=r['created'][:19]<=w.end.isoformat()[:19]
     subset=load_subset_info()
     return dict(dataset=d,**dashboard_data(d,epoch(w.start),epoch(w.end),version(d)),
         cases=Counter(c['body']['status'] for c in cases if active(c)),
         saved_candidate_occurrences=sum(n['candidate'] for r in graphs if active(r) for n in r['body']['networks']),
         subset=subset if (subset and not d.startswith('case')) else None)
+
+@router.get('/context')
+def restore(dataset:Dataset, account:Key|None=None,tx:int|None=None,originTx:int|None=None,
+            graph:Key|None=None,trace:Key|None=None,case:Key|None=None,replay:Key|None=None,
+            revision:str|None=Query(None,max_length=32))->Result:
+    current=str(version(dataset))
+    if revision and revision!=current: raise HTTPException(409,'Dataset version changed')
+    with session() as db:
+        for table,key in [('investigations',graph),('traces',trace),('cases',case),('sessions',replay)]:
+            if key: get(db,table,key,dataset)
+    if account or tx is not None or originTx is not None:
+        with ledger(dataset) as l:
+            if account and not l.db.execute('select 1 from ledger where src=? or dst=? limit 1',[account,account]).fetchone():
+                raise HTTPException(404,'Account unavailable')
+            for tid in {tx,originTx}-{None}: l.detail(tid)
+    return dict(dataset=dataset,revision=current)
+
+class Queue(Search):
+    hours:int=Field(24,ge=1,le=168)
+    rank:Literal['priority','age','reason']='priority'
+
+class Sample(Search):
+    seed:int=Field(0,ge=0,le=4294967295)
+    alerts_only:bool=False
+
+@router.get('/queue')
+def queue(s:Annotated[Queue,Query()])->Page:
+    with ledger(s.dataset) as l: return l.search(s,'groups')
+
+@router.get('/sample')
+def sample(s:Annotated[Sample,Query()])->Result:
+    with ledger(s.dataset) as l: return l.search(s,'sample')
+
+@router.get('/transactions')
+def transactions(s:Filters)->Page:
+    with ledger(s.dataset) as l: return l.search(s,'transactions')
 
 @router.get('/alerts')
 def alerts(s:Filters)->Page:
@@ -128,8 +166,12 @@ def explain(tid:int,dataset:Dataset='benchmark')->Result:
     with ledger(dataset) as l:
         e=l.detail(tid)
         if l.fixture: return dict(dataset=dataset,status='unavailable')
-    return dict(dataset=dataset,id=tid,provenance=e['provenance'],partition_name=e['partition_name'],
-        **explanation(dataset,tid,(version(dataset),MODEL.stat().st_mtime_ns)))
+    try:
+        result=explanation(dataset,tid,(version(dataset),MODEL.stat().st_mtime_ns))
+    except (OSError,HTTPException) as exc:
+        if isinstance(exc,HTTPException) and exc.status_code!=503: raise
+        return dict(dataset=dataset,id=tid,status='unavailable',reason='TreeSHAP source artifact unavailable')
+    return dict(dataset=dataset,id=tid,provenance=e['provenance'],partition_name=e['partition_name'],**result)
 
 @router.get('/accounts')
 def accounts(s:Filters)->Page:
@@ -154,7 +196,9 @@ def profile(account:Key,w:Annotated[Window,Query()])->Result:
     if w.dataset=='replay':
         with ledger(w.dataset) as l:
             metadata=rows(l.db,"from 'data/demo/accounts.parquet' where account_id=?",[account])
-    return dict(dataset=w.dataset,account=local,limited=graph['limited'],kyc='unavailable',
+    with ledger(w.dataset) as l:
+        windows=compare(l.db,account,epoch(w.start),epoch(w.end))
+    return dict(dataset=w.dataset,windows=windows,account=local,limited=graph['limited'],kyc='unavailable',
         devices=devices,device_status='simulated' if devices else 'unavailable',simulated_profile=metadata,
         incoming=[e for e in graph['timeline'] if e['dst']==account],outgoing=[e for e in graph['timeline'] if e['src']==account])
 
@@ -179,6 +223,28 @@ def create_trace(g:Trail)->Trace:
 def saved_trace(key:Key)->Trace:
     with session() as db: return dict(id=key,**get(db,'traces',key)['body'])
 
+from ...schemas.intelligence import Assumptions, Impact
+from ...services.review import project
+
+
+@router.get('/evaluation/impact')
+def impact(inputs:Annotated[Assumptions,Query()])->Impact:
+    try:
+        result=json.loads(Path('reports/model_evaluation.json').read_text())['test']
+        policy=json.loads(Path('reports/threshold_analysis.json').read_text())
+        frozen=json.loads(Path('artifacts/models/frozen.json').read_text())
+        if policy!=frozen: raise ValueError('Policy mismatch')
+        points=[project(k,result[k]['matrix'],policy['thresholds'][k]['high'],inputs)
+                for k in ('BGT','CTGI') if k in result and k in policy['thresholds']]
+        points=[p for p in points if p is not None]
+        comparable=len(points)==2 and len({(p.n,p.tp+p.fn) for p in points})==1
+        return Impact(version='impact-v1',artifact=policy['version'],coverage='Synthetic SAML-D · held-out test',
+            comparable=comparable,points=points,warning=None if comparable else
+            'Comparable held-out counts unavailable. Do not compare models.')
+    except (OSError,KeyError,TypeError,ValueError) as exc:
+        raise HTTPException(503,'Frozen operating point files unavailable or inconsistent') from exc
+
+
 @router.get('/evaluation/{section}')
 def evaluation(section:Literal['comparison','ablation','confusion','pr','thresholds','capacity','shap','graph','card'])->Result:
     files={'ablation':'ablation_study','pr':'model_charts/curves','shap':'shap_CTGI','graph':'graph_evaluation','thresholds':'threshold_analysis'}
@@ -190,6 +256,6 @@ def evaluation(section:Literal['comparison','ablation','confusion','pr','thresho
         if section in ('confusion','capacity'):
             result={k:v['matrix' if section=='confusion' else 'capacity'] for k,v in result['test'].items()}
     return dict(warning='Synthetic benchmark only. No validation on real Indian banking traffic.',
-        benchmark_scope='Original full 9,504,852-row benchmark evaluation (preserved separately from any cloud subset)',
+        benchmark_scope='Frozen test partition (1,384,809 transactions) from the original 9,504,852-row benchmark. Independent of the serving subset.',
         result=result)
 

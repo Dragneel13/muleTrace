@@ -1,17 +1,17 @@
 {
-  "measured_at_utc": "2026-12-30T07:52:20Z",
+  "measured_at_utc": "2026-12-30T10:08:09Z",
   "python": "3.11.9",
   "disk": {
-    "full_data_dir_bytes": 3338174251,
+    "full_data_dir_bytes": 3338432299,
     "investigations_bytes": 620937802,
     "demo_bytes": 266026629,
     "features_benchmark_bytes": 1105913530,
     "models_bytes": 1404970,
-    "reports_bytes": 9175160,
-    "frontend_dist_bytes": 1657023,
+    "reports_bytes": 9178630,
+    "frontend_dist_bytes": 1657139,
     "venv_bytes": 547933947,
-    "cloud_data_bundle_bytes": 13547440,
-    "backend_code_bytes": 271285,
+    "cloud_data_bundle_bytes": 13546918,
+    "backend_code_bytes": 276837,
     "src_code_bytes": 226250
   },
   "packages": {
@@ -36,89 +36,89 @@
   "local_full_profile": {
     "mode": "local",
     "subset": false,
-    "import_seconds": 8.482,
-    "startup_seconds": 9.07,
+    "import_seconds": 1.873,
+    "startup_seconds": 1.995,
     "rss_mib": {
       "after_import": {
-        "current": 0.64,
-        "peak": 163.07
+        "current": 164.37,
+        "peak": 164.37
       },
       "after_startup": {
-        "current": 0.64,
-        "peak": 165.97
+        "current": 166.9,
+        "peak": 166.9
       },
       "after_sequential": {
-        "current": 0.75,
-        "peak": 402.86
+        "current": 284.59,
+        "peak": 327.15
       },
       "after_concurrent_4x": {
-        "current": 0.75,
-        "peak": 449.62
+        "current": 295.98,
+        "peak": 375.29
       }
     },
     "sqlite_bytes": 700416,
     "latencies_ms": {
-      "readiness": 569.4,
-      "dashboard_replay_cold": 133.4,
-      "dashboard_replay_warm": 18.1,
-      "dashboard_benchmark_cold": 23.2,
-      "alerts_high_top25": 242.1,
-      "tx_detail_2146": 1376.6,
-      "shap_2146_cold": 794.0,
-      "shap_2146_warm": 405.6,
-      "account_1009483043": 1011.0,
-      "graph_1hop_2146": 1164.2,
-      "graph_2hop_2146": 3889.2,
-      "graph_5hop_2146": 3300.8,
-      "trace_case1": 1040.3,
-      "scenarios_all": 20.8,
-      "copilot_2146": 999.2,
-      "evaluation_comparison": 18.5,
-      "concurrent_4x_mixed": 4313.9
+      "readiness": 190.8,
+      "dashboard_replay_cold": 54.8,
+      "dashboard_replay_warm": 4.4,
+      "dashboard_benchmark_cold": 4.8,
+      "alerts_high_top25": 51.5,
+      "tx_detail_2146": 275.7,
+      "shap_2146_cold": 178.5,
+      "shap_2146_warm": 101.1,
+      "account_1009483043": 168.9,
+      "graph_1hop_2146": 191.1,
+      "graph_2hop_2146": 610.0,
+      "graph_5hop_2146": 476.5,
+      "trace_case1": 36.5,
+      "scenarios_all": 4.4,
+      "copilot_2146": 171.9,
+      "evaluation_comparison": 3.9,
+      "concurrent_4x_mixed": 787.1
     }
   },
   "cloud_subset_profile": {
     "mode": "cloud",
     "subset": true,
-    "import_seconds": 8.614,
-    "startup_seconds": 8.791,
+    "import_seconds": 1.36,
+    "startup_seconds": 1.409,
     "rss_mib": {
       "after_import": {
-        "current": 0.64,
-        "peak": 163.19
+        "current": 164.82,
+        "peak": 164.82
       },
       "after_startup": {
-        "current": 0.64,
-        "peak": 165.78
+        "current": 167.44,
+        "peak": 167.44
       },
       "after_sequential": {
-        "current": 0.75,
-        "peak": 285.84
+        "current": 286.84,
+        "peak": 287.97
       },
       "after_concurrent_4x": {
-        "current": 0.75,
-        "peak": 371.16
+        "current": 286.68,
+        "peak": 299.75
       }
     },
     "sqlite_bytes": 4096,
     "latencies_ms": {
-      "readiness": 672.4,
-      "dashboard_replay_cold": 617.9,
-      "dashboard_replay_warm": 22.3,
-      "dashboard_benchmark_cold": 503.9,
-      "alerts_high_top25": 258.7,
-      "tx_detail_2146": 493.1,
-      "shap_2146_cold": 382.4,
-      "shap_2146_warm": 145.4,
-      "account_1009483043": 502.0,
-      "graph_1hop_2146": 416.6,
-      "graph_2hop_2146": 1617.2,
-      "graph_5hop_2146": 1672.0,
-      "trace_case1": 995.7,
-      "scenarios_all": 22.7,
-      "copilot_2146": 418.5,
-      "evaluation_comparison": 24.0,
-      "concurrent_4x_mixed": 2991.9
+      "readiness": 137.5,
+      "dashboard_replay_cold": 155.2,
+      "dashboard_replay_warm": 4.5,
+      "dashboard_benchmark_cold": 66.9,
+      "alerts_high_top25": 39.6,
+      "tx_detail_2146": 74.3,
+      "shap_2146_cold": 71.3,
+      "shap_2146_warm": 29.3,
+      "account_1009483043": 89.1,
+      "graph_1hop_2146": 57.3,
+      "graph_2hop_2146": 151.6,
+      "graph_5hop_2146": 148.2,
+      "trace_case1": 30.6,
+      "scenarios_all": 4.4,
+      "copilot_2146": 74.0,
+      "evaluation_comparison": 4.2,
+      "concurrent_4x_mixed": 271.0
     }
   }
 }

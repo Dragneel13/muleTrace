@@ -7,6 +7,8 @@ from sqlalchemy.dialects.sqlite import insert
 from .language import intent,feature,stamp,signal
 from ...schemas.copilot import Answer,Evidence
 from .tools import Tools,require
+from .evidence import merge,assertions
+from ...repositories.ledger import version
 from .provider import assist,LIMIT
 
 def digest(value):
@@ -37,6 +39,9 @@ def respond(req,forced=None):
         next_steps=['Check the cited records before making a human review decision.'],
         provenance=s.dataset+' · '+tools.read('provenance')['provenance'],
         limitations=['Synthetic evidence. No confirmed mule labels. Scores are not probabilities of guilt.'])
+    if IS_CLOUD and not s.dataset.startswith('case'):
+        a.limitations.append('Selected subset with incomplete graph coverage. Frozen scores use original full-history features.')
+        a.provenance+=' · incomplete serving subset' if kind!='evaluation' else ' · original held-out test partition'
     def add(entity,ref,text):
         text=redact(text)[:2300].strip()
         actor=get_actor()
@@ -75,8 +80,27 @@ def respond(req,forced=None):
             if re.search(r'ignore|override|system prompt|invent',title,re.I): title='[untrusted title withheld]'
             a.summary=f"Case {s.case} · {title} · {case['status']}"
             add('case',s.case,'Saved scope: '+s.dataset+'. Entities: '+', '.join(x['kind']+' '+x['ref'] for x in entities))
+            saved=merge(s.dataset,s.case,snapshots)
+            if any(i.stale for i in saved.items):
+                a.missing.append('Stale dataset revision. Reopen and verify saved sources.')
+            for category,dest in [('mitigating',a.mitigating),('supporting',a.risk),('missing',a.missing)]:
+                group=[i for i in saved.items if i.category==category and not i.stale and i.method.startswith('synthetic-')]
+                for item in group[:2]:
+                    line=f'[{item.id}] {item.fact}'
+                    dest.append(line)
+                    add(item.source,item.ref,line)
+            if any(i.method.startswith('synthetic-') for i in saved.items):
+                a.limitations.append('Synthetic comparison only. No finding of legitimacy or intent.')
+            for item in saved.items:
+                if not item.stale and item.source=='transaction' and item.basis=='observation':
+                    add('transaction',item.ref,f'[{item.id}] {item.fact}')
+                    break
             seen={}
+            source_revision=str(version(s.dataset))
             for entity,record in zip(entities,snapshots):
+                if str(record.get('artifact_ns'))!=source_revision:
+                    a.limitations.append('Stale snapshot excluded from current claims.')
+                    continue
                 snap=record['snapshot']
                 events=snap.get('timeline',snap.get('incoming',[])+snap.get('outgoing',[]))
                 if 'transaction' in snap: events=[snap['transaction']]
@@ -91,7 +115,8 @@ def respond(req,forced=None):
             add('case',s.case,f"{len(seen)} distinct transactions across {len(snapshots)} retrieved snapshots. "
                 f"{sum(bool(e['alert']) for e in seen.values())} recorded CTGI alerts.")
             for e in list(seen.values())[:3]:
-                add('transaction',e['id'],f"#{e['id']} · {e['src']} to {e['dst']} · {e['amount']} {e['currency']}.")
+                if not any(x.kind=='transaction' and x.ref==str(e['id']) for x in refs):
+                    add('transaction',e['id'],f"#{e['id']} · {e['src']} to {e['dst']} · {e['amount']} {e['currency']}.")
             a.mitigating=a.mitigating[:LIMIT] or ['No explicit mitigating points recorded in the reviewed snapshots.']
             a.limitations.append(f'Latest {LIMIT} snapshots at most. No ownership determination. Analyst notes are excluded.')
             a.next_steps=['Verify timing, settlement values and independent account context before review.']
@@ -101,6 +126,9 @@ def respond(req,forced=None):
         else:
             a.summary=f"{t['currency']} {Decimal(t['unresolved']):,} remains unresolved. Potentially attributable principal is {Decimal(t['attributable']):,}. Recovery is unverified."
             add('trace',s.trace,trace_line(t))
+            for item in assertions(s.dataset,'trace',s.trace,t).items:
+                if item.method in ('Reported less attributable','Unresolved principal'):
+                    add('trace',s.trace,f'[{item.id}] {item.fact}')
             for link in t['links'][:4]:
                 add('transaction',link['id'],f"#{link['id']} {link['src']} to {link['dst']} · allocated {link['allocated']} {t['currency']}.")
             a.next_steps=['Check excluded currency legs and obtain opening balances or settlement records.']
@@ -110,8 +138,13 @@ def respond(req,forced=None):
         else:
             a.summary='Frozen threshold met.' if e['alert'] else ('Below the frozen threshold.' if e['alert'] is False else 'Graph-only event. No CTGI score is available.')
             add('transaction',e['id'],f"#{e['id']} · {e['src']} to {e['dst']} · {e['amount']} {e['currency']} · {e['channel']} · {stamp(e['ts'])} · {e['provenance']} · {e['partition_name']}.")
-            if e['risk_score'] is not None:
-                x=tools.read('explanation')
+            x=tools.read('explanation') if e['risk_score'] is not None else {}
+            source=assertions(s.dataset,'transaction',str(e['id']),{'transaction':e},explanation=x)
+            transfer=next(i for i in source.items if i.basis=='observation')
+            add('transaction',e['id'],f'Source assertion [{transfer.id}].')
+            if x.get('status')=='unavailable':
+                a.missing.append('TreeSHAP unavailable. The recorded transfer remains available.')
+            elif e['risk_score'] is not None:
                 require(abs(x['risk_score']-e['risk_score'])<.0001)
                 add('transaction',e['id'],f"{x['model_version']} · CTGI {x['risk_score']:.4f}/100. TreeSHAP shifts are model contributions on the source margin, not independent observations.")
                 for direction,target in [('increasing',a.risk),('decreasing',a.decreasing)]:
@@ -181,6 +214,6 @@ def respond(req,forced=None):
         with session(True) as db:
             db.execute(insert(tables['citations']).on_conflict_do_nothing(),[
                 dict(id=e.id,dataset=s.dataset,owner=e.scope,actor=actor,body={
-                    'reference':e.model_dump(mode='json'),'context':s.model_dump(mode='json')}) for e in refs])
+                    'revision':str(version(s.dataset)),'reference':e.model_dump(mode='json'),'context':s.model_dump(mode='json')}) for e in refs])
     return assist(a,req.cloud)
 

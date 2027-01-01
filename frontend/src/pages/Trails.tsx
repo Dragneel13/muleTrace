@@ -1,3 +1,4 @@
+import { EvidencePanel } from "../components/Intelligence";
 import { linkHorizontal } from "d3-shape";
 import { useState } from "react";
 import { useData, cash, stamp } from "../api/client";
@@ -145,9 +146,24 @@ export function Trails() {
               Saved · {d.id.slice(0, 8)} · {d.direction} ·{" "}
               {d.limited ? "Truncated" : "Bounded"} · {d.currency}
             </small>
-            <Save kind="trace" id={d.id} />
+            {p.guide !== "4" && <Save kind="trace" id={d.id} />}
+            <p>
+              Principal is counted once. Observed movement can include repeated
+              transfers of the same funds.{" "}
+              {Number(d.reported) > 0 && (
+                <>
+                  Attribution covers{" "}
+                  {(
+                    (100 * Number(d.attributable)) /
+                    Number(d.reported)
+                  ).toFixed(1)}
+                  % of principal under the allocation assumptions.
+                </>
+              )}
+            </p>
             <button onClick={() => go("network")}>Originating network</button>
           </div>
+          <EvidencePanel kind="trace" id={d.id} />
           <Stats
             items={Object.fromEntries(
               ["reported", "attributable", "unresolved"].map((k) => [
@@ -198,6 +214,20 @@ export function Trails() {
             )}
             <details>
               <summary>Terminal paths and exclusions</summary>
+              <p>
+                {d.limited
+                  ? "Graph truncated. Some transfers may be absent."
+                  : "Only eligible transfers in the selected window can be followed."}
+              </p>
+              {d.terminals.map((lot, i) => (
+                <p key={i}>
+                  {lot.account} · {cash(lot.amount, d.currency)} ·{" "}
+                  {lot.path.length} of {d.request.hops} hops ·{" "}
+                  {lot.path.length >= d.request.hops
+                    ? "Hop limit reached"
+                    : "No further eligible allocation for this balance in the observed FIFO sequence"}
+                </p>
+              ))}
               <Facts
                 items={{
                   lots: d.terminals,

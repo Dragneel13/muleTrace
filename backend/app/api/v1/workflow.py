@@ -1,3 +1,5 @@
+from typing import get_args
+from pydantic import NaiveDatetime
 import time,json
 from pathlib import Path
 from fastapi import APIRouter,HTTPException,Query
@@ -10,18 +12,65 @@ from src.graph.evidence import inspect
 
 router=APIRouter()
 
+from typing import Annotated
+from ...schemas.intelligence import Bundle, Scope
+from ...services.copilot.evidence import assertions, merge, digest
+from ...services.review import reference_for, REFERENCES
+from ...repositories.ledger import ledger,epoch
+from .data import explain
+
+
+@router.get('/references')
+def references()->Result:
+    return dict(version=REFERENCES['version'],items=[dict(id=k,title=v[1],rationale=v[2])
+        for k,v in REFERENCES['profiles'].items()])
+
+
 def snapshot(dataset,e):
+    bounds={k:getattr(e,k) for k in ('start','end') if getattr(e,k,None) is not None}
+    try: window=Window(dataset=dataset,**bounds)
+    except ValueError as exc: raise HTTPException(422,'Invalid comparison interval') from exc
+    comparison=model=None
+    if e.profile and e.kind!='account': raise HTTPException(422,'Select an account before comparing')
     if e.kind in ('transaction','alert'):
-        if not e.ref.lstrip('-').isdigit(): raise HTTPException(422,'Integer ID required')
+        if not e.ref.removeprefix('-').isdigit() or len(e.ref)>10: raise HTTPException(422,'Integer ID required')
         item=(alert if e.kind=='alert' else transaction)(int(e.ref),dataset)
-    elif e.kind=='account': item=profile(e.ref,Window(dataset=dataset))
+        ts=item['transaction']['ts']
+        if not epoch(window.start)<=ts<=epoch(window.end):
+            raise HTTPException(404,'Transaction outside the selected interval')
+        item['patterns']=[p for p in item['patterns'] if epoch(window.start)<=p['window'][0] and p['window'][1]<=ts]
+        if item['transaction']['risk_score'] is not None: model=explain(int(e.ref),dataset)
+    elif e.kind=='account':
+        item=profile(e.ref,window)
+        if e.profile:
+            with ledger(dataset) as store:
+                comparison=reference_for(store,e.ref,e.profile,epoch(window.start),epoch(window.end))
     else:
         with session() as db: item=get(db,e.kind+'s',e.ref,dataset)['body']
+        if any(not epoch(window.start)<=v['ts']<=epoch(window.end) for v in item['timeline']):
+            raise HTTPException(409,'Saved investigation outside the selected interval')
+    bundle=assertions(dataset,e.kind,e.ref,item,comparison,model)
     return dict(graph_config=CFG,artifact_ns=version(dataset),snapshot=item,
-        model_version=None if dataset.startswith('case') else json.loads(
-            Path('artifacts/models/frozen.json').read_text())['version'])
+        assertions=bundle.model_dump(mode='json'),fingerprint=digest(bundle.model_dump(mode='json')),
+        model_version=None if dataset.startswith('case') else item.get('transaction',{}).get('model_version')
+        or json.loads(Path('artifacts/models/frozen.json').read_text())['version'])
+
+
+@router.get('/evidence')
+def evidence(e:Annotated[Scope,Query()])->Bundle:
+    if e.kind=='case':
+        if e.profile: raise HTTPException(422,'Choose an account')
+        with session() as db:
+            get(db,'cases',e.ref,e.dataset)
+            return merge(e.dataset,e.ref,[r['body'] for r in listing(db,'evidence',e.ref)],
+                         listing(db,'decisions',e.ref))
+    return Bundle.model_validate(snapshot(e.dataset,e)['assertions'])
+
 
 def attach(db,c,e,snap):
+    previous=listing(db,'evidence',c['id'])
+    if any(r['body'].get('fingerprint')==snap['fingerprint'] for r in previous): return
+    snap['sequence']=len(previous)+1
     put(db,'entities',c['dataset'],dict(kind=e.kind,ref=e.ref),c['id'])
     put(db,'evidence',c['dataset'],snap,c['id'])
     audit(db,c,'attached '+e.kind+' '+e.ref,e.reason)
@@ -36,11 +85,11 @@ def create(e:Create)->Result:
         return c
 
 @router.get('/cases')
-def cases(dataset:Dataset|None=None,status:str|None=Query(None,max_length=30),q:str=Query('',max_length=100),offset:int=Query(0,ge=0,le=1000000),
+def cases(start:NaiveDatetime|None=None,end:NaiveDatetime|None=None,dataset:Dataset|None=None,status:str|None=Query(None,max_length=30),q:str=Query('',max_length=100),offset:int=Query(0,ge=0,le=1000000),
           limit:int=Query(25,ge=1,le=100))->Page:
     with session() as db:
         from ...repositories.state import search_cases
-        return search_cases(db,dataset,status,q,offset,limit)
+        return search_cases(db,dataset,status,q,offset,limit,start,end)
 
 @router.get('/cases/{key}')
 @router.get('/cases/{key}/export')
@@ -88,12 +137,29 @@ def review(tid:int,e:Decision,dataset:Dataset='benchmark')->Result:
         return put(db,'reviews',dataset,e.model_dump(),str(tid))
 
 def scenario_events(index):
-    if not 0<=index<=4: raise HTTPException(404,'Unknown scenario')
+    if 'case'+str(index) not in get_args(Dataset): raise HTTPException(404,'Unknown scenario')
     return fixture('case'+str(index))
 
 @router.get('/scenarios')
 def scenarios()->Result:
-    return dict(simulated=True,items=[dict(id=i,dataset='case'+str(i),events=len(scenario_events(i))) for i in range(5)])
+    goals={
+        'case0':('Reported scam','Follow the reported payment and review its destinations.'),
+        'case1':('Split & merge','Compare movement with the amount attributable to the first transfer.'),
+        'case2':('Circular activity','Check directed paths for returning funds.'),
+        'case3':('Shared device','Check for independent transfer evidence beyond shared device use.'),
+        'case4':('Payroll','Check whether a large fan-out warrants escalation.')}
+    items=[]
+    for dataset in get_args(Dataset):
+        if not dataset.startswith('case'): continue
+        try: events=fixture(dataset)
+        except FileNotFoundError: continue
+        if not events: continue
+        title,objective=goals.get(dataset,(dataset,'Inspect available evidence.'))
+        items.append(dict(dataset=dataset,id=int(dataset[4:]),title=title,objective=objective,
+            events=len(events),seed=events[0]['id'],required='Synthetic transaction timeline',
+            steps=['Replay','Inspect network']+(['Trace principal'] if dataset=='case1' else []),
+            complete='Review findings at the final observed event',example=13000 if dataset=='case1' else None))
+    return dict(simulated=True,items=items)
 
 @router.get('/scenarios/{index}')
 @router.get('/scenarios/{index}/transactions')

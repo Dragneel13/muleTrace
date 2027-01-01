@@ -61,7 +61,7 @@ class Ledger(Store):
     def search(self,s,kind='alerts',account=None):
         cond=['ts between ? and ?']
         args=[epoch(s.start),epoch(s.end)]
-        if kind=='alerts': cond.append('alert')
+        if kind in ('alerts','groups') or (kind=='sample' and s.alerts_only): cond.append('alert')
         if account:
             cond.append('(src=? or dst=?)')
             args.extend([account,account])
@@ -87,8 +87,19 @@ class Ledger(Store):
             cond.append(('not ' if s.review=='Pending Review' else '')+'list_contains(?,id::varchar)')
             args.append([k for k,v in reviews.items() if (v!='Pending Review' if s.review=='Pending Review' else v==s.review)])
         index=ROOT/f'{s.dataset}-{version(s.dataset)}.parquet'
-        source=f"'{index.as_posix()}'" if kind=='alerts' and not self.fixture and index.exists() else 'ledger'
+        source=f"'{index.as_posix()}'" if kind in ('alerts','groups') and not self.fixture and index.exists() else 'ledger'
         sql=f'select * from {source} where '+' and '.join(cond)
+        if kind=='sample':
+            hit=rows(self.db,sql+' order by hash(id,?),id limit 1',args+[s.seed])
+            return dict(dataset=s.dataset,item=hit[0] if hit else None)
+        if kind=='groups':
+            from ..services.review import grouped
+            from .state import listing,session
+            with session() as db:
+                links={r['body']['ref']:r['owner'] for r in listing(db,'entities',dataset=s.dataset)
+                       if r['body']['kind'] in ('transaction','alert')}
+            clock=self.db.execute('select max(ts) from ledger where ts<=?',[epoch(s.end)]).fetchone()[0]
+            return grouped(rows(self.db,sql,args),reviews,s,clock,links)
         order=('risk_score' if s.sort=='score' else 'ts')+(' asc' if s.ascending else ' desc')+',id'
         if kind=='accounts':
             sql=f"select unnest([src,dst]) account_id from ({sql})"

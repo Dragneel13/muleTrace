@@ -1,3 +1,4 @@
+import { EvidencePanel } from "../components/Intelligence";
 import { useState } from "react";
 import { useData, outcomes, url } from "../api/client";
 import { useSpace } from "../store/workspace";
@@ -12,12 +13,13 @@ import {
 } from "../components/shared";
 const statuses = ["Open", "Under Review", "Escalated", "Closed"];
 export function Cases() {
-  const { dataset, p, go } = useSpace(),
+  const { dataset, p, go, range } = useSpace(),
     [q, set] = useState(""),
     [offset, page] = useState(0),
     [status, filter] = useState("All statuses");
   const list = useData("cases", {
       dataset,
+      ...(p.period ? range : {}),
       limit: 15,
       offset,
       q,
@@ -25,9 +27,14 @@ export function Cases() {
     }),
     path = "cases/" + p.case,
     detail = useData(p.case ? path : ""),
-    c = detail.data;
+    c = detail.data?.dataset === dataset ? detail.data : null;
   return (
     <>
+      {p.period && (
+        <button onClick={() => go("cases", { period: null })}>
+          Showing cases opened in period · Show all dates
+        </button>
+      )}
       <div className="row">
         <input
           aria-label="Case search"
@@ -80,9 +87,14 @@ export function Cases() {
             <p>
               {c.body.status} · {c.body.priority} priority
             </p>
+            <p>
+              Snapshot · {c.evidence.length} saved items · {c.id.slice(0, 8)} ·{" "}
+              {dataset}
+            </p>
             <a href={url(path + "/export")} download={"case-" + c.id + ".json"}>
               Export evidence package ↓
             </a>
+            <h3>Analyst decision</h3>
             <Action
               path={path}
               method="PATCH"
@@ -100,6 +112,7 @@ export function Cases() {
               confirm
             />
             <h3>Attached evidence</h3>
+            <EvidencePanel kind="case" id={c.id} key={c.id} />
             {c.entities.map(({ body: b, id }) => (
               <button
                 key={id}

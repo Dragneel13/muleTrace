@@ -31,6 +31,9 @@ def report(req:Ask)->Answer:
 def evidence(eid:Key,dataset:Dataset,scope:Key)->Evidence:
     with session() as db:
         item=get(db,'citations',eid,dataset)['body']
+    from ...repositories.ledger import version
+    if item.get('revision') and item['revision']!=str(version(dataset)):
+        raise HTTPException(409,'Stale evidence. Refresh the investigation.')
     ref=Evidence.model_validate(item['reference'])
     context=Scope.model_validate(item['context'])
     require(ref.dataset==context.dataset==dataset and ref.scope==scope==digest(context.model_dump_json()))

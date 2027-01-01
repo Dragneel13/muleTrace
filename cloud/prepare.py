@@ -69,7 +69,7 @@ def build():
         periods=parts,alerts_by_period=alerts_by_period,tiers=tiers,
         first=str(counts[2]),last=str(counts[3]),graph_complete=False,full_benchmark_preserved=True,
         score_source='Original full-history frozen CTGI features (precomputed on full 9.5M benchmark)',
-        disclosure='Representative synthetic subset only. Subset statistics are not full-dataset results. Graph coverage is incomplete outside selected accounts and dates.',
+        disclosure='Purposively selected synthetic subset. Subset statistics are not full-dataset results. Graph coverage is incomplete outside selected accounts and dates.',
         selection='Before 2022-10-09 or either endpoint of 2146 or DuckDB 1.4.3 hash(account) % 1000 = 0 for either endpoint',
         files={p.relative_to(out).as_posix():dict(bytes=p.stat().st_size,sha256=sha(p)) for p in paths})
     manifest.write_text(json.dumps(info,indent=2))

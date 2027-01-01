@@ -19,7 +19,7 @@ class Window(Input):
         return self
 
 class Search(Window):
-    offset:int=Field(0,ge=0,le=1000000)
+    offset:int=Field(0,ge=0,le=20000000)
     limit:int=Field(25,ge=1,le=100)
     match:Literal['contains','transaction','account']='contains'
     q:str=Field('',max_length=64)
@@ -51,7 +51,12 @@ class Trail(Graph):
     currency:str|None=Field(None,max_length=40)
     minimum:float=Field(0,ge=0,le=1e12)
 
+from .intelligence import Profile
+
 class Entity(Input):
+    profile:Profile|None=None
+    start:NaiveDatetime|None=None
+    end:NaiveDatetime|None=None
     kind:Literal['account','transaction','alert','investigation','trace']
     ref:Key
     reason:Text

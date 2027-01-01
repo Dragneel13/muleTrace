@@ -2,6 +2,20 @@
 
 Team JagteRaho | Incursion 2027 | FZ-2 MuleTrace India
 
+## Phase 9A cloud demo preparation
+
+The Windows offline application below remains independent. Cloud staging uses a selected synthetic subset, a session gate and a persistent SQLite volume. No public deployment has been authorized. Use the [verification report](reports/phase9a_verification.md) for the complete regression commands and the [operator guide](docs/phase9a_operations.md) for costs, credentials, staging, backups and release gates. Do not deploy the repository root or an old deployment branch.
+
+From the repository root with the prepared offline data, Python environment and Docker Desktop available, verify locally.
+
+~~~powershell
+.venv\Scripts\python cloud/check_lineage.py
+.venv\Scripts\python cloud/stage.py qa.example.invalid --name local-qa
+docker build -t muletrace:9a .cloud-state/local-qa/api
+~~~
+
+Use a new staging name on each run. If the ignored bundle is absent, build it first with `.venv\Scripts\python cloud/prepare.py` from the frozen full offline workspace. Back up an existing bundle before replacing it. No training or external API is required.
+
 ## Phase 8 local release
 
 This workspace includes a frozen transaction model and synthetic investigation demo. No model training, internet connection or cloud key is needed to run the prepared bundle.

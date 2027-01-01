@@ -1,3 +1,4 @@
+import { EvidencePanel } from "../components/Intelligence";
 import { useState, useRef, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { api, cache, labels, stamp, useData } from "../api/client";
@@ -49,6 +50,7 @@ export function Explorer() {
             </small>
             <Save kind="investigation" id={d.id} />
           </div>
+          <EvidencePanel kind="investigation" id={d.id} />
           <Canvas data={d} expand={(x) => m.mutate(x)} />
         </>
       ) : (
@@ -107,8 +109,12 @@ export function Replay() {
     d = q.data?.dataset === dataset ? q.data : null;
   const m = useMutation({
     mutationFn: async (action: string) => {
-      if (action === "start")
-        return api("scenarios/" + index + "/start", {}, {});
+      if (action.startsWith("start"))
+        return api(
+          "scenarios/" + (action.split(":")[1] ?? index) + "/start",
+          {},
+          {},
+        );
       await cache.cancelQueries({ queryKey: [path] });
       return api(
         path,
@@ -127,7 +133,7 @@ export function Replay() {
       );
     },
     onSuccess: (r, a) => {
-      if (a === "start")
+      if (a.startsWith("start"))
         go(
           "demo",
           {
@@ -140,7 +146,8 @@ export function Replay() {
       else cache.setQueryData([path, {}], r);
     },
   });
-  const total = s.data?.items[index].events;
+  const guide = s.data?.items.find((r) => r.id === index);
+  const total = guide?.events;
   return (
     <>
       <div className="filters">
@@ -151,17 +158,15 @@ export function Replay() {
             go("demo", { dataset: "case" + e.target.value }, true)
           }
         >
-          {Object.entries(labels)
-            .slice(2)
-            .map(([k, v], i) => (
-              <option key={k} value={i}>
-                {v}
-              </option>
-            ))}
+          {s.data?.items.map((r) => (
+            <option key={r.dataset} value={r.id}>
+              {r.title}
+            </option>
+          ))}
         </select>
         <button
           className="primary"
-          disabled={m.isPending}
+          disabled={m.isPending || !guide}
           onClick={() => m.mutate("start")}
         >
           Start simulation
@@ -231,6 +236,7 @@ export function Replay() {
                 go("network", {
                   seed: "transaction",
                   tx: d.timeline[0].id,
+                  start: null,
                   end: null,
                   graph: null,
                   session: null,
@@ -240,15 +246,72 @@ export function Replay() {
               Open full scenario investigation
             </button>
             {d.timeline.length === total && (
-              <Save kind="transaction" id={d.timeline[0].id} />
+              <>
+                <button
+                  onClick={() =>
+                    go("accounts", {
+                      account: d.timeline[0].src,
+                      tx: d.timeline[0].id,
+                      session: null,
+                      reference: null,
+                    })
+                  }
+                >
+                  Compare sender activity
+                </button>
+                <Save kind="transaction" id={d.timeline[0].id} />
+              </>
             )}
           </div>
+          <section>
+            <b>{guide?.objective}</b> · {d.patterns.length} observed patterns ·{" "}
+            {d.networks.filter((n) => n.candidate).length} candidates
+            {total && d.timeline.length < total ? (
+              <button
+                disabled={m.isPending}
+                onClick={() => m.mutate("seek:" + (total - 1))}
+              >
+                Advance to final event
+              </button>
+            ) : (
+              <>
+                <p>
+                  {guide?.complete} · inspect the network below or open the full
+                  investigation.
+                </p>
+                {guide?.example && (
+                  <button
+                    className="primary"
+                    onClick={() =>
+                      go("trails", {
+                        seed: "transaction",
+                        tx: d.timeline[0].id,
+                        trace: null,
+                        principal: guide.example,
+                        direction: "forward",
+                        session: null,
+                      })
+                    }
+                  >
+                    Prepare ₹13,000 example · then Run trace
+                  </button>
+                )}
+              </>
+            )}
+          </section>
           <Discoveries data={d} key={p.session} />
           <Canvas data={d} replay />
         </>
       ) : (
         <section>
           <h3>Scenario library</h3>
+
+          {(q.error || (s.data && !guide)) && (
+            <p>Replay unavailable. Choose an available scenario below.</p>
+          )}
+          <button onClick={() => go("alerts", { view: "transactions" })}>
+            Explore records independently
+          </button>
           <p>
             Synthetic events · no bank connection or CTGI scoring. Select a
             scenario and start the replay.
@@ -257,9 +320,10 @@ export function Replay() {
             <button
               className="library"
               key={r.id}
-              onClick={() => go("demo", { dataset: r.dataset }, true)}
+              disabled={m.isPending}
+              onClick={() => m.mutate("start:" + r.id)}
             >
-              {labels[r.dataset]} <small>{r.events} events →</small>
+              {r.title} · {r.objective} <small>{r.events} events →</small>
             </button>
           ))}
         </section>

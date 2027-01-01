@@ -1,0 +1,42 @@
+{
+  "version": "synthetic-v1",
+  "days": 30,
+  "min_events": 3,
+  "batch_seconds": 3600,
+  "minimum_repeat": 0.5,
+  "minimum_diversity": 0.75,
+  "minimum_spread": 0.25,
+  "period_tolerance": 7,
+  "profiles": {
+    "payroll": [
+      "out",
+      "Payroll",
+      "Periodic batches may revisit recipients. Check a payroll register before interpreting a distribution."
+    ],
+    "merchant": [
+      "in",
+      "Merchant collections",
+      "Diverse receipts on multiple dates may reflect sales. Registration and invoices are unavailable."
+    ],
+    "education": [
+      "in",
+      "College fees",
+      "Concentrated receipts at recurring amounts may reflect fees. Confirm enrolment and the fee schedule."
+    ],
+    "donations": [
+      "in",
+      "NGO donations",
+      "Diverse, variable receipts can also be sales. Donor records and business context are required."
+    ],
+    "business": [
+      "out",
+      "Small business",
+      "Repeated suppliers and continuing payments may reflect trade. Verify counterparties and invoices."
+    ],
+    "device": [
+      "out",
+      "Shared device",
+      "Only simulated sender links are compared. A shared identifier establishes neither family ties nor coordination."
+    ]
+  }
+}

@@ -6,7 +6,8 @@ export default defineConfig({
   use: {
     channel: "chrome",
     viewport: { width: 1366, height: 768 },
-    baseURL: "http://localhost:15173",
+    ignoreHTTPSErrors: process.env.MULE_E2E_CLOUD === "1",
+    baseURL: process.env.MULE_E2E_CLOUD === "1" ? "https://localhost:15173" : "http://localhost:15173",
     screenshot: "only-on-failure",
   },
   testDir: "tests",

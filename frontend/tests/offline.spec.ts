@@ -40,7 +40,7 @@ test("Offline production bundle and default replay", async ({ page }) => {
     await expect(page.locator(".copilot")).toContainText("local ·");
     expect(external).toEqual([]);
     await page.screenshot({
-      path: "../reports/screenshots/copilot/offline.png",
+      path: "../.cloud-state/offline/copilot/offline.png",
     });
   } finally {
     launch("stop");

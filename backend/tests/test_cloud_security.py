@@ -24,6 +24,8 @@ db_path = state_dir / 'cloud.sqlite'
 bak_dir = state_dir / 'backups'
 
 sys.path.insert(0, str(root))
+import shutil
+cloud_root = Path(shutil.copytree(cloud_root,state_dir/'bundle',ignore=shutil.ignore_patterns('*.sqlite*')))
 os.chdir(cloud_root)
 
 import hashlib, secrets
@@ -43,7 +45,7 @@ os.environ.update({
     'MULE_ALLOWED_HOSTS': 'api.muletrace.example,testserver',
     'MULE_TRUST_PROXY': 'true',
     'MULE_FORCE_HTTPS': 'true',
-    'MULE_COOKIE_SECURE': 'false', # TestClient uses http://testserver
+    'MULE_COOKIE_SECURE': 'true',
     'MULE_COOKIE_SAMESITE': 'lax',
     'MULE_DUCKDB_MEMORY_LIMIT': '256MB',
     'MULE_DUCKDB_THREADS': '1',
@@ -78,13 +80,13 @@ def cur_rss_bytes():
     if sys.platform == 'win32':
         c = (ctypes.c_size_t * 10)()
         ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(-1), ctypes.byref(c), ctypes.sizeof(c))
-        return int(c[3]) # WorkingSetSize
+        return int(c[2]) # WorkingSetSize
     import resource
     return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
 
 results = {}
 try:
-    with TestClient(app) as anon:
+    with TestClient(app, base_url="https://testserver") as anon:
         # 1. Public health/readiness work
         r = anon.get('/api/v1/health')
         assert r.status_code == 200, r.text
@@ -108,6 +110,9 @@ try:
         assert anon.get('/api/v1/health', headers={'origin': 'https://evil.example'}).status_code == 403
         assert anon.get('/api/v1/health', headers={'x-forwarded-proto': 'http'}).status_code == 403
 
+        assert anon.post('/api/v1/auth/login',content='{}').status_code == 415
+        assert anon.post('/api/v1/auth/login',json={'access_code':'x'*70000}).status_code == 413
+        assert anon.get('http://testserver/api/v1/auth/session').status_code == 403
         # 4. Wrong password rejected
         assert anon.post('/api/v1/auth/login', json={'access_code': 'wrong'}).status_code == 401
 
@@ -116,7 +121,7 @@ try:
         assert st['auth_required'] is True and st['authenticated'] is False and st['subset']['rows'] == 67384
 
     # 6. Two isolated analyst sessions
-    with TestClient(app) as c1, TestClient(app) as c2:
+    with TestClient(app, base_url="https://testserver") as c1, TestClient(app, base_url="https://testserver") as c2:
         l1 = c1.post('/api/v1/auth/login', json={'access_code': code})
         l2 = c2.post('/api/v1/auth/login', json={'access_code': code})
         assert l1.status_code == 200 and l2.status_code == 200
@@ -166,6 +171,8 @@ try:
         assert c1.get(f"/api/v1/copilot/evidence/{ev1['id']}?dataset=benchmark&scope={ev1['scope']}").status_code == 200
         assert c2.get(f"/api/v1/copilot/evidence/{ev1['id']}?dataset=benchmark&scope={ev1['scope']}").status_code == 404
 
+        assert c1.get(f"/api/v1/copilot/evidence/{ev1['id']}?dataset=case4&scope={ev1['scope']}").status_code in (403,404,409,422)
+        assert c1.post('/api/v1/cases', json={}, headers=csrf2).status_code == 403
         # Full investigation workflow & latency measurements on cloud subset
         timings = {}
         def bench(name, fn):
@@ -190,7 +197,7 @@ try:
         bench('copilot_2146', lambda: c1.post('/api/v1/copilot/query', json=ask_body, headers=csrf1))
 
         # Logout revokes session
-        assert c2.post('/api/v1/auth/logout', headers=csrf2).status_code == 200
+        assert c2.post('/api/v1/auth/logout', json={}, headers=csrf2).status_code == 200
         assert c2.get('/api/v1/cases').status_code == 401
 
         # Concurrent 4 heavy requests test
@@ -210,13 +217,19 @@ try:
     res = restore(bak_file, state_dir / 'restored.sqlite')
     assert res['integrity'] == 'ok'
 
+    try:
+        restore(bak_file, db_path)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError('Restore must protect current state')
     # 8. Persistence across fresh app/DB check
     import sqlite3
     with sqlite3.connect(state_dir / 'restored.sqlite') as conn:
         assert conn.execute('SELECT count(*) FROM cases WHERE id=?', (case_id,)).fetchone()[0] == 1
 
     # 9. Rate limit test (login brute force protection)
-    with TestClient(app) as rl_client:
+    with TestClient(app, base_url="https://testserver") as rl_client:
         statuses = [rl_client.post('/api/v1/auth/login', json={'access_code': 'bad'}).status_code for _ in range(12)]
         assert 429 in statuses, statuses
 
@@ -231,11 +244,7 @@ try:
         'all_checks_passed': True,
     }
 finally:
-    # Clean up temporary configs copy inside .cloud-data
-    cfg_copy = cloud_root / 'configs'
-    if cfg_copy.exists():
-        import shutil
-        shutil.rmtree(cfg_copy)
+    os.chdir(root)
     tmp.cleanup()
 
 print(json.dumps(results))

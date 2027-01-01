@@ -1,4 +1,4 @@
-import { setup, test, expect, start, stop, backend } from "./servers";
+import { signIn, cloud, setup, test, expect, start, stop, backend } from "./servers";
 import { readFileSync } from "node:fs";
 setup();
 test("Analyst workflow, isolated SQLite and nine responsive workspaces", async ({
@@ -32,14 +32,15 @@ test("Analyst workflow, isolated SQLite and nine responsive workspaces", async (
       ).toBeLessThanOrEqual(width);
       await page.screenshot({
         fullPage: width === 1440,
-        path: "../reports/screenshots/" + width + "/" + name + ".png",
+        path: (cloud ? "../.cloud-state/screenshots/" : "../.cloud-state/offline/") + "" + width + "/" + name + ".png",
       });
     }
   };
   await page.goto("/");
+  await signIn(page);
   await expect(label("Dataset")).toHaveValue("replay");
   await expect(page.locator(".origin")).toContainText("simulated INR");
-  await expect(txt("95,04,852")).toBeVisible();
+  await expect(txt(cloud ? "67,384" : "95,04,852")).toBeVisible();
   await expect(page.locator("tbody tr").first()).toBeVisible();
   await page.waitForTimeout(600);
   await shot("overview");
@@ -190,7 +191,7 @@ test("Analyst workflow, isolated SQLite and nine responsive workspaces", async (
   await expect(page.locator(".chart svg").first()).toBeVisible();
   await shot("evaluation");
   await click("Data Management");
-  await expect(txt("9,504,852").or(txt("95,04,852")).first()).toBeVisible();
+  await expect(txt("9,504,852").or(txt(cloud ? "67,384" : "95,04,852")).first()).toBeVisible();
   await shot("data");
   await page.locator(".catalog summary").first().click();
   await expect(page.locator(".catalog[open]")).toHaveCount(1);
@@ -206,5 +207,11 @@ test("Analyst workflow, isolated SQLite and nine responsive workspaces", async (
   await label("Search by ID").fill("0");
   await label("Search by ID").press("Enter");
   await expect(txt("Transaction not found")).toBeVisible();
+  if (cloud) {
+    await page.getByRole("button", {name:"Sign out"}).click();
+    await expect(page.getByLabel("Demo access code")).toBeVisible();
+    await page.reload();
+    await expect(page.getByLabel("Demo access code")).toBeVisible();
+  }
   expect(errors).toEqual([]);
 });

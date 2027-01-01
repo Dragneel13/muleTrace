@@ -76,7 +76,7 @@ if mode == 'cloud':
         'MULE_ALLOWED_HOSTS': 'testserver',
         'MULE_TRUST_PROXY': 'true',
         'MULE_FORCE_HTTPS': 'true',
-        'MULE_COOKIE_SECURE': 'false',
+        'MULE_COOKIE_SECURE': 'true',
         'MULE_DUCKDB_MEMORY_LIMIT': '256MB',
         'MULE_DUCKDB_THREADS': '1',
         'COPILOT_PROVIDER': 'local',
@@ -94,7 +94,7 @@ def mem_mib():
     if sys.platform == 'win32':
         c = (ctypes.c_size_t * 10)()
         ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(-1), ctypes.byref(c), ctypes.sizeof(c))
-        return round(c[3] / 1048576, 2), round(c[1] / 1048576, 2) # current, peak
+        return round(c[2] / 1048576, 2), round(c[1] / 1048576, 2) # current, peak
     import resource
     r = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 2)
     return r, r
@@ -106,7 +106,7 @@ import_s = round(time.perf_counter() - t_start, 3)
 
 mem_after_import = mem_mib()
 timings = {}
-with TestClient(app) as client:
+with TestClient(app, base_url="https://testserver") as client:
     startup_s = round(time.perf_counter() - t_start, 3)
     mem_after_startup = mem_mib()
     headers = {}
@@ -201,17 +201,12 @@ def main():
 
     local_res = probe_profile('local', ROOT, False)
 
-    # Copy configs temporarily into .cloud-data for the cloud profile probe
-    cfg_dst = ROOT / '.cloud-data' / 'configs'
-    created = False
-    if not cfg_dst.exists():
-        shutil.copytree(ROOT / 'configs', cfg_dst)
-        created = True
-    try:
-        cloud_res = probe_profile('cloud', ROOT / '.cloud-data', True)
-    finally:
-        if created and cfg_dst.exists():
-            shutil.rmtree(cfg_dst)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)/'bundle'
+        shutil.copytree(ROOT/'.cloud-data',folder,ignore=shutil.ignore_patterns('*.sqlite*','configs'))
+        shutil.copytree(ROOT/'configs',folder/'configs')
+        cloud_res = probe_profile('cloud',folder,True)
 
     report = {
         'measured_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),

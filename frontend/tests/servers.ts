@@ -2,11 +2,14 @@ import { test, expect } from "@playwright/test";
 import { spawn, ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
+import { cloud, signIn, launch, shutdown, restart } from "./cloud";
+export { cloud, signIn };
 let backend: ChildProcess, vite: ChildProcess;
 const port = 18123;
 const root = resolve(".."),
   db = "data/ui-" + Date.now() + ".sqlite";
 async function start() {
+  if (cloud) return restart();
   backend = spawn(
     resolve(root, ".venv/Scripts/python.exe"),
     [
@@ -49,6 +52,7 @@ async function start() {
     .toBe(true);
 }
 async function stop(p: ChildProcess) {
+  if (cloud) return; // start() performs the Docker restart
   if (p && p.exitCode === null)
     await new Promise<void>((done) => {
       p.once("exit", () => done());
@@ -57,6 +61,7 @@ async function stop(p: ChildProcess) {
 }
 export function setup() {
   test.beforeAll(async () => {
+    if (cloud) return launch();
     await start();
     vite = spawn(
       process.execPath,
@@ -78,6 +83,7 @@ export function setup() {
       .toBe(true);
   });
   test.afterAll(async () => {
+    if (cloud) return shutdown();
     await stop(vite);
     await stop(backend);
   });

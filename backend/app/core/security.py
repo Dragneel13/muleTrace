@@ -17,7 +17,7 @@ from .config import (
     IS_CLOUD,
     SESSION_SECRET,
     SESSION_TTL_SECONDS,
-    TRUST_PROXY,
+    COOKIE_SECURE, FORCE_HTTPS, DB, SUBSET_MANIFEST, load_subset_info,
 )
 
 current_actor: contextvars.ContextVar[str] = contextvars.ContextVar('current_actor', default=ACTOR)
@@ -64,8 +64,6 @@ def verify_access_code(candidate: str) -> bool:
             return hmac.compare_digest(actual, expected)
         except Exception:
             return False
-    if ACCESS_CODE:
-        return hmac.compare_digest(candidate.encode('utf-8'), ACCESS_CODE.encode('utf-8'))
     return False
 
 
@@ -73,10 +71,21 @@ def validate_cloud_config() -> None:
     if not IS_CLOUD:
         return
     errors = []
-    if len(SESSION_SECRET) < 32:
+    if len(SESSION_SECRET) < 32 or SESSION_SECRET.startswith('REPLACE_'):
         errors.append('MULE_SESSION_SECRET must be at least 32 characters')
-    if not ACCESS_CODE_HASH and not ACCESS_CODE:
-        errors.append('Set MULE_ACCESS_CODE_HASH (recommended) or MULE_ACCESS_CODE')
+    import re
+    from urllib.parse import urlsplit
+    from pathlib import Path
+    if ACCESS_CODE or not re.fullmatch(r'pbkdf2_sha256\$[0-9]{6,7}\$[0-9a-f]{32}\$[0-9a-f]{64}',ACCESS_CODE_HASH) or not 260000<=int(ACCESS_CODE_HASH.split('$')[1])<=2000000:
+        errors.append('Use cloud/hash_password.py and set only MULE_ACCESS_CODE_HASH')
+    if not COOKIE_SECURE or not FORCE_HTTPS:
+        errors.append('Secure cookies and HTTPS are required')
+    if any(urlsplit(o).scheme!='https' or not urlsplit(o).hostname or urlsplit(o).username or o!='https://'+urlsplit(o).netloc for o in ALLOWED_ORIGINS):
+        errors.append('Use exact HTTPS origins')
+    if not Path(DB).is_absolute() or Path(DB).resolve().is_relative_to(Path('data').resolve()):
+        errors.append('Use an absolute state path outside analytical data')
+    if SUBSET_MANIFEST.resolve()!=Path('subset.json').resolve() or not load_subset_info():
+        errors.append('Missing isolated cloud working directory or manifest')
     if not ALLOWED_ORIGINS or any('*' in o for o in ALLOWED_ORIGINS):
         errors.append('MULE_ALLOWED_ORIGINS must be explicit origins without wildcards')
     if not ALLOWED_HOSTS or any('*' in h for h in ALLOWED_HOSTS):
@@ -98,13 +107,7 @@ def ip_digest(ip: str) -> str:
 
 
 def client_ip(request) -> str:
-    if TRUST_PROXY:
-        fwd = request.headers.get('x-forwarded-for', '')
-        if fwd:
-            # First address set by the client; rightmost untrusted proxy appends last.
-            parts = [p.strip() for p in fwd.split(',') if p.strip()]
-            if parts:
-                return parts[0][:64]
+    # Never let a forwarding chain choose the rate limiter bucket.
     return (request.client.host if request.client else 'unknown')[:64]
 
 

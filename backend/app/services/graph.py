@@ -52,7 +52,7 @@ def build(g):
         scope='bounded local graph (subset coverage)' if is_subset_graph else 'bounded local graph')
     if is_subset_graph:
         result['graph_coverage']='subset'
-        result['coverage_disclosure']='Incomplete graph coverage: built on the representative cloud benchmark subset, not the full 9.5M ledger.'
+        result['coverage_disclosure']='Incomplete graph coverage: built on the selected cloud benchmark subset, not the full 9.5M ledger.'
     if isinstance(g,Trail):
         if not root and (not g.currency or g.amount is None): raise HTTPException(422,'Account traces require amount and currency')
         t=trace(events,g.transaction,g.account,g.amount,g.currency,g.direction,g.hops,epoch(g.start),epoch(g.end),g.minimum)

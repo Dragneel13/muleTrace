@@ -51,6 +51,11 @@ async def startup(app):
     import anyio
     anyio.to_thread.current_default_thread_limiter().total_tokens = 2 if IS_CLOUD else 4
     validate_cloud_config()
+    if IS_CLOUD:
+        from cloud.verify_bundle import verify
+        from pathlib import Path
+        if verify(Path.cwd()):
+            raise RuntimeError('Cloud subset failed integrity check')
     migrate()
     yield
 
@@ -96,21 +101,26 @@ async def boundary(request: Request, call_next):
 
         if IS_CLOUD:
             # In cloud mode, allowlist hostnames, origins, and HTTPS (when behind proxy).
-            allowed_host_match = host_header in ALLOWED_HOSTS
+            probe = request.method=='GET' and request.url.path in ('/api/v1/health','/api/v1/readiness')
+            internal = probe and host_header in ('127.0.0.1','localhost','healthcheck.railway.app')
+            allowed_host_match = internal or host_header in ALLOWED_HOSTS
+            proto=request.headers.get('x-forwarded-proto',request.url.scheme) if TRUST_PROXY else request.url.scheme
             if not allowed_host_match:
                 response = error(request, 403, 'Host denied')
-            elif FORCE_HTTPS and TRUST_PROXY and request.headers.get('x-forwarded-proto', '').lower() == 'http':
+            elif FORCE_HTTPS and not internal and proto.lower() != 'https':
                 response = error(request, 403, 'HTTPS required')
-            elif origin is not None and origin.rstrip('/') not in (*ALLOWED_ORIGINS, base_origin):
+            elif origin is not None and origin not in ALLOWED_ORIGINS:
                 response = error(request, 403, 'Origin denied')
             elif 'transfer-encoding' in request.headers or content_length > MAX_BODY_BYTES or len(request.url.query) > 4096:
                 response = error(request, 413, 'Request exceeds cloud limit')
+            elif request.method in MUTATING_METHODS and request.headers.get('content-type','').split(';')[0].lower()!='application/json':
+                response = error(request,415,'Expected JSON')
             elif request.method == 'OPTIONS':
                 response = await call_next(request)
             else:
                 method = request.method.upper()
                 path = request.url.path
-                is_public = (method, path) in PUBLIC_CLOUD_PATHS or not path.startswith('/api/v1/')
+                is_public = (method, path) in PUBLIC_CLOUD_PATHS
                 ip = client_ip(request)
                 auth_record = None
                 if not is_public:
@@ -123,7 +133,7 @@ async def boundary(request: Request, call_next):
                         response = error(request, 403, 'Invalid CSRF token')
                     else:
                         actor_id = auth_record['analyst_id']
-                        rl_key = f'{method}:{actor_id}'
+                        rl_key = ('write:' if method in MUTATING_METHODS else 'read:')+actor_id
                         limit = RATE_LIMIT_WRITE if method in MUTATING_METHODS else RATE_LIMIT_READ
                         allowed, retry_after = rate_limiter.check(rl_key, limit, 60)
                         if not allowed:

@@ -40,6 +40,7 @@ RUN groupadd --system --gid 10001 muletrace \
 RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels pip install --no-index --find-links=/wheels -r /wheels/requirements.txt
 ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 COPY cloud/serve.py /app/cloud/serve.py
+COPY cloud/predeploy_backup.py /app/cloud/predeploy_backup.py
 
 WORKDIR /app
 

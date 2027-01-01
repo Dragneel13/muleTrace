@@ -4,6 +4,7 @@
 !cloud/backup_restore.py
 !cloud/verify_bundle.py
 !cloud/serve.py
+!cloud/predeploy_backup.py
 !backend/__init__.py
 !backend/app/**/*.py
 !src/**/*.py

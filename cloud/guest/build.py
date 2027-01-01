@@ -30,7 +30,14 @@ with req.open('a',encoding='utf8') as f:
     f.write('\nreportlab==4.4.4\n')
 docker=dest/'api/Dockerfile'
 docker.write_bytes(docker.read_bytes().replace(b'RUN groupadd --system',
-    b'RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*\n\nRUN groupadd --system'))
+    b'RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*\n\nRUN groupadd --system')
+    .replace(b'COPY cloud/serve.py /app/cloud/serve.py',
+             b'COPY cloud/serve.py /app/cloud/serve.py\nCOPY cloud/predeploy_backup.py /app/cloud/predeploy_backup.py'))
+for name in ('serve.py', 'predeploy_backup.py'):
+    shutil.copyfile(root/'cloud'/name, dest/'api/cloud'/name)
+ignore=dest/'api/.dockerignore'
+ignore.write_bytes(ignore.read_bytes().replace(b'!cloud/serve.py',
+    b'!cloud/serve.py\n!cloud/predeploy_backup.py'))
 app = dest/'api/backend/app'
 shutil.copyfile(base/'auth.py',app/'api/v1/auth.py')
 shutil.copyfile(base/'guest.py',app/'guest.py')

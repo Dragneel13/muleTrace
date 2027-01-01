@@ -147,9 +147,11 @@ def scenarios()->Result:
         'case1':('Split & merge','Compare movement with the amount attributable to the first transfer.'),
         'case2':('Circular activity','Check directed paths for returning funds.'),
         'case3':('Shared device','Check for independent transfer evidence beyond shared device use.'),
-        'case4':('Payroll','Check whether a large fan-out warrants escalation.')}
+        'case4':('Payroll','Check whether a large fan-out warrants escalation.'),
+        'case5':('Synthetic payroll history','Compare two simulated monthly distributions.')}
     items=[]
     for dataset in get_args(Dataset):
+        if dataset=='case5': continue  # Additional comparison fixture, not a sixth original scenario.
         if not dataset.startswith('case'): continue
         try: events=fixture(dataset)
         except FileNotFoundError: continue
@@ -194,3 +196,17 @@ def playback(key:Key,e:Playback|None=None)->Result:
         if e: put(db,'sessions',r['dataset'],b,key=key)
         return dict(id=key,dataset=r['dataset'],simulation=True,state=b,**inspect([v for v in events if v['ts']<=clock]))
 
+
+
+@router.get('/cases/{key}/report.pdf')
+def case_pdf(key:Key):
+    from fastapi import Response
+    from ...services.case_report import render_case
+    case=details(key)
+    try:
+        pdf=render_case(case)
+    except RuntimeError as exc:
+        raise HTTPException(503,'PDF generation is unavailable') from exc
+    return Response(pdf,media_type='application/pdf',headers={
+        'Content-Disposition':f'attachment; filename="MuleTrace-{key}.pdf"',
+        'Cache-Control':'private, no-store'})

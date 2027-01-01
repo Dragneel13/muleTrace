@@ -16,15 +16,21 @@ shutil.copytree(source,dest)
 for folder, target, files in [
     ('backend/app','api/backend/app',['repositories/state.py','repositories/ledger.py',
         'services/copilot/answer.py','services/copilot/evidence.py','api/v1/copilot.py','schemas/intelligence.py',
-        'api/v1/data.py','api/v1/workflow.py','schemas/__init__.py','services/review.py']),
+        'services/case_report.py','repositories/ledger.py','api/v1/data.py','api/v1/workflow.py','schemas/__init__.py','services/review.py']),
     ('configs','api/configs',['references.json']),
     ('src/graph','api/src/graph',['evidence.py']),
     ('frontend','ui',['index.html']),
     ('frontend/src','ui/src',['main.tsx','components/shared.tsx','pages/Monitor.tsx',
         'pages/Explore.tsx','features/Canvas.tsx','features/Controls.tsx','pages/Cases.tsx',
-        'styles/app.css','components/Guide.tsx','components/Activity.tsx','components/CopilotPanel.tsx','pages/Validate.tsx','pages/Trails.tsx','components/Intelligence.tsx'])]:
+        'styles/app.css','components/Guide.tsx','components/Journeys.tsx','api/client.ts','components/Activity.tsx','components/CopilotPanel.tsx','pages/Validate.tsx','pages/Trails.tsx','components/Intelligence.tsx'])]:
     for name in files:
         shutil.copyfile(root/folder/name,dest/target/name)
+req=dest/'api/cloud/requirements.txt'
+with req.open('a',encoding='utf8') as f:
+    f.write('\nreportlab==4.4.4\n')
+docker=dest/'api/Dockerfile'
+docker.write_bytes(docker.read_bytes().replace(b'RUN groupadd --system',
+    b'RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*\n\nRUN groupadd --system'))
 app = dest/'api/backend/app'
 shutil.copyfile(base/'auth.py',app/'api/v1/auth.py')
 shutil.copyfile(base/'guest.py',app/'guest.py')

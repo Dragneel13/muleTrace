@@ -1072,3 +1072,16 @@ article > details.catalog {
 #root .stats div:nth-child(3) strong {
   color: #874d14;
 }
+.journey-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+.journey-choices > p {
+  flex-basis: 100%;
+  margin: 0;
+  color: #52665d;
+  font-size: .85rem;
+}

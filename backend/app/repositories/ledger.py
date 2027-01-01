@@ -9,6 +9,12 @@ from ..core.config import ROOT,MODEL
 from .state import review_map
 
 def fixture(dataset):
+    if dataset=='case5':
+        source=fixture('case4')
+        current=[dict(e,provenance='Additional synthetic payroll comparison') for e in source]
+        prior=[dict(e,id=-1000000-i,ts=e['ts']-30*86400,
+                    provenance='Additional synthetic payroll history') for i,e in enumerate(source)]
+        return sorted(prior+current,key=lambda e:(e['ts'],e['id']))
     return json.loads((ROOT/(dataset+'.json')).read_text())['timeline']
 
 def epoch(dt):
@@ -22,7 +28,7 @@ class Ledger(Store):
         self.fixture=dataset.startswith('case')
         if self.fixture:
             self.events=fixture(dataset)
-            json_path=(ROOT/(dataset+'.json')).as_posix().replace("'","''")
+            json_path=(ROOT/(('case4' if dataset=='case5' else dataset)+'.json')).as_posix().replace("'","''")
             self.db.execute(f"""create table ledger as
                 select e.id::bigint id,e.src::varchar src,e.dst::varchar dst,e.ts::bigint ts,
                     e.amount::double amount,e.currency::varchar currency,e.received::varchar received,
@@ -30,6 +36,11 @@ class Ledger(Store):
                     null::varchar tier,null::varchar model_version,e.provenance::varchar provenance,
                     'simulation'::varchar partition_name
                 from (select unnest(timeline) e from read_json_auto('{json_path}'))""")
+            if dataset=='case5':
+                self.db.execute("""insert into ledger select -1000000-row_number() over(order by id desc)+1,
+                    src,dst,ts-2592000,amount,currency,received,channel,risk_score,alert,tier,model_version,
+                    'Additional synthetic payroll history',partition_name from ledger""")
+                self.db.execute("update ledger set provenance='Additional synthetic payroll comparison' where id > -1000000")
         else:
             cols="""sim_amount_inr::double amount,'INR' currency,'INR' received,sim_channel channel,
                 'localized benchmark replay' provenance""" if self.demo else """
@@ -138,6 +149,6 @@ def explanation(dataset,tid,version):
         return e.predict(dict(zip(e.cols,row)))
 
 def version(dataset):
-    file=ROOT/(dataset+'.json' if dataset.startswith('case') else 'sender.parquet')
-    return file.stat().st_mtime_ns
+    file=ROOT/(('case4' if dataset=='case5' else dataset)+'.json' if dataset.startswith('case') else 'sender.parquet')
+    return file.stat().st_mtime_ns + (5 if dataset=='case5' else 0)
 

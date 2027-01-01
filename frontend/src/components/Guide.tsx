@@ -1,12 +1,20 @@
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, cache, cash, stamp, useData, readable } from "../api/client";
 import { useSpace } from "../store/workspace";
 import { Save, Wait } from "./shared";
 import { ArrowRight } from "lucide-react";
+import { JourneyChoices, JourneyProgress } from "./Journeys";
 
 const steps = ["Detect", "Inspect network", "Trace money", "Explain", "Export"];
 export function Guide() {
+  const { p, page } = useSpace();
+  if (p.journey && ["accounts", "evaluation"].includes(page)) return <JourneyProgress />;
+  return <ScamGuide />;
+}
+
+function ScamGuide() {
+  const [intro, setIntro] = useState(true);
   const { p, go, page, dataset, assistant, openAssistant } = useSpace();
   const active =
     dataset === "case0" &&
@@ -111,11 +119,13 @@ export function Guide() {
   if (!step)
     return (
       <section className="intro">
+        {!intro && <button onClick={() => setIntro(true)}>Show guided investigations</button>}
+        {intro && <>
         <div>
-          <h2>Follow a reported payment through a transfer network</h2>
+          <h2>Investigate suspicious money movement</h2>
           <p>
-            Investigate synthetic financial crime signals, trace the money and
-            export a case. No real bank records.
+            Explore connected accounts, reconstruct financial trails and evaluate
+            investigation evidence using synthetic transaction data.
           </p>
         </div>
         <div className="row">
@@ -124,9 +134,12 @@ export function Guide() {
             Explore Independently
           </button>
           <button onClick={() => go("demo", { session: null })}>
-            More scenarios
+            Explore Scenarios
           </button>
+          <button onClick={() => setIntro(false)}>Collapse introduction</button>
         </div>
+        <JourneyChoices />
+        </>}
         {errors}
       </section>
     );
@@ -251,11 +264,17 @@ export function Guide() {
             </>
           )}
           {step === 5 && (
-            <p>
+            <><p>
               Review {data.body.title} · {data.evidence.length} saved snapshots.
-              Use the export link below to download the case JSON. No ownership
+              Use the export links below to download the report or case JSON. No ownership
               or recovery is established.
             </p>
+            <div className="row">
+              <button onClick={() => go("overview", {}, true)}>Return to Dashboard</button>
+              <button onClick={() => go("overview", {}, true)}>Explore another journey</button>
+            </div>
+            <JourneyChoices completion />
+            </>
           )}
         </div>
       )}

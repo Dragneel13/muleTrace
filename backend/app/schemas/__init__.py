@@ -2,7 +2,7 @@ from typing import Literal,Annotated
 from pydantic import BaseModel,ConfigDict,Field,model_validator,NaiveDatetime
 from datetime import datetime
 
-Dataset=Literal['benchmark','replay','case0','case1','case2','case3','case4']
+Dataset=Literal['benchmark','replay','case0','case1','case2','case3','case4','case5']
 Key=Annotated[str,Field(pattern=r'^[a-zA-Z0-9_-]{1,64}$')]
 Text=Annotated[str,Field(min_length=1,max_length=2000)]
 Outcome=Literal['Pending Review','Needs Investigation','No Further Action','Escalated for Review']

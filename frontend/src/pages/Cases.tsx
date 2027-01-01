@@ -91,7 +91,8 @@ export function Cases() {
               Snapshot · {c.evidence.length} saved items · {c.id.slice(0, 8)} ·{" "}
               {dataset}
             </p>
-            <a href={url(path + "/export")} download={"case-" + c.id + ".json"}>
+            <a href={url(path + "/report.pdf")} download={"case-" + c.id + ".pdf"}>Download investigation report (PDF) ↓</a>{" "}
+              <a href={url(path + "/export")} download={"case-" + c.id + ".json"}>
               Export evidence package ↓
             </a>
             <h3>Analyst decision</h3>

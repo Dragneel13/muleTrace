@@ -44,3 +44,4 @@ reports/screenshots/**/*.preview.jpg
 .vercel/
 cloud/private/
 frontend/dist-cloud/
+frontend/.submission-qa/

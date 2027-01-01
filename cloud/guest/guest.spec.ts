@@ -40,6 +40,10 @@ test("Fresh incognito visits, ownership, CSRF, expiry settings and reset",async(
  expect((await b.request.get(api+"evidence?dataset=case4&kind=case&ref="+key)).status()).toBe(404);
  expect((await page.request.get(api+"evidence?dataset=case4&kind=case&ref="+key)).status()).toBe(200);
  expect((await b.request.get(path+"/export")).status()).toBe(404);
+ const pdf=await page.request.get(path+"/report.pdf");
+ expect(pdf.status()).toBe(200);
+ expect((await pdf.body()).subarray(0,4).toString()).toBe("%PDF");
+ expect((await b.request.get(path+"/report.pdf")).status()).toBe(404);
  expect((await b.request.patch(path,{data:{status:'Closed',reason:'Ownership check'},headers:{...headers,"X-CSRF-Token":afterReset.csrf_token}})).status()).toBe(404);
  for(const route of ['admin','system/info','settings','secrets']){
     expect((await page.request.get(api+route)).status()).toBe(403);

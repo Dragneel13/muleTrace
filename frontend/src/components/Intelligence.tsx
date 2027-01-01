@@ -48,6 +48,17 @@ type Bundle = {
   comparison?: Comparison;
 };
 
+function evidenceType(i: Item) {
+  if (i.category === "mitigating") return "Potential mitigating context";
+  if (i.category === "missing") return "Missing information";
+  if (i.category === "verify") return "Recommended verification";
+  if (i.basis === "observation") return "Observed facts";
+  if (i.basis === "analyst") return "Reported information";
+  if (i.basis === "model") return "Model interpretation";
+  if (i.method === "Bounded graph motif") return "Suspicious indicators";
+  return "Derived calculations";
+}
+
 function References({ comparison: c }: { comparison: Comparison }) {
   return (
     <div data-testid="comparison">
@@ -136,12 +147,9 @@ export function EvidencePanel({
     }[item.source];
     go(page, { [k]: item.ref, reference: null });
   };
-  const labels = {
-    supporting: "Supporting evidence",
-    mitigating: "Mitigating context",
-    missing: "Missing information",
-    verify: "Recommended verification",
-  };
+    const groups = ["Observed facts", "Reported information", "Derived calculations",
+      "Suspicious indicators", "Model interpretation", "Potential mitigating context",
+      "Missing information", "Recommended verification"];
   return (
     <section style={{ minWidth: 0, overflowWrap: "anywhere" }}>
       {account && (
@@ -195,10 +203,11 @@ export function EvidencePanel({
               Support identifies records to review. Model shifts explain model
               behaviour only. A matching reference does not confirm legitimacy.
             </p>
-            {Object.entries(labels).map(([key, title]) => {
-              const group = bundle.items.filter((i) => i.category === key);
+              {groups.map((title) => {
+                const group = bundle.items.filter((i) => evidenceType(i) === title);
+                if (!group.length) return null;
               return (
-                <div key={key}>
+                  <div key={title}>
                   <h4>
                     {title} · {group.length}
                   </h4>
@@ -279,9 +288,12 @@ const titles = {
 };
 const ratio = (n: number | null) =>
   n == null ? "Unavailable" : num(n * 100) + "%";
+const estimate = (n: number) => Number.isFinite(n)
+  ? n.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "Unavailable";
 export function Simulator() {
+  const { p } = useSpace();
   const [values, set] = useState(defaults);
-  const [active, show] = useState(false);
+  const [active, show] = useState(p.journey === "impact");
   const valid = Object.entries(values).every(
     ([k, s]) =>
       s.trim() !== "" &&
@@ -304,7 +316,7 @@ export function Simulator() {
   );
   return (
     <section style={{ minWidth: 0 }}>
-      <details onToggle={(e) => show(e.currentTarget.open)}>
+      <details open={active} onToggle={(e) => show(e.currentTarget.open)}>
         <summary>Investigation impact simulator</summary>
         <h3>Daily operating assumptions</h3>
         <p>
@@ -373,7 +385,7 @@ export function Simulator() {
                 {d.points.map((r) => (
                   <div key={r.model}>
                     <div>
-                      {r.model} alerts · {num(r.alerts)}{" "}
+                      {r.model} alerts · ≈ {estimate(r.alerts)}{" "}
                       <meter
                         aria-label={r.model + " alerts"}
                         min={0}
@@ -393,9 +405,9 @@ export function Simulator() {
                       />
                     </div>
                     <p>
-                      {r.model} needs {num(r.workload)} review hours.{" "}
+                      {r.model} needs {estimate(r.workload)} review hours.{" "}
                       {r.excess > 0
-                        ? num(r.excess) + " alerts exceed today's capacity."
+                        ? estimate(r.excess) + " estimated alerts exceed today's capacity."
                         : "All projected alerts fit today's capacity."}{" "}
                       No prior backlog included.
                     </p>
@@ -419,10 +431,10 @@ export function Simulator() {
                           [r.tp, r.fp, r.fn, r.tn].map(num).join(" / "),
                         Precision: (r: Point) => ratio(r.precision),
                         Recall: (r: Point) => ratio(r.recall),
-                        "Alerts per day": (r: Point) => num(r.alerts),
-                        "False alerts": (r: Point) => num(r.false_alerts),
-                        "Missed positives": (r: Point) => num(r.misses),
-                        "Same-day excess": (r: Point) => num(r.excess),
+                        "Estimated alerts per day": (r: Point) => estimate(r.alerts),
+                        "Estimated false alerts": (r: Point) => estimate(r.false_alerts),
+                        "Estimated missed positives": (r: Point) => estimate(r.misses),
+                        "Same-day excess": (r: Point) => estimate(r.excess),
                         "Full review cost": (r: Point) =>
                           cash(r.full_cost, "INR"),
                         "Capacity-limited cost": (r: Point) =>
@@ -441,8 +453,8 @@ export function Simulator() {
                 {d.comparable && b && c && (
                   <p>
                     CTGI minus BGT per day ·{" "}
-                    {num(c.false_alerts - b.false_alerts)} false alerts and{" "}
-                    {num(c.misses - b.misses)} misses. Higher precision can
+                    {estimate(c.false_alerts - b.false_alerts)} false alerts and{" "}
+                    {estimate(c.misses - b.misses)} misses. Higher precision can
                     coincide with more misses when a smaller share of flagged
                     transfers are false alarms but fewer positives are flagged.
                   </p>

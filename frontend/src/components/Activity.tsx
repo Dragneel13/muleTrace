@@ -15,7 +15,7 @@ import {
 export default function Activity({ rows: daily }: any) {
   const [show, setShow] = useState(false);
   const [unit, choose] = useState("day"),
-    [sqrt, scale] = useState(false);
+    [sqrt, scale] = useState(true);
   const bins = new Map<number, any>();
   const sorted = [...daily].sort((a, b) => a.day_number - b.day_number);
   let gaps = 0;
@@ -69,6 +69,9 @@ export default function Activity({ rows: daily }: any) {
         </label>
       </div>
       <small>
+        {unit === "day" ? "Daily" : unit === "week" ? "Weekly" : "Monthly"} totals ·
+        {stamp(sorted[0].day_number * 86400).slice(0, 11)} – {stamp(sorted[sorted.length - 1].day_number * 86400).slice(0, 11)} ·
+        {sqrt ? " Square-root scale" : " Linear scale"} ·
         Peak {num(peak.transactions)} ·{" "}
         {stamp(peak.day_number * 86400).slice(0, 10)} · {sorted.length} observed
         dates · {gaps} gaps within span (unknown, omitted)
@@ -130,6 +133,7 @@ export default function Activity({ rows: daily }: any) {
           </ComposedChart>
         </ResponsiveContainer>
       </div>
+      <small>Source date · left axis: transactions · right axis: alerts</small>
       <details onToggle={(e) => setShow(e.currentTarget.open)}>
         <summary>View activity table</summary>
         {show && (

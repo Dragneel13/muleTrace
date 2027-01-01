@@ -2,6 +2,106 @@
 
 Team JagteRaho | Incursion 2027 | FZ-2 MuleTrace India
 
+## Investigation prototype
+
+[Open the existing hackathon demonstration](https://muletrace-jagteraho-567f.vercel.app/).
+The local submission improvements described below have not been deployed.
+MuleTrace supports human review of synthetic transaction risk, connected
+transfers and principal attribution. It cannot establish criminal intent,
+verified mule status or actual fund recovery.
+
+Five distinguishing capabilities are frozen CTGI transaction scoring with
+TreeSHAP, bounded temporal graph investigation, FIFO principal reconciliation,
+evidence-grounded review, and illustrative staffing comparisons.
+
+Start at Overview and choose a guided investigation. Follow the reported payment
+through the network, trace it, ask Copilot about assumptions, then save a case
+and download its PDF or JSON. The activity journey compares a separately
+simulated two-period payroll fixture with a synthetic reference. The impact
+journey changes staffing assumptions using frozen held-out operating points.
+Independent exploration remains available in all nine workspaces.
+
+Actual local screenshots · [Overview](docs/screenshots/overview.png) ·
+[Activity comparison](docs/screenshots/activity-comparison.png) ·
+[Impact simulator](docs/screenshots/impact-simulator.png).
+
+## Architecture and data
+
+React, TypeScript and Vite call FastAPI. DuckDB queries synthetic Parquet and
+fixtures, SQLite stores scoped cases and evidence, and XGBoost provides frozen
+scores. Reports use ReportLab locally. See [architecture](docs/TECHNICAL_ARCHITECTURE.md),
+[provenance](docs/data_provenance.md), [model card](docs/model_card.md) and
+[ML validation](docs/ML_VALIDATION_REPORT.md). The cloud package serves a
+selected synthetic subset with incomplete graph coverage. Scores originate
+from the frozen benchmark history. INR amounts and channels in the localized
+replay are simulations. The separate payroll history is generated from the
+synthetic payroll fixture and is excluded from training and evaluation.
+
+The frozen synthetic held-out CTGI matrix has 1,633 TP, 2 FP, 8 FN and
+1,383,166 TN. Precision is 99.8777% and recall 99.5125%. BGT has 1,637 TP,
+7 FP, 4 FN and 1,383,161 TN. These are recorded transaction-level test
+results from [the evaluation artifact](reports/model_evaluation.json).
+They do not establish account-level or real banking performance. Institutional
+validation would require authorized data, independent labels, temporal testing
+and review of operational and privacy risks.
+
+## Local setup
+
+Use Python 3.11 and Node 24. The complete offline workspace requires the matching
+locally prepared synthetic stores and frozen artifacts, which are excluded from
+Git. Restore them from the authorized release bundle before starting.
+Windows requires a Unicode font supporting INR at
+`C:/Windows/Fonts/Nirmala.ttc`; the cloud image installs DejaVu Sans.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+Set-Location frontend
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd run build
+Set-Location ..
+& '.\Start MuleTrace.cmd'
+```
+
+Stop with `Stop MuleTrace.cmd`. For development run
+`.venv\Scripts\python.exe -m uvicorn backend.app.main:app --port 8000`
+and `npm.cmd run dev` from frontend. Use synthetic data only. Keep local
+databases, secrets and release bundles out of Git.
+
+## Verification
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s backend/tests -q
+.venv\Scripts\python.exe -m unittest discover -s tests -q
+.venv\Scripts\python.exe -m cloud.audit_submission
+.venv\Scripts\python.exe -m cloud.run_submission_browser
+Set-Location frontend
+npm.cmd run typecheck
+npm.cmd run build
+Set-Location ..
+```
+
+The browser runner copies tests to regular files for OneDrive compatibility.
+Chrome is required. For cloud verification, build a new isolated package with
+`python cloud/guest/build.py <new-name>`, build its API Docker image, build
+its UI with `npm.cmd ci` and `npm.cmd run build`, and run the guest checks.
+See [deployment readiness](docs/deployment_readiness.md) and the
+[final submission report](docs/MULETRACE_FINAL_SUBMISSION_READINESS_REPORT.md).
+Production environment names and secure storage requirements are in
+`cloud/.env.production.example`. Gemini remains disabled by default.
+No deployment or Git push is included in the local submission work.
+
+## Demonstration and limitations
+
+See the [final demo guide](docs/FINAL_HACKATHON_DEMO_GUIDE.md) and
+[known limitations](docs/KNOWN_LIMITATIONS.md). Attribution depends on unknown
+opening balances and FIFO assumptions. Reference profiles are simulated.
+Cloud guest sessions are isolated and expire; export cases before reset.
+No real customer records, verified KYC or confirmed mule labels are available.
+
+## Historical development reference
+
 ## Phase 9A cloud demo preparation
 
 The Windows offline application below remains independent. Cloud staging uses a selected synthetic subset, a session gate and a persistent SQLite volume. No public deployment has been authorized. Use the [verification report](reports/phase9a_verification.md) for the complete regression commands and the [operator guide](docs/phase9a_operations.md) for costs, credentials, staging, backups and release gates. Do not deploy the repository root or an old deployment branch.

@@ -77,9 +77,10 @@ export const useData = (path: string, params: any = {}, interval?: number) =>
     refetchInterval: interval,
   });
 export const stamp = (ts: number) =>
-  new Date(ts * 1000).toISOString().slice(0, 19).replace("T", " ");
+  Number.isFinite(ts) && !Number.isNaN(new Date(ts * 1000).getTime())
+    ? new Date(ts * 1000).toISOString().slice(0, 19).replace("T", " ") : "Unavailable";
 export const num = (n: any) =>
-  n == null
+  n == null || !Number.isFinite(Number(n))
     ? "—"
     : Number(n).toLocaleString("en-IN", { maximumFractionDigits: 4 });
 const words: Record<string, string> = {
@@ -123,12 +124,12 @@ export function readable(s: string) {
   );
 }
 export const cash = (v: any, c: string) =>
-  v == null
+  v == null || !Number.isFinite(Number(v))
     ? "—"
     : (c === "INR" ? "₹" : "") +
       Number(v).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
-        maximumFractionDigits: 8,
+        maximumFractionDigits: 2,
       }) +
       (c === "INR" ? "" : " " + c);
 export const labels = {
@@ -139,6 +140,7 @@ export const labels = {
   case2: "Circular activity",
   case3: "Shared device",
   case4: "Payroll",
+  case5: "Additional synthetic payroll history",
 };
 export const outcomes = [
   "Pending Review",

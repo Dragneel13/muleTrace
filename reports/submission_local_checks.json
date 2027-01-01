@@ -1,0 +1,69 @@
+[
+  {
+    "check": "dashboard",
+    "passed": true,
+    "detail": {
+      "milliseconds": [
+        115.11,
+        6.29,
+        4.16
+      ],
+      "status": 200
+    }
+  },
+  {
+    "check": "account",
+    "passed": true,
+    "detail": {
+      "milliseconds": [
+        135.86,
+        177.19,
+        212.75
+      ],
+      "status": 200
+    }
+  },
+  {
+    "check": "separate payroll history",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "check": "split network",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "check": "trace reconciliation",
+    "passed": true,
+    "detail": {
+      "reported": "13000.0",
+      "attributable": "12000",
+      "unresolved": "1000.0",
+      "observed_volume": "48000"
+    }
+  },
+  {
+    "check": "case creation",
+    "passed": true,
+    "detail": 200
+  },
+  {
+    "check": "PDF export",
+    "passed": true,
+    "detail": {
+      "bytes": 28221,
+      "milliseconds": 462.42
+    }
+  },
+  {
+    "check": "JSON export",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "check": "impact capacity",
+    "passed": true,
+    "detail": null
+  }
+]

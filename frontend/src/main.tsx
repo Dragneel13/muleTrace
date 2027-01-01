@@ -286,6 +286,10 @@ function Shell({
         "trace" in changes)
     )
       delete next.guide;
+      if (page !== routes[i] && !changes.journey) {
+        delete next.journey;
+        delete next.jstep;
+      }
     if (revision.data?.dataset === next.dataset)
       next.revision = revision.data.revision;
     if (!fresh) {
